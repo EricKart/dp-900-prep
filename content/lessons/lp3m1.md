@@ -140,13 +140,13 @@ Azure Files is the **office shared drive, moved to the cloud**. People and apps 
 ---
 title: A shared drive in the cloud
 ---
-flowchart LR
+flowchart TD
     S["File share<br/>in a storage account"] --> Q{"Which protocol?"}
     Q -->|"Windows, macOS, Linux"| M["SMB"]
     Q -->|"Linux, premium tier"| N["NFS"]
     M --> U["Many VMs and people<br/>open the same files"]
     N --> U
-    F["Azure File Sync"] -->|"keeps a local server in step"| S
+    F["Azure File Sync"] -->|"keeps a local<br/>server in step"| S
 ```
 
 **Key facts**

@@ -99,7 +99,7 @@ title: Keep your open-source engine
 flowchart TD
     Q{"Which engine does<br/>the app use today?"}
     Q -->|"MySQL<br/>LAMP and PHP apps"| M["Azure Database<br/>for MySQL"]
-    Q -->|"PostgreSQL<br/>custom types, spatial data"| P["Azure Database<br/>for PostgreSQL"]
+    Q -->|"PostgreSQL: custom<br/>types, spatial data"| P["Azure Database<br/>for PostgreSQL"]
     M --> B["Azure adds<br/>backups, patching,<br/>high availability"]
     P --> B
 ```
