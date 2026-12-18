@@ -1,0 +1,1289 @@
+{
+ "module": "lp3m2",
+ "title": "Explore fundamentals of Azure Cosmos DB",
+ "questions": [
+  {
+   "id": "lp3m2-001",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A team wants a NoSQL database where Microsoft handles provisioning, patching, updates and backups. Which service and model fits?",
+   "options": [
+    {
+     "text": "Azure Data Factory, a pipeline tool",
+     "why": "Data Factory moves and transforms data."
+    },
+    {
+     "text": "Azure Files, a file share service",
+     "why": "Azure Files provides file shares."
+    },
+    {
+     "text": "SQL Server on an Azure VM, IaaS",
+     "why": "A VM is IaaS and relational."
+    },
+    {
+     "text": "Azure Cosmos DB, a PaaS service",
+     "why": "Correct. Cosmos DB is a fully managed NoSQL PaaS service."
+    }
+   ],
+   "answer": 3,
+   "hint": "NoSQL and fully managed. Rule out the file share, the pipeline tool and the VM.",
+   "explain": "Fully managed NoSQL → Cosmos DB (PaaS).",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-002",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "In Cosmos DB, which level is the primary unit of storage and scaling, where you set the partition key and throughput?",
+   "options": [
+    {
+     "text": "Container",
+     "why": "Correct. The container is the primary unit of storage and scaling."
+    },
+    {
+     "text": "Item",
+     "why": "Items are individual entities."
+    },
+    {
+     "text": "Database",
+     "why": "A database groups containers."
+    },
+    {
+     "text": "Account",
+     "why": "The account is the top-level resource."
+    }
+   ],
+   "answer": 0,
+   "hint": "It's where you set the partition key, one level above individual records.",
+   "explain": "Partition key + throughput → container.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-003",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Items in the same Cosmos DB container need identical properties.",
+     "answer": false,
+     "why": "Cosmos DB is schema-agnostic; items can differ."
+    },
+    {
+     "text": "Cosmos DB automatically indexes all item properties by default.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Cosmos DB is a fully managed PaaS offering.",
+     "answer": true,
+     "why": "Learn says so."
+    }
+   ],
+   "explain": "Schema-agnostic, auto-indexed, fully managed.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-004",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "order",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "Order the Cosmos DB resource hierarchy from the top down.",
+   "steps": [
+    "Account",
+    "Database",
+    "Container",
+    "Items"
+   ],
+   "hint": "Start with the resource you create in Azure and finish with a single record.",
+   "explain": "Account → database → container → items.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-005",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A game studio needs low-latency reads and writes for player profiles and leaderboards worldwide. What does Learn say about Cosmos DB for this?",
+   "options": [
+    {
+     "text": "It needs complex joins for leaderboards",
+     "why": "Leaderboards don't require complex multi-table joins."
+    },
+    {
+     "text": "It's a poor fit for gaming",
+     "why": "Learn lists gaming as a strong fit."
+    },
+    {
+     "text": "It's for analytics, not apps",
+     "why": "Cosmos DB is an operational app database; Fabric suits large-scale analytics."
+    },
+    {
+     "text": "Gaming is a strong fit",
+     "why": "Correct. Learn lists gaming (profiles, leaderboards, stats) as a strong fit."
+    }
+   ],
+   "answer": 3,
+   "explain": "Gaming, IoT, retail, web/mobile → good Cosmos DB fits.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-006",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "How much data can one logical partition in Cosmos DB hold?",
+   "options": [
+    {
+     "text": "Up to 20 GB",
+     "why": "Correct. Each logical partition can hold up to 20 GB."
+    },
+    {
+     "text": "Up to 128 TB",
+     "why": "128 TB is the Azure SQL Hyperscale limit."
+    },
+    {
+     "text": "Unlimited",
+     "why": "Logical partitions are capped; accounts can be unlimited."
+    },
+    {
+     "text": "Up to 1 GB",
+     "why": "Learn says 20 GB, not 1 GB."
+    }
+   ],
+   "answer": 0,
+   "explain": "Logical partition: up to 20 GB.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-007",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "An orders container uses 'country' as its partition key, but 90% of orders come from one country. What's the problem?",
+   "options": [
+    {
+     "text": "Data and throughput aren't spread evenly",
+     "why": "Correct. A good partition key has many distinct values and an even spread; this one concentrates data."
+    },
+    {
+     "text": "Country values are too long to store",
+     "why": "Value length isn't the issue."
+    },
+    {
+     "text": "Cosmos DB can't index the country property",
+     "why": "All properties are indexed by default."
+    },
+    {
+     "text": "Partition keys have to be numbers",
+     "why": "Partition keys don't have to be numbers."
+    }
+   ],
+   "answer": 0,
+   "hint": "A good partition key spreads the work. What happens if one value has 90% of the items?",
+   "explain": "Pick a partition key with many distinct, evenly used values.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-008",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each Cosmos DB level to what it does.",
+   "choices": [
+    "Account",
+    "Database",
+    "Container",
+    "Item"
+   ],
+   "items": [
+    {
+     "text": "Top-level Azure resource that can manage unlimited data",
+     "answer": 0,
+     "why": "That's the account."
+    },
+    {
+     "text": "Logical namespace grouping related containers",
+     "answer": 1,
+     "why": "That's the database."
+    },
+    {
+     "text": "Where you set the partition key, throughput, indexing policy and TTL",
+     "answer": 2,
+     "why": "That's the container."
+    },
+    {
+     "text": "A document, row, node or edge, depending on the API",
+     "answer": 3,
+     "why": "That's an item."
+    }
+   ],
+   "hint": "The Azure resource, a grouping, the scaling unit, or a single record?",
+   "explain": "Account → database → container → item.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-009",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A developer is designing a Cosmos DB container. Which TWO settings does Learn say are configured at the container level? (Select two.)",
+   "options": [
+    {
+     "text": "The list of Azure regions",
+     "why": "Regions are added to the account."
+    },
+    {
+     "text": "The account's API choice",
+     "why": "The API is chosen when creating the account."
+    },
+    {
+     "text": "Partition key",
+     "why": "Correct. The partition key is set on the container."
+    },
+    {
+     "text": "Time-to-live (TTL)",
+     "why": "Correct. Optional TTL is set on the container."
+    }
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "explain": "Container: partition key, throughput, indexing policy, TTL.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-010",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A data team asks whether they must define a schema and create indexes before loading data into Cosmos DB. What does Learn say?",
+   "options": [
+    {
+     "text": "No; Cosmos DB handles both automatically",
+     "why": "Correct. No upfront schema; all properties are indexed by default."
+    },
+    {
+     "text": "Yes; a fixed schema is required first",
+     "why": "Cosmos DB is schema-agnostic."
+    },
+    {
+     "text": "No; but indexing isn't available at all",
+     "why": "Indexing is automatic, not missing."
+    },
+    {
+     "text": "Yes; each index is created by hand",
+     "why": "Indexes are maintained automatically."
+    }
+   ],
+   "answer": 0,
+   "hint": "Cosmos DB is flexible about structure, and it does some work for you when data arrives.",
+   "explain": "No upfront schema, automatic indexing.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-011",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "An app depends on complex joins across many tables for its reports. Which service does Learn recommend instead of Cosmos DB?",
+   "options": [
+    {
+     "text": "Azure Cosmos DB for Table",
+     "why": "Cosmos DB for Table is key-value."
+    },
+    {
+     "text": "Azure SQL Database",
+     "why": "Correct. Learn: for complex multi-table joins, Azure SQL Database is better suited."
+    },
+    {
+     "text": "Azure Table Storage",
+     "why": "Table Storage has no joins or relationships."
+    },
+    {
+     "text": "Azure Files",
+     "why": "Azure Files stores files."
+    }
+   ],
+   "answer": 1,
+   "hint": "Complex joins are a strength of relational databases.",
+   "explain": "Complex joins → Azure SQL Database.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-012",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "A Cosmos DB account is limited to 20 GB of data in total.",
+     "answer": false,
+     "why": "An account can manage unlimited data; 20 GB is the limit per logical partition."
+    },
+    {
+     "text": "For large-scale analytical workloads, Learn suggests Microsoft Fabric instead of Cosmos DB.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Depending on the API, items may be called documents, rows, nodes or edges.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "A partition key with very few distinct values usually gives the best balance.",
+     "answer": false,
+     "why": "You want many distinct values with an even spread."
+    }
+   ],
+   "hint": "20 GB is a limit for a much smaller unit than the account. Few distinct key values create hot spots.",
+   "explain": "Unlimited accounts; Fabric for analytics; item names vary by API; spread the partition key.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-013",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each workload to Learn's guidance.",
+   "choices": [
+    "Good fit for Cosmos DB",
+    "Use Azure SQL Database",
+    "Use Microsoft Fabric"
+   ],
+   "items": [
+    {
+     "text": "High-frequency IoT telemetry ingestion",
+     "answer": 0,
+     "why": "IoT and telemetry are a strong fit."
+    },
+    {
+     "text": "Reports built on complex multi-table joins",
+     "answer": 1,
+     "why": "Complex joins suit Azure SQL Database."
+    },
+    {
+     "text": "Large-scale analytics across the organization",
+     "answer": 2,
+     "why": "Large-scale analytics suit Fabric."
+    },
+    {
+     "text": "Shopping carts and product catalogs at any scale",
+     "answer": 0,
+     "why": "Retail is a strong fit."
+    }
+   ],
+   "hint": "Fast flexible apps, heavy joins, or large-scale analysis?",
+   "explain": "Operational, flexible, global → Cosmos DB; joins → SQL; analytics → Fabric.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-014",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A product catalog has items with very different attributes, and the shape changes often. Which TWO Cosmos DB features help? (Select two.)",
+   "options": [
+    {
+     "text": "All properties are indexed automatically",
+     "why": "Correct. New properties are indexed automatically."
+    },
+    {
+     "text": "It needs manual index creation for each new attribute",
+     "why": "Indexing is automatic by default."
+    },
+    {
+     "text": "It's schema-agnostic",
+     "why": "Correct. Items in a container don't need the same structure."
+    },
+    {
+     "text": "It requires a fixed schema for fast queries",
+     "why": "Cosmos DB doesn't require a fixed schema."
+    }
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "hint": "Attributes differ and change often. Which features mean you don't have to plan for each one?",
+   "explain": "Flexible shapes + automatic indexing.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-015",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Which Cosmos DB consistency level does Learn say is the most widely used?",
+   "options": [
+    {
+     "text": "Session",
+     "why": "Correct. Session is the most widely used level, for single-region and global apps."
+    },
+    {
+     "text": "Strong",
+     "why": "Strong is the strictest, not the most used."
+    },
+    {
+     "text": "Bounded staleness",
+     "why": "Bounded staleness lags by a configured interval."
+    },
+    {
+     "text": "Eventual",
+     "why": "Eventual is the weakest guarantee."
+    }
+   ],
+   "answer": 0,
+   "hint": "It's the balanced default: you always read your own writes.",
+   "explain": "Most widely used → Session.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-016",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A banking app needs every read to reflect the most recent write, whatever region it reads from. Which consistency level fits?",
+   "options": [
+    {
+     "text": "Eventual",
+     "why": "Eventual is the weakest guarantee."
+    },
+    {
+     "text": "Consistent prefix",
+     "why": "Consistent prefix may return stale data."
+    },
+    {
+     "text": "Session",
+     "why": "Session guarantees consistency within one client session."
+    },
+    {
+     "text": "Strong",
+     "why": "Correct. Strong: every read reflects the most recent write."
+    }
+   ],
+   "answer": 3,
+   "explain": "Always the latest write → Strong.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-017",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "What unit does Cosmos DB use to measure throughput capacity?",
+   "options": [
+    {
+     "text": "IOPS per container",
+     "why": "IOPS isn't Cosmos DB's capacity unit."
+    },
+    {
+     "text": "Request Units per second (RU/s)",
+     "why": "Correct. Cosmos DB measures capacity in RU/s."
+    },
+    {
+     "text": "Database transaction units (DTUs)",
+     "why": "Cosmos DB uses request units."
+    },
+    {
+     "text": "vCore seconds",
+     "why": "vCore seconds appear in Azure SQL's free tier."
+    }
+   ],
+   "answer": 1,
+   "hint": "It's a single currency that combines CPU, memory and I/O.",
+   "explain": "Cosmos DB capacity → RU/s.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-018",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "The regions of a Cosmos DB account are fixed once it's created.",
+     "answer": false,
+     "why": "You can add Azure regions to an account at any time."
+    },
+    {
+     "text": "Users read from the primary region even when a nearer replica exists.",
+     "answer": false,
+     "why": "They read from the nearest regional replica."
+    },
+    {
+     "text": "Every Cosmos DB operation consumes some request units.",
+     "answer": true,
+     "why": "Reads, writes, queries and deletes all consume RUs."
+    }
+   ],
+   "hint": "Regions can be added later. Users are served by the closest copy.",
+   "explain": "Add regions anytime; read nearby; everything costs RUs.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-019",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A hobby app gets a few unpredictable bursts of traffic a week, in one region. Which throughput option fits, paying only for RUs consumed?",
+   "options": [
+    {
+     "text": "Serverless throughput",
+     "why": "Correct. Serverless suits intermittent, unpredictable traffic; you pay for RUs consumed."
+    },
+    {
+     "text": "Multi-region writes enabled",
+     "why": "Multi-region writes is a distribution feature."
+    },
+    {
+     "text": "Dedicated provisioned throughput",
+     "why": "Dedicated reserves throughput you pay for even when idle."
+    },
+    {
+     "text": "Shared database throughput",
+     "why": "Shared throughput is still provisioned."
+    }
+   ],
+   "answer": 0,
+   "explain": "Intermittent, unpredictable, single region → serverless.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-020",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A startup set up a serverless Cosmos DB account and now wants to add a second region. What does Learn say?",
+   "options": [
+    {
+     "text": "Serverless requires multi-region writes",
+     "why": "Multi-region writes need provisioned throughput."
+    },
+    {
+     "text": "Serverless accounts are limited to one region",
+     "why": "Correct. Serverless accounts are limited to a single region; use provisioned throughput for global distribution."
+    },
+    {
+     "text": "Regions can be added to serverless accounts freely",
+     "why": "Learn says serverless is single-region."
+    },
+    {
+     "text": "Serverless accounts replicate to all regions by default",
+     "why": "Serverless doesn't replicate to all regions."
+    }
+   ],
+   "answer": 1,
+   "hint": "Serverless is simple, but it has a geographic limit.",
+   "explain": "Global distribution → provisioned throughput, not serverless.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-021",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A team has 12 small containers in one database and wants them to share provisioned throughput. Which option fits?",
+   "options": [
+    {
+     "text": "Shared throughput at the database level",
+     "why": "Correct. Shared throughput is set at the database level and shared across up to 25 containers."
+    },
+    {
+     "text": "Serverless across regions",
+     "why": "Serverless isn't 'shared provisioned throughput', and it's single-region."
+    },
+    {
+     "text": "Dedicated throughput on each container",
+     "why": "Dedicated reserves throughput per container."
+    },
+    {
+     "text": "A separate account per container",
+     "why": "Separate accounts don't share throughput."
+    }
+   ],
+   "answer": 0,
+   "hint": "Twelve small containers should share. At which level can throughput be set for all of them?",
+   "explain": "Share RU/s across up to 25 containers → shared database throughput.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-022",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each consistency level to its guarantee.",
+   "choices": [
+    "Strong",
+    "Bounded staleness",
+    "Session",
+    "Consistent prefix",
+    "Eventual"
+   ],
+   "items": [
+    {
+     "text": "Every read reflects the most recent write",
+     "answer": 0,
+     "why": "That's Strong."
+    },
+    {
+     "text": "Reads lag behind writes by a configured time or version count",
+     "answer": 1,
+     "why": "That's Bounded staleness."
+    },
+    {
+     "text": "Consistency guaranteed within a single client session",
+     "answer": 2,
+     "why": "That's Session."
+    },
+    {
+     "text": "Never out-of-order, but may be stale",
+     "answer": 3,
+     "why": "That's Consistent prefix."
+    },
+    {
+     "text": "Replicas converge over time; highest availability",
+     "answer": 4,
+     "why": "That's Eventual."
+    }
+   ],
+   "explain": "Strong → bounded → session → prefix → eventual.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-023",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A single-region shop app has unpredictable traffic: busy at times, idle for hours at others. Which TWO Cosmos DB options let capacity or cost follow demand? (Select two.)",
+   "options": [
+    {
+     "text": "Turning off automatic indexing on every property",
+     "why": "Indexing doesn't set capacity."
+    },
+    {
+     "text": "Autoscale with a maximum RU/s",
+     "why": "Correct. Autoscale adjusts capacity within a maximum you set."
+    },
+    {
+     "text": "Serverless, for intermittent traffic in one region",
+     "why": "Correct. Serverless charges for RUs consumed."
+    },
+    {
+     "text": "A fixed schema per container",
+     "why": "Cosmos DB is schema-agnostic; schema doesn't set capacity."
+    }
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "hint": "One option scales between limits. The other charges for what you use in a single region.",
+   "explain": "Autoscale or serverless to follow demand.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-024",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A global app enables multi-region writes. What availability SLA does Learn give?",
+   "options": [
+    {
+     "text": "100%",
+     "why": "Learn gives 99.999% for multi-region writes, not 100%."
+    },
+    {
+     "text": "99.9%",
+     "why": "Learn gives 99.999% for multi-region writes."
+    },
+    {
+     "text": "99.999%",
+     "why": "Correct. Accounts with multi-region writes have a 99.999% availability SLA."
+    },
+    {
+     "text": "99.95%",
+     "why": "Learn gives 99.999% for multi-region writes."
+    }
+   ],
+   "answer": 2,
+   "explain": "Multi-region writes → 99.999%.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-025",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "order",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Order these consistency levels from STRONGEST guarantee to WEAKEST.",
+   "steps": [
+    "Strong",
+    "Bounded staleness",
+    "Session",
+    "Consistent prefix",
+    "Eventual"
+   ],
+   "hint": "The strongest always returns the latest write. The weakest only promises that copies will match at some point.",
+   "explain": "Strong, bounded staleness, session, consistent prefix, eventual.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-026",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "One request unit is roughly the cost of reading a 1-KB item by its ID and partition key.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Reads and writes are guaranteed to complete in under 1 ms at the 99th percentile.",
+     "answer": false,
+     "why": "Learn: under 10 ms at the 99th percentile."
+    },
+    {
+     "text": "Shared throughput can be shared across up to 250 containers.",
+     "answer": false,
+     "why": "Up to 25 containers."
+    },
+    {
+     "text": "Eventual consistency gives the highest availability of the five levels.",
+     "answer": true,
+     "why": "Learn says so."
+    }
+   ],
+   "hint": "The latency promise is in milliseconds, but not that low. Shared throughput has a container limit well below 250.",
+   "explain": "RU ≈ 1-KB point read; <10 ms p99; 25 containers; eventual = most available.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-027",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Which Cosmos DB API is the native API, storing JSON documents queried with SQL-like syntax?",
+   "options": [
+    {
+     "text": "NoSQL (native)",
+     "why": "Correct. Cosmos DB for NoSQL is the native API."
+    },
+    {
+     "text": "MongoDB",
+     "why": "MongoDB uses BSON and MQL."
+    },
+    {
+     "text": "Apache Gremlin",
+     "why": "Gremlin is for graphs."
+    },
+    {
+     "text": "Apache Cassandra",
+     "why": "Cassandra uses column families and CQL."
+    }
+   ],
+   "answer": 0,
+   "explain": "Native API → NoSQL (formerly SQL API).",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-028",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A social network needs to store people and the relationships between them as vertices and edges. Which API fits?",
+   "options": [
+    {
+     "text": "Apache Gremlin",
+     "why": "Correct. Gremlin is designed for graph data with vertices and edges."
+    },
+    {
+     "text": "Table (key-value)",
+     "why": "Table is key-value."
+    },
+    {
+     "text": "NoSQL (JSON)",
+     "why": "NoSQL stores JSON documents."
+    },
+    {
+     "text": "MongoDB (BSON)",
+     "why": "MongoDB is document-based."
+    }
+   ],
+   "answer": 0,
+   "hint": "Vertices and edges describe one kind of database.",
+   "explain": "Graph → Gremlin.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-029",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A team has an Apache Cassandra workload and wants a fully managed cloud database with few code changes. Which API fits?",
+   "options": [
+    {
+     "text": "Table",
+     "why": "Table is for key-value."
+    },
+    {
+     "text": "Apache Cassandra",
+     "why": "Correct. Cosmos DB for Apache Cassandra suits migrating Cassandra workloads."
+    },
+    {
+     "text": "Apache Gremlin",
+     "why": "Gremlin is for graphs."
+    },
+    {
+     "text": "NoSQL",
+     "why": "NoSQL would need code changes."
+    }
+   ],
+   "answer": 1,
+   "hint": "They want few code changes. Which API speaks the language the workload already uses?",
+   "explain": "Cassandra apps → Cassandra API.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-030",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Cosmos DB for NoSQL was previously called the SQL API.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Cosmos DB for PostgreSQL is recommended for new projects.",
+     "answer": false,
+     "why": "It's on a retirement path and not recommended for new projects."
+    },
+    {
+     "text": "You choose the API when you create a Cosmos DB account.",
+     "answer": true,
+     "why": "Learn says so."
+    }
+   ],
+   "explain": "NoSQL = former SQL API; PostgreSQL offering retiring; API chosen at creation.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-031",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "An Azure Table Storage app needs global distribution and automatic indexing, with minimal code changes. Which API fits?",
+   "options": [
+    {
+     "text": "Cosmos DB for Table",
+     "why": "Correct. Cosmos DB for Table uses the Table Storage programming model and adds global distribution and indexing."
+    },
+    {
+     "text": "Apache Gremlin",
+     "why": "Gremlin is for graphs."
+    },
+    {
+     "text": "MongoDB (BSON)",
+     "why": "MongoDB uses MQL."
+    },
+    {
+     "text": "Apache Cassandra",
+     "why": "Cassandra uses CQL."
+    }
+   ],
+   "answer": 0,
+   "hint": "The app uses partition and row keys today. Which API keeps that style?",
+   "explain": "Table Storage apps → Cosmos DB for Table.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-032",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A team wants near-real-time analytics on its Cosmos DB for NoSQL data in Microsoft Fabric, without building ETL or consuming RUs. What does Learn describe?",
+   "options": [
+    {
+     "text": "Fabric mirroring",
+     "why": "Correct. Fabric mirroring replicates operational data into Fabric with no ETL and no RU consumption."
+    },
+    {
+     "text": "The Gremlin API",
+     "why": "Gremlin is a graph API."
+    },
+    {
+     "text": "Serverless throughput",
+     "why": "Serverless is a throughput mode."
+    },
+    {
+     "text": "Azure Data Factory nightly copies",
+     "why": "Nightly copies are ETL and not near-real-time."
+    }
+   ],
+   "answer": 0,
+   "hint": "Data is copied to Fabric continuously, without pipelines. What is the feature called?",
+   "explain": "No-ETL analytics in Fabric → Fabric mirroring.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-033",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A company wants to migrate an existing MongoDB application and use the full set of MongoDB Query Language features. What does Microsoft recommend?",
+   "options": [
+    {
+     "text": "Cosmos DB for Apache Gremlin",
+     "why": "Gremlin is for graphs."
+    },
+    {
+     "text": "Azure DocumentDB",
+     "why": "Correct. For migrating MongoDB apps or using full MQL, Microsoft recommends Azure DocumentDB."
+    },
+    {
+     "text": "Cosmos DB for Table",
+     "why": "Table is key-value."
+    },
+    {
+     "text": "Azure Table Storage",
+     "why": "Table Storage is key-value."
+    }
+   ],
+   "answer": 1,
+   "explain": "Full MQL migration → Azure DocumentDB.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-034",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each API to its query language or access style.",
+   "choices": [
+    "SQL-like syntax",
+    "MQL",
+    "CQL",
+    "Gremlin traversals",
+    "PartitionKey + RowKey endpoint"
+   ],
+   "items": [
+    {
+     "text": "Cosmos DB for NoSQL",
+     "answer": 0,
+     "why": "NoSQL uses SQL-like queries over JSON."
+    },
+    {
+     "text": "Cosmos DB for MongoDB",
+     "answer": 1,
+     "why": "MongoDB uses MQL."
+    },
+    {
+     "text": "Cosmos DB for Apache Cassandra",
+     "answer": 2,
+     "why": "Cassandra uses CQL."
+    },
+    {
+     "text": "Cosmos DB for Apache Gremlin",
+     "answer": 3,
+     "why": "Gremlin traverses graphs."
+    },
+    {
+     "text": "Cosmos DB for Table",
+     "answer": 4,
+     "why": "Table rows are fetched by PartitionKey and RowKey."
+    }
+   ],
+   "hint": "Each API has its own style: SQL, Mongo, Cassandra, graph traversals, or two keys.",
+   "explain": "Each API keeps its familiar language.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-035",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Why does Cosmos DB offer several APIs? Which TWO reasons match Learn? (Select two.)",
+   "options": [
+    {
+     "text": "Each API stores data in a completely separate database engine",
+     "why": "Internally, Cosmos DB stores data in its own format; the API is an abstraction layer."
+    },
+    {
+     "text": "It forces all apps to use SQL",
+     "why": "Each API keeps its own query style."
+    },
+    {
+     "text": "Existing apps can move with minimal code changes",
+     "why": "Correct. Portability with minimal code changes is the main benefit."
+    },
+    {
+     "text": "Teams can use familiar tools and syntax",
+     "why": "Correct. APIs let developers use familiar tools, libraries and syntax."
+    }
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "hint": "Think of developers with skills they already have, and companies that are migrating.",
+   "explain": "Familiar tools + portability.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-036",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A developer runs db.products.find({id: 123}) against Cosmos DB. Which API and storage format is this?",
+   "options": [
+    {
+     "text": "MongoDB API, data stored as BSON",
+     "why": "Correct. MQL calls like db.products.find() use the MongoDB API, which stores BSON."
+    },
+    {
+     "text": "NoSQL API, data stored as CSV",
+     "why": "NoSQL uses SQL-like queries over JSON."
+    },
+    {
+     "text": "Gremlin API, data stored as edges",
+     "why": "Gremlin uses traversals like g.V()."
+    },
+    {
+     "text": "Cassandra API, data stored as XML",
+     "why": "Cassandra uses CQL."
+    }
+   ],
+   "answer": 0,
+   "hint": "Look at the call: db.collection.find(). Which database uses that syntax?",
+   "explain": "MQL → MongoDB API → BSON.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-037",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each scenario to the best Cosmos DB API.",
+   "choices": [
+    "NoSQL",
+    "MongoDB",
+    "Table",
+    "Apache Cassandra",
+    "Apache Gremlin"
+   ],
+   "items": [
+    {
+     "text": "A new high-scale app wanting instant autoscale and automatic failover",
+     "answer": 0,
+     "why": "Microsoft recommends the native NoSQL API for this."
+    },
+    {
+     "text": "Fraud detection based on connections between accounts",
+     "answer": 4,
+     "why": "Relationships matter → graph."
+    },
+    {
+     "text": "Employees table where rows can have different columns, queried with CQL",
+     "answer": 3,
+     "why": "Column-family with CQL → Cassandra."
+    },
+    {
+     "text": "Existing Table Storage app that needs global distribution",
+     "answer": 2,
+     "why": "Table API keeps the same model."
+    },
+    {
+     "text": "Team with MongoDB driver expertise",
+     "answer": 1,
+     "why": "MongoDB API works with MongoDB drivers."
+    }
+   ],
+   "hint": "Find the clue in each scenario: existing code, data shape, or relationships.",
+   "explain": "Match the API to the data model and existing skills.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-038",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Internally, Cosmos DB stores data in its own format; the API is an abstraction layer.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "In Cassandra column-family tables, rows share one fixed set of columns.",
+     "answer": false,
+     "why": "Rows don't have to contain the same columns."
+    },
+    {
+     "text": "Gremlin represents entities as vertices and relationships as edges.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Fabric mirroring consumes request units on the transactional workload.",
+     "answer": false,
+     "why": "It runs analytics without consuming RUs or affecting the workload."
+    }
+   ],
+   "hint": "In a column-family database, rows may have different columns. Mirroring is separate from your app's workload.",
+   "explain": "Abstraction layer; flexible column families; vertices/edges; mirroring is RU-free.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-039",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A company is choosing a Cosmos DB API for a brand-new, high-scale app. Which TWO statements match Learn? (Select two.)",
+   "options": [
+    {
+     "text": "NoSQL is recommended for high scale",
+     "why": "Correct. NoSQL is recommended for high-scale scenarios with 99.999% SLA, autoscale and failover."
+    },
+    {
+     "text": "The PostgreSQL offering isn't for new projects",
+     "why": "Correct. It's on a retirement path."
+    },
+    {
+     "text": "MongoDB API is needed for SQL-like queries",
+     "why": "SQL-like queries come from the NoSQL API."
+    },
+    {
+     "text": "Graph APIs are best for shopping carts",
+     "why": "Shopping carts suit document or key-value models."
+    }
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explain": "New high-scale app → NoSQL API; avoid the retiring PostgreSQL offering.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m2-040",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A manager asks what the main benefit is of Cosmos DB supporting multiple APIs. What does Learn say?",
+   "options": [
+    {
+     "text": "Lower storage cost per GB",
+     "why": "Learn doesn't tie the APIs to storage cost."
+    },
+    {
+     "text": "Stronger consistency for every read",
+     "why": "Consistency is set by consistency levels, not APIs."
+    },
+    {
+     "text": "Automatic conversion to SQL Server",
+     "why": "APIs don't convert data to SQL Server."
+    },
+    {
+     "text": "Portability with minimal code changes",
+     "why": "Correct. The main benefit is portability: existing apps move with minimal code changes."
+    }
+   ],
+   "answer": 3,
+   "hint": "Think about moving an existing app into Cosmos DB. What stays mostly the same?",
+   "explain": "Main benefit of multiple APIs → portability.",
+   "origin": "lab500"
+  }
+ ]
+}

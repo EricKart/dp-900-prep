@@ -1,0 +1,390 @@
+{
+  "title": "DP-900: Microsoft Azure Data Fundamentals",
+  "exam": "DP-900",
+  "courseCode": "DP-900T00",
+  "site": "https://aryantripathi.dev/dp-900",
+  "repo": "https://github.com/EricKart/dp-900-prep",
+  "studyGuide": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900",
+  "mock": {
+    "questions": 50,
+    "minutes": 45
+  },
+  "skillAreas": [
+    {
+      "n": 1,
+      "title": "Describe core data concepts",
+      "weight": "25–30%",
+      "mockTarget": 14
+    },
+    {
+      "n": 2,
+      "title": "Identify considerations for relational data on Azure",
+      "weight": "20–25%",
+      "mockTarget": 12
+    },
+    {
+      "n": 3,
+      "title": "Describe considerations for working with non-relational data on Azure",
+      "weight": "15–20%",
+      "mockTarget": 9
+    },
+    {
+      "n": 4,
+      "title": "Describe an analytics workload on Azure",
+      "weight": "25–30%",
+      "mockTarget": 15
+    }
+  ],
+  "paths": [
+    {
+      "n": 1,
+      "id": "lp1",
+      "short": "Core data concepts",
+      "title": "Explore core data concepts",
+      "skillArea": 1,
+      "minutes": 43,
+      "learnUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-core-data-concepts/",
+      "modules": [
+        {
+          "n": 1,
+          "id": "lp1m1",
+          "slug": "explore-core-data-concepts",
+          "title": "Explore core data concepts",
+          "minutes": 28,
+          "learnUrl": "https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/",
+          "units": [
+            {
+              "u": "U02",
+              "title": "Identify data formats",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/2-data-formats",
+              "exercise": false
+            },
+            {
+              "u": "U03",
+              "title": "Explore file storage",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/3-file-storage",
+              "exercise": false
+            },
+            {
+              "u": "U04",
+              "title": "Explore databases",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/4-databases",
+              "exercise": false
+            },
+            {
+              "u": "U05",
+              "title": "Explore transactional data processing",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/5-transactional-data-processing",
+              "exercise": false
+            },
+            {
+              "u": "U06",
+              "title": "Explore analytical data processing",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/6-analytical-processing",
+              "exercise": false
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "id": "lp1m2",
+          "slug": "explore-roles-responsibilities-world-of-data",
+          "title": "Explore data roles and services",
+          "minutes": 15,
+          "learnUrl": "https://learn.microsoft.com/en-us/training/modules/explore-roles-responsibilities-world-of-data/",
+          "units": [
+            {
+              "u": "U02",
+              "title": "Explore job roles in the world of data",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-roles-responsibilities-world-of-data/2-explore-job-roles",
+              "exercise": false
+            },
+            {
+              "u": "U03",
+              "title": "Identify data services",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-roles-responsibilities-world-of-data/3-data-services",
+              "exercise": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "id": "lp2",
+      "short": "Relational data",
+      "title": "Explore relational data in Azure",
+      "skillArea": 2,
+      "minutes": 65,
+      "learnUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-relational-data/",
+      "modules": [
+        {
+          "n": 1,
+          "id": "lp2m1",
+          "slug": "explore-relational-data-offerings",
+          "title": "Explore fundamental relational data concepts",
+          "minutes": 30,
+          "learnUrl": "https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/",
+          "units": [
+            {
+              "u": "U02",
+              "title": "Understand relational data",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/2-understand-relational-data",
+              "exercise": false
+            },
+            {
+              "u": "U03",
+              "title": "Understand normalization",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/3-normalization",
+              "exercise": false
+            },
+            {
+              "u": "U04",
+              "title": "Explore SQL",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/4-query-with-sql",
+              "exercise": false
+            },
+            {
+              "u": "U05",
+              "title": "Describe database objects",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/5-database-objects",
+              "exercise": false
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "id": "lp2m2",
+          "slug": "explore-provision-deploy-relational-database-offerings-azure",
+          "title": "Explore relational database services in Azure",
+          "minutes": 35,
+          "learnUrl": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/",
+          "units": [
+            {
+              "u": "U02",
+              "title": "Describe Azure SQL services and capabilities",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+              "exercise": false
+            },
+            {
+              "u": "U03",
+              "title": "Describe Azure services for open-source databases",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source",
+              "exercise": false
+            },
+            {
+              "u": "U04",
+              "title": "Exercise: Explore Azure relational database services",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/4-exercise-provision-relational-azure-data-services",
+              "exercise": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "id": "lp3",
+      "short": "Non-relational data",
+      "title": "Explore non-relational data in Azure",
+      "skillArea": 3,
+      "minutes": 73,
+      "learnUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-non-relational-data/",
+      "modules": [
+        {
+          "n": 1,
+          "id": "lp3m1",
+          "slug": "explore-provision-deploy-non-relational-data-services-azure",
+          "title": "Explore Azure Storage for nonrelational data",
+          "minutes": 41,
+          "learnUrl": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/",
+          "units": [
+            {
+              "u": "U02",
+              "title": "Explore Azure blob storage",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+              "exercise": false
+            },
+            {
+              "u": "U03",
+              "title": "Explore Azure Data Lake Storage Gen2",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2",
+              "exercise": false
+            },
+            {
+              "u": "U04",
+              "title": "Explore Microsoft OneLake in Fabric",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/3a-one-lake",
+              "exercise": false
+            },
+            {
+              "u": "U05",
+              "title": "Explore Azure Files",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files",
+              "exercise": false
+            },
+            {
+              "u": "U06",
+              "title": "Explore Azure Tables",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables",
+              "exercise": false
+            },
+            {
+              "u": "U07",
+              "title": "Exercise: Explore Azure Storage",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/6-exercise-azure-storage",
+              "exercise": true
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "id": "lp3m2",
+          "slug": "explore-non-relational-data-stores-azure",
+          "title": "Explore fundamentals of Azure Cosmos DB",
+          "minutes": 32,
+          "learnUrl": "https://learn.microsoft.com/en-us/training/modules/explore-non-relational-data-stores-azure/",
+          "units": [
+            {
+              "u": "U02",
+              "title": "Describe Azure Cosmos DB",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+              "exercise": false
+            },
+            {
+              "u": "U03",
+              "title": "Identify Azure Cosmos DB APIs",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+              "exercise": false
+            },
+            {
+              "u": "U04",
+              "title": "Exercise: Explore Azure Cosmos DB",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-non-relational-data-stores-azure/4-exercise-explore-cosmos-db",
+              "exercise": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "id": "lp4",
+      "short": "Analytics",
+      "title": "Explore data analytics in Azure",
+      "skillArea": 4,
+      "minutes": 128,
+      "learnUrl": "https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-data-warehouse-analytics/",
+      "modules": [
+        {
+          "n": 1,
+          "id": "lp4m1",
+          "slug": "examine-components-of-modern-data-warehouse",
+          "title": "Explore fundamentals of large-scale analytics",
+          "minutes": 51,
+          "learnUrl": "https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/",
+          "units": [
+            {
+              "u": "U02",
+              "title": "Describe data warehousing architecture",
+              "url": "https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+              "exercise": false
+            },
+            {
+              "u": "U03",
+              "title": "Explore data ingestion pipelines",
+              "url": "https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+              "exercise": false
+            },
+            {
+              "u": "U04",
+              "title": "Explore analytical data stores",
+              "url": "https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+              "exercise": false
+            },
+            {
+              "u": "U05",
+              "title": "Exercise: Explore data analytics in Microsoft Fabric",
+              "url": "https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/5-exercise-data-analytics-fabric",
+              "exercise": true
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "id": "lp4m2",
+          "slug": "explore-fundamentals-stream-processing",
+          "title": "Explore fundamentals of real-time analytics",
+          "minutes": 38,
+          "learnUrl": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/",
+          "units": [
+            {
+              "u": "U02",
+              "title": "Understand batch and stream processing",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/2-batch-stream",
+              "exercise": false
+            },
+            {
+              "u": "U03",
+              "title": "Explore common elements of stream processing architecture",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+              "exercise": false
+            },
+            {
+              "u": "U04",
+              "title": "Explore Microsoft Fabric Real-Time Intelligence",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/4-fabric-real-time-intelligence",
+              "exercise": false
+            },
+            {
+              "u": "U05",
+              "title": "Explore Apache Spark structured streaming",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/5-spark-streaming",
+              "exercise": false
+            },
+            {
+              "u": "U06",
+              "title": "Exercise: Explore Microsoft Fabric Real-Time Intelligence",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/6-exercise-real-time-intelligence",
+              "exercise": true
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "id": "lp4m3",
+          "slug": "explore-fundamentals-data-visualization",
+          "title": "Explore fundamentals of data visualization",
+          "minutes": 39,
+          "learnUrl": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/",
+          "units": [
+            {
+              "u": "U02",
+              "title": "Describe Power BI tools and workflow",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+              "exercise": false
+            },
+            {
+              "u": "U03",
+              "title": "Describe core concepts of data modeling",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/3-data-modeling",
+              "exercise": false
+            },
+            {
+              "u": "U04",
+              "title": "Describe considerations for data visualization",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+              "exercise": false
+            },
+            {
+              "u": "U05",
+              "title": "Exercise - Explore fundamentals of data visualization with Power BI",
+              "url": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/5-exercise-power-bi",
+              "exercise": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

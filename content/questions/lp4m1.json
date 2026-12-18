@@ -1,0 +1,1759 @@
+{
+ "module": "lp4m1",
+ "title": "Explore fundamentals of large-scale analytics",
+ "questions": [
+  {
+   "id": "lp4m1-001",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A company wants all analytics layers (storage, pipelines, warehouse and reports) in a single SaaS workspace on one tenant-wide lake. Which platform fits?",
+   "options": [
+    {
+     "text": "Azure Table Storage",
+     "why": "Table Storage is key-value storage."
+    },
+    {
+     "text": "Azure SQL Managed Instance",
+     "why": "Managed Instance is an OLTP database."
+    },
+    {
+     "text": "Microsoft Fabric",
+     "why": "Correct. Fabric organizes all layers into one SaaS workspace on OneLake."
+    },
+    {
+     "text": "Azure Databricks",
+     "why": "Databricks is a Spark platform in your subscription, not a single SaaS workspace."
+    }
+   ],
+   "answer": 2,
+   "hint": "One SaaS workspace with every analytics layer on a single lake.",
+   "explain": "All layers, one SaaS workspace → Fabric.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-002",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Which Azure analytics platform is built on Apache Spark and runs as a managed service inside your Azure subscription?",
+   "options": [
+    {
+     "text": "Azure Databricks",
+     "why": "Correct. Azure Databricks is built on Apache Spark and runs in your subscription."
+    },
+    {
+     "text": "Power BI",
+     "why": "Power BI is for visualization."
+    },
+    {
+     "text": "Microsoft Fabric",
+     "why": "Fabric is a SaaS platform on OneLake."
+    },
+    {
+     "text": "Azure Files",
+     "why": "Azure Files is for file shares."
+    }
+   ],
+   "answer": 0,
+   "hint": "It's based on Spark and runs inside your own subscription, so it isn't the SaaS option.",
+   "explain": "Spark platform in your subscription → Azure Databricks.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-003",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "A semantic model is the tabular model that underpins Power BI and Fabric.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Today's preferred analytical model is the multidimensional cube.",
+     "answer": false,
+     "why": "Today the preferred approach is a semantic model; cubes are historical."
+    },
+    {
+     "text": "Azure Databricks uses XML as its native storage format.",
+     "answer": false,
+     "why": "Databricks, like Fabric, uses Delta Lake."
+    }
+   ],
+   "explain": "Semantic models replace cubes; both platforms use Delta Lake.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-004",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "In Azure Databricks, which component provides governance with fine-grained access control, data lineage and discovery?",
+   "options": [
+    {
+     "text": "Unity Catalog",
+     "why": "Correct. Unity Catalog is the unified governance layer."
+    },
+    {
+     "text": "Genie",
+     "why": "Genie is the natural-language Q&A interface."
+    },
+    {
+     "text": "Delta Lake",
+     "why": "Delta Lake is the storage format."
+    },
+    {
+     "text": "Databricks SQL",
+     "why": "Databricks SQL runs analytical queries."
+    }
+   ],
+   "answer": 0,
+   "hint": "Governance, lineage and discovery in one place. Which component's name suggests a central list of data?",
+   "explain": "Databricks governance → Unity Catalog.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-005",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A business user wants to ask 'What were last quarter's top products?' in plain English over Databricks data, without writing SQL. Which feature fits?",
+   "options": [
+    {
+     "text": "Unity Catalog",
+     "why": "Unity Catalog governs data; it doesn't answer questions."
+    },
+    {
+     "text": "Genie in Databricks",
+     "why": "Correct. Genie generates and runs SQL from natural-language questions over Unity Catalog data."
+    },
+    {
+     "text": "SSAS cubes",
+     "why": "SSAS is a historical cube technology."
+    },
+    {
+     "text": "Lakeflow pipelines",
+     "why": "Lakeflow builds pipelines."
+    }
+   ],
+   "answer": 1,
+   "hint": "Questions in plain English over Databricks data. It's a feature with a friendly name.",
+   "explain": "Natural-language Q&A in Databricks → Genie.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-006",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A Fabric semantic model needs to read Delta tables in OneLake directly, without importing a separate copy of the data. Which mode does Learn describe?",
+   "options": [
+    {
+     "text": "Serverless SQL",
+     "why": "Serverless SQL isn't the model mode Learn describes."
+    },
+    {
+     "text": "Import mode with refresh",
+     "why": "Import copies the data into the model."
+    },
+    {
+     "text": "Cube pre-aggregation",
+     "why": "Cubes pre-aggregated data, a historical approach."
+    },
+    {
+     "text": "Direct Lake",
+     "why": "Correct. Direct Lake loads data directly from Delta tables in OneLake without importing a copy."
+    }
+   ],
+   "answer": 3,
+   "hint": "The model reads the tables straight from where they are.",
+   "explain": "No separate copy → Direct Lake.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-007",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "In a semantic model, when are DAX measure aggregations computed?",
+   "options": [
+    {
+     "text": "When the model is deleted",
+     "why": "Deleting a model doesn't compute anything."
+    },
+    {
+     "text": "Once a year",
+     "why": "Aggregations aren't scheduled yearly."
+    },
+    {
+     "text": "Before the data is loaded",
+     "why": "Pre-computing in advance is how cubes worked."
+    },
+    {
+     "text": "At query time",
+     "why": "Correct. Semantic models compute aggregations at query time rather than storing them in advance."
+    }
+   ],
+   "answer": 3,
+   "hint": "Older cubes calculated totals in advance. Does a modern semantic model wait until someone asks?",
+   "explain": "Semantic model: DAX measures computed at query time.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-008",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each Fabric component to its role.",
+   "choices": [
+    "Fabric Lakehouse",
+    "Fabric Warehouse",
+    "Fabric Data Factory",
+    "Power BI"
+   ],
+   "items": [
+    {
+     "text": "Lake storage with a SQL analytics endpoint over Delta tables",
+     "answer": 0,
+     "why": "That's the Lakehouse."
+    },
+    {
+     "text": "Fully managed relational warehouse queried with T-SQL",
+     "answer": 1,
+     "why": "That's the Warehouse."
+    },
+    {
+     "text": "Pipelines and low-code transformations for ingestion",
+     "answer": 2,
+     "why": "That's Data Factory."
+    },
+    {
+     "text": "Reports, dashboards and semantic models",
+     "answer": 3,
+     "why": "That's Power BI."
+    }
+   ],
+   "explain": "Lakehouse, Warehouse, Data Factory, Power BI.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-009",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each Azure Databricks component to its role.",
+   "choices": [
+    "Databricks SQL",
+    "Databricks Notebooks",
+    "Unity Catalog",
+    "Genie"
+   ],
+   "items": [
+    {
+     "text": "SQL warehouses (serverless, pro or classic) for analytical queries",
+     "answer": 0,
+     "why": "That's Databricks SQL."
+    },
+    {
+     "text": "Collaborative Python, SQL, Scala and R for pipelines and ML",
+     "answer": 1,
+     "why": "That's Notebooks."
+    },
+    {
+     "text": "Access control, lineage and discovery for data and AI assets",
+     "answer": 2,
+     "why": "That's Unity Catalog."
+    },
+    {
+     "text": "Ask questions in natural language and get query results",
+     "answer": 3,
+     "why": "That's Genie."
+    }
+   ],
+   "hint": "SQL analytics, code documents, governance or plain-language questions?",
+   "explain": "SQL, notebooks, governance, natural-language Q&A.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-010",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "An architect lists the general elements of a large-scale analytics architecture. Which TWO are on Learn's list? (Select two.)",
+   "options": [
+    {
+     "text": "Data ingestion and processing",
+     "why": "Correct. Ingestion and processing is a core element."
+    },
+    {
+     "text": "An analytical data model",
+     "why": "Correct. Analytical data models make reporting easier."
+    },
+    {
+     "text": "A point-of-sale till system",
+     "why": "A till system is an OLTP source, not an architecture element."
+    },
+    {
+     "text": "A VPN gateway for every analyst",
+     "why": "VPN gateways aren't part of this architecture."
+    }
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "hint": "Think of the stages between source systems and reports. Tills and gateways aren't stages.",
+   "explain": "Ingest → store → model → visualize (plus AI assistance).",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-011",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Large volumes of data are processed in parallel during ingestion. What does Learn say often performs this processing?",
+   "options": [
+    {
+     "text": "A single laptop running Excel",
+     "why": "A single machine can't process high volumes in parallel."
+    },
+    {
+     "text": "The OLTP database during business hours",
+     "why": "Running heavy processing on OLTP hurts live apps."
+    },
+    {
+     "text": "Distributed systems using multi-node clusters",
+     "why": "Correct. Processing is often done by distributed systems using multi-node clusters."
+    },
+    {
+     "text": "A printed report",
+     "why": "A report doesn't process data."
+    }
+   ],
+   "answer": 2,
+   "hint": "\"In parallel\" means many machines sharing the work.",
+   "explain": "High-volume parallel processing → distributed clusters.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-012",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A team must choose between Fabric and Databricks. They want code-first Spark workflows, multicloud portability and a platform their engineers already know. Which fits better?",
+   "options": [
+    {
+     "text": "Microsoft Fabric Warehouse",
+     "why": "Fabric Warehouse is T-SQL warehousing."
+    },
+    {
+     "text": "Azure Databricks",
+     "why": "Correct. Databricks is a common choice for code-first Spark, multicloud portability and existing expertise."
+    },
+    {
+     "text": "Power BI alone",
+     "why": "Power BI is visualization."
+    },
+    {
+     "text": "Azure Table Storage",
+     "why": "Table Storage is key-value storage."
+    }
+   ],
+   "answer": 1,
+   "explain": "Code-first Spark + multicloud + existing skills → Databricks.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-013",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Copilot in Fabric and Power BI can't help with DAX or SQL queries.",
+     "answer": false,
+     "why": "Learn: Copilot helps generate DAX and SQL queries."
+    },
+    {
+     "text": "Genie answers questions over data registered in Unity Catalog.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Self-service reporting is limited to data engineers.",
+     "answer": false,
+     "why": "Non-technical users can perform self-service analysis and reporting."
+    },
+    {
+     "text": "Historically, cubes stored pre-aggregated values across dimensions.",
+     "answer": true,
+     "why": "Learn says so."
+    }
+   ],
+   "hint": "AI assistants help with code, and self-service means business users can do it themselves.",
+   "explain": "Copilot and Genie help; self-service is for everyone; cubes pre-aggregated.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-014",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A report must show KPIs, trends and comparisons, and analysts also build from the model. Where does visualization sit in Learn's architecture?",
+   "options": [
+    {
+     "text": "Before ingestion, to design the source data",
+     "why": "Visualization comes after data is ingested and modeled."
+    },
+    {
+     "text": "At the end, consuming models and stores",
+     "why": "Correct. Analysts consume analytical models and stores to create reports and dashboards."
+    },
+    {
+     "text": "Inside the OLTP database",
+     "why": "Reports read analytical models, not OLTP internals."
+    },
+    {
+     "text": "Between OLTP writes",
+     "why": "Visualization isn't part of transaction writes."
+    }
+   ],
+   "answer": 1,
+   "explain": "Visualization consumes models and stores.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-015",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each AI feature to the platform Learn associates it with.",
+   "choices": [
+    "Microsoft Fabric / Power BI",
+    "Azure Databricks"
+   ],
+   "items": [
+    {
+     "text": "Copilot generates DAX and summarizes reports",
+     "answer": 0,
+     "why": "Copilot is in Fabric and Power BI."
+    },
+    {
+     "text": "Genie generates and runs SQL over Unity Catalog data",
+     "answer": 1,
+     "why": "Genie is in Databricks."
+    },
+    {
+     "text": "Natural-language help writing SQL in the warehouse",
+     "answer": 0,
+     "why": "Copilot in Fabric helps write SQL."
+    },
+    {
+     "text": "Conversational interface for questions over governed tables",
+     "answer": 1,
+     "why": "That's Genie."
+    }
+   ],
+   "hint": "One platform's assistant is Copilot. The other has Genie.",
+   "explain": "Copilot → Fabric/Power BI; Genie → Databricks.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-016",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A company uses Microsoft Fabric. Which TWO statements about its storage match Learn? (Select two.)",
+   "options": [
+    {
+     "text": "Every Fabric workload reads and writes OneLake directly",
+     "why": "Correct. Fabric services read from and write to OneLake directly instead of copying between silos."
+    },
+    {
+     "text": "Delta Lake is the standard format for lakehouse data",
+     "why": "Correct. Delta Lake is the standard open-source lakehouse format."
+    },
+    {
+     "text": "Fabric stores lakehouse tables as XML",
+     "why": "Lakehouse tables use Delta Lake."
+    },
+    {
+     "text": "Each workload keeps its own separate copy of the data",
+     "why": "Avoiding separate copies is the point of OneLake."
+    }
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explain": "OneLake + Delta Lake, no silos.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-017",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "Which Fabric component would a team choose for structured analytics with strong schema enforcement, queried with T-SQL?",
+   "options": [
+    {
+     "text": "Fabric Lakehouse notebooks",
+     "why": "Lakehouse notebooks suit Spark and mixed data."
+    },
+    {
+     "text": "OneLake shortcuts",
+     "why": "Shortcuts reference external storage."
+    },
+    {
+     "text": "Eventstream",
+     "why": "Eventstream handles streaming ingestion."
+    },
+    {
+     "text": "Fabric Warehouse",
+     "why": "Correct. Fabric Warehouse is a fully managed relational warehouse with T-SQL and strong schema enforcement."
+    }
+   ],
+   "answer": 3,
+   "hint": "Strong schema and T-SQL for structured data: which store is the relational one?",
+   "explain": "T-SQL + strong schema enforcement → Fabric Warehouse.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-018",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Azure Databricks runs as a managed service inside your Azure subscription.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Databricks SQL warehouses come in a single classic type.",
+     "answer": false,
+     "why": "Learn lists serverless, pro and classic SQL warehouses."
+    },
+    {
+     "text": "Direct Lake mode imports a separate copy of the data into the semantic model.",
+     "answer": false,
+     "why": "Direct Lake loads directly from Delta tables without importing a copy."
+    },
+    {
+     "text": "Fabric Lakehouse exposes data through a SQL analytics endpoint.",
+     "answer": true,
+     "why": "Learn says so."
+    }
+   ],
+   "hint": "Direct Lake avoids making a copy. Databricks SQL warehouses come in more than one type.",
+   "explain": "Databricks in your subscription; SQL warehouse types; Direct Lake avoids copies; Lakehouse SQL endpoint.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-019",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Data in Amazon S3 must stay in place for compliance, but analysts want to query it from a Fabric Lakehouse. What fits?",
+   "options": [
+    {
+     "text": "A OneLake shortcut",
+     "why": "Correct. A shortcut is a live reference to external storage, with no movement or duplication."
+    },
+    {
+     "text": "An Eventstream",
+     "why": "Eventstream ingests streaming events."
+    },
+    {
+     "text": "Mirroring into OneLake",
+     "why": "Mirroring replicates databases into OneLake."
+    },
+    {
+     "text": "A nightly copy pipeline",
+     "why": "A copy pipeline moves data out of S3."
+    }
+   ],
+   "answer": 0,
+   "explain": "Query in place, no copy → shortcut.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-020",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "An analyst who doesn't write code wants reusable, visual transformation logic in Fabric. Which tool fits?",
+   "options": [
+    {
+     "text": "Azure Data Explorer",
+     "why": "Data Explorer queries logs."
+    },
+    {
+     "text": "Lakeflow pipelines",
+     "why": "Lakeflow is Databricks' declarative framework."
+    },
+    {
+     "text": "Fabric Notebooks",
+     "why": "Notebooks are code-first."
+    },
+    {
+     "text": "Dataflows Gen2",
+     "why": "Correct. Dataflows Gen2 are low-code and visual, using Power Query."
+    }
+   ],
+   "answer": 3,
+   "explain": "Low-code, visual → Dataflows Gen2.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-021",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "An Azure SQL database must be continuously copied into OneLake in near-real-time, without writing pipelines. Which Fabric feature fits?",
+   "options": [
+    {
+     "text": "Shortcuts",
+     "why": "Shortcuts reference storage; they don't replicate databases."
+    },
+    {
+     "text": "Dataflows Gen2",
+     "why": "Dataflows are scheduled transformations."
+    },
+    {
+     "text": "Mirroring",
+     "why": "Correct. Mirroring continuously replicates databases such as Azure SQL Database into OneLake."
+    },
+    {
+     "text": "Notebooks",
+     "why": "Notebooks would require code."
+    }
+   ],
+   "answer": 2,
+   "hint": "Continuous copying of a whole database with no pipelines to write.",
+   "explain": "Continuous near-real-time database replica → mirroring.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-022",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Fabric Data Factory is the recommended starting point for pipeline-based ingestion in Fabric.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "OneLake shortcuts copy external data into Fabric every night.",
+     "answer": false,
+     "why": "Shortcuts are live references with no movement or duplication."
+    },
+    {
+     "text": "Eventstream can't connect to Apache Kafka.",
+     "answer": false,
+     "why": "Eventstream connects to Event Hubs, Kafka, IoT Hub and custom endpoints."
+    }
+   ],
+   "explain": "Data Factory first; shortcuts don't copy; Eventstream reads Kafka.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-023",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "IoT devices send continuous events through Azure IoT Hub, and the team wants them filtered and landed in an Eventhouse. Which Fabric tool fits?",
+   "options": [
+    {
+     "text": "OneLake shortcuts",
+     "why": "Shortcuts reference storage."
+    },
+    {
+     "text": "Mirroring",
+     "why": "Mirroring replicates databases."
+    },
+    {
+     "text": "Dataflows Gen2",
+     "why": "Dataflows are batch transformations."
+    },
+    {
+     "text": "Eventstream",
+     "why": "Correct. Eventstream ingests, routes, filters and transforms streaming events."
+    }
+   ],
+   "answer": 3,
+   "hint": "The events are continuous, and they need filtering on the way in.",
+   "explain": "Live events → Eventstream.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-024",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A team needs a pipeline outside Fabric that loads an Azure SQL Database from on-premises sources. Which service does Learn describe?",
+   "options": [
+    {
+     "text": "Power BI",
+     "why": "Power BI visualizes data."
+    },
+    {
+     "text": "Azure Data Factory",
+     "why": "Correct. Azure Data Factory is the standalone service for pipelines outside Fabric, including hybrid sources."
+    },
+    {
+     "text": "Fabric Eventstream",
+     "why": "Eventstream handles streaming events in Fabric."
+    },
+    {
+     "text": "OneLake file explorer",
+     "why": "OneLake file explorer browses OneLake."
+    }
+   ],
+   "answer": 1,
+   "hint": "The pipeline has to run outside Fabric, on-premises sources included.",
+   "explain": "Pipelines outside Fabric → Azure Data Factory.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-025",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A source has no built-in connector and needs custom transformation logic before landing in a Lakehouse Delta table. What does Learn suggest?",
+   "options": [
+    {
+     "text": "OneLake shortcuts",
+     "why": "Shortcuts reference storage locations; they don't transform data."
+    },
+    {
+     "text": "Mirroring",
+     "why": "Mirroring supports specific databases."
+    },
+    {
+     "text": "Dataflows Gen2 by themselves",
+     "why": "Dataflows are low-code; Learn points to notebooks for this case."
+    },
+    {
+     "text": "Fabric Notebooks",
+     "why": "Correct. Notebooks are a code-first escape hatch when no connector exists or custom logic is needed."
+    }
+   ],
+   "answer": 3,
+   "hint": "No connector and custom logic means writing code.",
+   "explain": "No connector + custom logic → notebooks.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-026",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A pipeline must load files, run a stored procedure, then invoke a notebook, in one workflow. What are these steps called in a Fabric pipeline?",
+   "options": [
+    {
+     "text": "Shortcuts",
+     "why": "Shortcuts are references to storage."
+    },
+    {
+     "text": "Partitions",
+     "why": "Partitions organize data."
+    },
+    {
+     "text": "Activities",
+     "why": "Correct. Pipelines consist of one or more activities that operate on data."
+    },
+    {
+     "text": "Eventhouses",
+     "why": "Eventhouses host KQL databases."
+    }
+   ],
+   "answer": 2,
+   "hint": "Copying, running a procedure, calling a notebook: what is each step in a pipeline called?",
+   "explain": "Pipeline steps → activities.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-027",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each ingestion need to the Fabric tool.",
+   "choices": [
+    "Pipelines",
+    "Dataflows Gen2",
+    "Shortcuts",
+    "Mirroring",
+    "Eventstream"
+   ],
+   "items": [
+    {
+     "text": "Orchestrate multi-step movement in sequence or parallel",
+     "answer": 0,
+     "why": "Pipelines orchestrate activities."
+    },
+    {
+     "text": "Visual Power Query transformations",
+     "answer": 1,
+     "why": "Dataflows Gen2 use Power Query."
+    },
+    {
+     "text": "Reference Google Cloud Storage data without copying",
+     "answer": 2,
+     "why": "Shortcuts reference external storage."
+    },
+    {
+     "text": "Replicate a Snowflake database continuously",
+     "answer": 3,
+     "why": "Mirroring supports Snowflake."
+    },
+    {
+     "text": "Route and filter Kafka events",
+     "answer": 4,
+     "why": "Eventstream handles streaming events."
+    }
+   ],
+   "explain": "Five Fabric ingestion doors.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-028",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "After mirroring a Cosmos DB database into Fabric, how do analysts query the replicated data?",
+   "options": [
+    {
+     "text": "By exporting all of it to CSV files first",
+     "why": "No export is needed."
+    },
+    {
+     "text": "Through its automatic SQL analytics endpoint",
+     "why": "Correct. Mirrored data is queryable through a SQL analytics endpoint that Fabric creates."
+    },
+    {
+     "text": "Through an Azure Files share mapped to Fabric",
+     "why": "Azure Files isn't involved."
+    },
+    {
+     "text": "Through the Cosmos DB portal and nothing else",
+     "why": "The data is in OneLake and queryable in Fabric."
+    }
+   ],
+   "answer": 1,
+   "hint": "Mirrored data can be queried with T-SQL. Fabric creates something for that automatically.",
+   "explain": "Mirrored databases get a SQL analytics endpoint.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-029",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Which TWO statements about Azure Data Factory and Fabric Data Factory are true? (Select two.)",
+   "options": [
+    {
+     "text": "Fabric Data Factory can't save output to a Warehouse",
+     "why": "Pipelines can save to a Lakehouse or Warehouse."
+    },
+    {
+     "text": "Azure Data Factory uses linked services instead of connections",
+     "why": "Correct. ADF uses linked services; Fabric uses connections."
+    },
+    {
+     "text": "Both use a pipeline-based model",
+     "why": "Correct. Both use pipelines, so skills transfer."
+    },
+    {
+     "text": "Azure Data Factory runs inside Fabric alone",
+     "why": "ADF is the standalone service outside Fabric."
+    }
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "hint": "They share the same design approach, but one of them has an older name for its saved connections.",
+   "explain": "Same pipeline model; linked services vs connections.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-030",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "In Azure Databricks, a team wants to declare what output tables should contain and let the platform handle ordering, dependencies and incremental updates. Which option fits?",
+   "options": [
+    {
+     "text": "OneLake shortcuts",
+     "why": "Shortcuts are a Fabric storage feature."
+    },
+    {
+     "text": "Fabric Eventstream",
+     "why": "Eventstream is a Fabric streaming tool."
+    },
+    {
+     "text": "Lakeflow pipelines",
+     "why": "Correct. Lakeflow pipelines are declarative and handle execution order and incremental processing."
+    },
+    {
+     "text": "Databricks Notebooks by themselves",
+     "why": "Notebooks are better for ad-hoc work."
+    }
+   ],
+   "answer": 2,
+   "hint": "\"Declare what the output should contain\": which Databricks option is declarative?",
+   "explain": "Declarative, incremental Databricks pipelines → Lakeflow.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-031",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A company must keep data in its own ADLS Gen2 account for cost reasons, but wants it to appear inside a Fabric Lakehouse with no pipelines. Which choice fits, and why?",
+   "options": [
+    {
+     "text": "Mirroring, because it copies files nightly",
+     "why": "Mirroring continuously replicates databases; it isn't a nightly file copy."
+    },
+    {
+     "text": "A shortcut, because it references data in place",
+     "why": "Correct. Shortcuts make external data appear in the Lakehouse with no movement or duplication."
+    },
+    {
+     "text": "An Eventhouse, because it stores files",
+     "why": "Eventhouses host KQL databases for streaming data."
+    },
+    {
+     "text": "Dataflows Gen2, because they avoid storage",
+     "why": "Dataflows transform and load data."
+    }
+   ],
+   "answer": 1,
+   "explain": "Stay in place + appear in Fabric → shortcut.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-032",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each scenario to the best ingestion option.",
+   "choices": [
+    "Fabric Notebooks",
+    "Azure Data Factory",
+    "Lakeflow pipelines",
+    "Mirroring"
+   ],
+   "items": [
+    {
+     "text": "Read a REST API that has no Fabric connector, in PySpark",
+     "answer": 0,
+     "why": "Notebooks are the code-first option."
+    },
+    {
+     "text": "Integrate on-premises sources into Azure SQL Database, outside Fabric",
+     "answer": 1,
+     "why": "ADF handles hybrid pipelines outside Fabric."
+    },
+    {
+     "text": "Production incremental pipelines on Delta Lake in Databricks",
+     "answer": 2,
+     "why": "Lakeflow is declarative and incremental."
+    },
+    {
+     "text": "Keep OneLake in sync with an operational Azure SQL database",
+     "answer": 3,
+     "why": "Mirroring replicates continuously."
+    }
+   ],
+   "hint": "Custom code, pipelines outside Fabric, declarative pipelines in Databricks, or a continuous copy?",
+   "explain": "Pick by platform, coding style and freshness.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-033",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Mirroring requires you to author a pipeline for each table.",
+     "answer": false,
+     "why": "You configure the source once; Fabric handles change tracking and replication."
+    },
+    {
+     "text": "Eventstream can land events in an Eventhouse that hosts KQL databases.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Databricks Notebooks can be scheduled as jobs.",
+     "answer": true,
+     "why": "Learn says notebooks can be operationalized as jobs."
+    },
+    {
+     "text": "OneLake shortcuts are limited to Azure storage accounts.",
+     "answer": false,
+     "why": "Shortcuts can also point to Amazon S3 and Google Cloud Storage."
+    }
+   ],
+   "hint": "Mirroring exists so that you don't build pipelines. Shortcuts can reach beyond Azure.",
+   "explain": "Mirroring is pipeline-free; Eventhouse; scheduled notebooks; GCS shortcuts.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-034",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A data lead compares shortcuts and mirroring. Which TWO statements are correct? (Select two.)",
+   "options": [
+    {
+     "text": "Mirroring replicates a database into OneLake in near-real-time",
+     "why": "Correct. Mirroring continuously replicates into OneLake."
+    },
+    {
+     "text": "Shortcuts continuously copy databases",
+     "why": "Shortcuts don't copy."
+    },
+    {
+     "text": "Mirroring needs a pipeline per table",
+     "why": "Mirroring needs no pipeline authoring."
+    },
+    {
+     "text": "Shortcuts avoid data movement and duplication",
+     "why": "Correct. Shortcuts are live references without copying."
+    }
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "hint": "One points to data where it is; the other keeps a copy up to date.",
+   "explain": "Shortcut = reference; mirror = replica.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-035",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A team builds a Fabric pipeline and wants one step to run a notebook and another to run a stored procedure, then save the results to a Warehouse. What does Learn say?",
+   "options": [
+    {
+     "text": "Results can't be saved to a Warehouse",
+     "why": "Warehouses are supported destinations."
+    },
+    {
+     "text": "Pipelines just copy files",
+     "why": "Pipelines do more than copy files."
+    },
+    {
+     "text": "Notebooks can't be called from pipelines",
+     "why": "Pipelines can invoke notebooks."
+    },
+    {
+     "text": "Pipelines can do all of this in one workflow",
+     "why": "Correct. Pipelines can load data, run stored procedures, invoke notebooks and save to a Lakehouse or Warehouse."
+    }
+   ],
+   "answer": 3,
+   "hint": "A pipeline can coordinate different kinds of steps. Is anything in the request unsupported?",
+   "explain": "One pipeline, many activities.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-036",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "order",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Put this Fabric streaming flow in order.",
+   "steps": [
+    "Devices send events to Azure IoT Hub",
+    "Eventstream connects to IoT Hub",
+    "Eventstream filters and transforms the events",
+    "Events land in an Eventhouse for KQL analysis"
+   ],
+   "hint": "Events enter the stream, are processed, land in a store, and only then can be queried.",
+   "explain": "Source → Eventstream → transform → Eventhouse.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-037",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Which language or tool does Learn say Dataflows Gen2 use for transformations?",
+   "options": [
+    {
+     "text": "Cassandra CQL",
+     "why": "CQL is Cassandra's language."
+    },
+    {
+     "text": "Kusto (KQL)",
+     "why": "KQL queries Eventhouses."
+    },
+    {
+     "text": "Power Query",
+     "why": "Correct. Dataflows Gen2 build transformation logic using Power Query."
+    },
+    {
+     "text": "Gremlin",
+     "why": "Gremlin is a graph language."
+    }
+   ],
+   "answer": 2,
+   "explain": "Dataflows Gen2 → Power Query.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-038",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A warehouse stores sales amounts in a central table linked to customer, product, store and date tables. What is this schema called?",
+   "options": [
+    {
+     "text": "A star schema",
+     "why": "Correct. A central fact table related to dimension tables is a star schema."
+    },
+    {
+     "text": "A file schema",
+     "why": "File schemas aren't this design."
+    },
+    {
+     "text": "A key-value schema",
+     "why": "Key-value stores don't relate fact and dimension tables."
+    },
+    {
+     "text": "A graph schema",
+     "why": "Graphs store nodes and edges."
+    }
+   ],
+   "answer": 0,
+   "hint": "Picture one table in the middle with others around it.",
+   "explain": "Fact + dimensions → star schema.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-039",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "In a star schema, which table holds the numeric values to aggregate, such as sales amounts?",
+   "options": [
+    {
+     "text": "A partition key",
+     "why": "Partition keys belong to NoSQL stores."
+    },
+    {
+     "text": "A view",
+     "why": "Views are virtual tables."
+    },
+    {
+     "text": "A dimension table",
+     "why": "Dimension tables hold the entities you aggregate by."
+    },
+    {
+     "text": "The fact table",
+     "why": "Correct. Numeric values are stored in central fact tables."
+    }
+   ],
+   "answer": 3,
+   "hint": "Numbers are recorded for each event. Which table sits in the center?",
+   "explain": "Numbers → fact table; descriptions → dimensions.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-040",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "A data warehouse is a relational database optimized for analytics.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Data lakes commonly use schema-on-read.",
+     "answer": true,
+     "why": "Schemas are applied when data is read."
+    },
+    {
+     "text": "A data lake can't store unstructured data.",
+     "answer": false,
+     "why": "Lakes support structured, semi-structured and unstructured data."
+    }
+   ],
+   "hint": "Lakes accept any file, and they apply structure when the data is read.",
+   "explain": "Warehouse = relational analytics; lake = schema-on-read, any data.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-041",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A team creates a Fabric Lakehouse. What does Fabric create automatically so they can query its tables with SQL?",
+   "options": [
+    {
+     "text": "A Cosmos DB account",
+     "why": "Cosmos DB isn't created."
+    },
+    {
+     "text": "An Azure SQL Managed Instance",
+     "why": "Managed Instance isn't created."
+    },
+    {
+     "text": "A Power BI dashboard",
+     "why": "Dashboards aren't created automatically."
+    },
+    {
+     "text": "A SQL analytics endpoint",
+     "why": "Correct. When you create a Fabric Lakehouse, a SQL analytics endpoint is created automatically."
+    }
+   ],
+   "answer": 3,
+   "hint": "They want to query with SQL right away. What comes with every lakehouse?",
+   "explain": "Lakehouse → automatic SQL analytics endpoint.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-042",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Which open-source format enables lakehouses in both Microsoft Fabric and Azure Databricks?",
+   "options": [
+    {
+     "text": "Apache Avro",
+     "why": "Avro is a row-based file format."
+    },
+    {
+     "text": "Delta Lake",
+     "why": "Correct. Delta Lake is the standard lakehouse format used by both."
+    },
+    {
+     "text": "XML files",
+     "why": "XML isn't a lakehouse table format."
+    },
+    {
+     "text": "CSV files",
+     "why": "CSV has no transaction support."
+    }
+   ],
+   "answer": 1,
+   "hint": "It adds transactions on top of Parquet, and both platforms support it.",
+   "explain": "Lakehouse format → Delta Lake.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-043",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A product dimension is split into Product and ProductCategory tables to represent a hierarchy. What does this turn the star schema into?",
+   "options": [
+    {
+     "text": "A partition",
+     "why": "Partitions organize data in NoSQL stores."
+    },
+    {
+     "text": "A flat file",
+     "why": "A flat file has no table relationships."
+    },
+    {
+     "text": "A snowflake schema",
+     "why": "Correct. Adding tables for dimension hierarchies extends a star schema into a snowflake schema."
+    },
+    {
+     "text": "A graph schema",
+     "why": "Graphs are a NoSQL model."
+    }
+   ],
+   "answer": 2,
+   "hint": "The points of the star now have branches of their own.",
+   "explain": "Hierarchy tables on dimensions → snowflake schema.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-044",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A team has a mix of semi-structured data and runs machine-learning workflows with notebooks. Which Fabric store does Learn say fits?",
+   "options": [
+    {
+     "text": "Azure SQL VM",
+     "why": "A SQL VM is an OLTP database."
+    },
+    {
+     "text": "Fabric Warehouse",
+     "why": "The Warehouse suits structured data and T-SQL users."
+    },
+    {
+     "text": "Fabric Lakehouse",
+     "why": "Correct. The Lakehouse suits mixed or semi-structured data and ML workflows."
+    },
+    {
+     "text": "Azure Table Storage",
+     "why": "Table Storage is key-value."
+    }
+   ],
+   "answer": 2,
+   "explain": "Mixed data + ML → Fabric Lakehouse.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-045",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Hundreds of analysts run T-SQL reports at once on structured data that needs strong schema enforcement. Which Fabric store fits?",
+   "options": [
+    {
+     "text": "Fabric Warehouse",
+     "why": "Correct. The Warehouse suits structured data, SQL teams, strong schema enforcement and many concurrent users."
+    },
+    {
+     "text": "Fabric Lakehouse notebooks",
+     "why": "Notebooks suit Spark and ML."
+    },
+    {
+     "text": "Eventhouse",
+     "why": "Eventhouses suit streaming KQL analytics."
+    },
+    {
+     "text": "OneLake shortcuts",
+     "why": "Shortcuts reference external data."
+    }
+   ],
+   "answer": 0,
+   "hint": "T-SQL, strict schema and many users at the same time: which store is relational?",
+   "explain": "Structured + T-SQL + concurrency → Fabric Warehouse.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-046",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each store to its description.",
+   "choices": [
+    "Data warehouse",
+    "Data lake",
+    "Data lakehouse"
+   ],
+   "items": [
+    {
+     "text": "Relational schema optimized for analytics, queried with SQL",
+     "answer": 0,
+     "why": "That's a warehouse."
+    },
+    {
+     "text": "Files on a distributed file system, schema applied on read",
+     "answer": 1,
+     "why": "That's a lake."
+    },
+    {
+     "text": "Lake files exposed as Delta tables through a SQL endpoint",
+     "answer": 2,
+     "why": "That's a lakehouse."
+    }
+   ],
+   "explain": "Warehouse, lake, lakehouse.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-047",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Which TWO capabilities does Delta Lake add on top of Parquet files, according to Learn? (Select two.)",
+   "options": [
+    {
+     "text": "Automatic conversion to XML",
+     "why": "Delta doesn't convert to XML."
+    },
+    {
+     "text": "Schema enforcement for tables",
+     "why": "Correct. Delta tables can enforce schemas."
+    },
+    {
+     "text": "A graph query language",
+     "why": "Graph queries are Gremlin's domain."
+    },
+    {
+     "text": "Transactional consistency",
+     "why": "Correct. Delta adds transactional consistency."
+    }
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "hint": "Parquet alone doesn't check structure or protect against half-finished writes.",
+   "explain": "Delta Lake: schemas, transactions, batch + streaming, SQL API.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-048",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Fabric Warehouse data is stored outside OneLake.",
+     "answer": false,
+     "why": "Fabric Warehouse data also lives in OneLake."
+    },
+    {
+     "text": "Apache Spark is commonly used to process queries on data lake files.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "A snowflake schema has fewer tables than the equivalent star schema.",
+     "answer": false,
+     "why": "Snowflake adds tables for dimension hierarchies."
+    }
+   ],
+   "explain": "OneLake for both; Spark for lakes; snowflake adds tables.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-049",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A pipeline copies data into a lake, a Databricks notebook processes a huge volume, and results load into a Fabric Warehouse. What does Learn say about this?",
+   "options": [
+    {
+     "text": "Databricks writes CSV files alone",
+     "why": "Databricks writes Delta tables."
+    },
+    {
+     "text": "Solutions can combine both services",
+     "why": "Correct. Learn gives this ELT example combining Databricks and a Fabric Warehouse."
+    },
+    {
+     "text": "It's not allowed to mix Fabric and Databricks",
+     "why": "Learn shows them combined."
+    },
+    {
+     "text": "Fabric Warehouse can't accept loaded data",
+     "why": "Warehouses accept loaded data."
+    }
+   ],
+   "answer": 1,
+   "hint": "The two platforms share open formats. Does a solution have to choose only one?",
+   "explain": "Combine services: ELT into the lake, Databricks processing, Fabric Warehouse.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-050",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A team must analyze raw JSON logs, images and CSV files together, without enforcing a schema when the data is written. Which store fits best?",
+   "options": [
+    {
+     "text": "An OLTP database",
+     "why": "OLTP databases suit transactions."
+    },
+    {
+     "text": "A relational data warehouse",
+     "why": "Warehouses use structured schemas."
+    },
+    {
+     "text": "A data lake of raw files",
+     "why": "Correct. Lakes support mixed data types without schema enforcement on write."
+    },
+    {
+     "text": "A semantic model",
+     "why": "Semantic models sit on top of prepared data."
+    }
+   ],
+   "answer": 2,
+   "hint": "Mixed file types with no schema when written: structure is applied later.",
+   "explain": "Any data, no schema on write → data lake.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-051",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each requirement to the best analytical store.",
+   "choices": [
+    "Fabric Warehouse",
+    "Fabric Lakehouse",
+    "Databricks SQL Warehouse"
+   ],
+   "items": [
+    {
+     "text": "T-SQL with strong schema enforcement and many concurrent users in Fabric",
+     "answer": 0,
+     "why": "Fabric Warehouse."
+    },
+    {
+     "text": "Notebooks, Spark and ML over semi-structured data in Fabric",
+     "answer": 1,
+     "why": "Fabric Lakehouse."
+    },
+    {
+     "text": "A dedicated SQL endpoint for BI tools over Databricks Delta tables",
+     "answer": 2,
+     "why": "Databricks SQL Warehouse."
+    }
+   ],
+   "hint": "T-SQL on structured data, files and tables together, or SQL analytics inside Databricks?",
+   "explain": "Pick by platform and workload.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-052",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "A data warehouse is a good choice when data fits a structured schema and you want to query it with SQL.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Delta Lake tables can support both batch-loaded and streaming data sources.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "In a lakehouse, raw files are copied into a relational database before they can be queried.",
+     "answer": false,
+     "why": "Lake files are exposed as tables through a SQL analytics endpoint."
+    },
+    {
+     "text": "Azure Databricks gives every Delta table transaction support and versioning.",
+     "answer": true,
+     "why": "Learn says so."
+    }
+   ],
+   "hint": "In a lakehouse, data stays in files and tables sit on top of them.",
+   "explain": "Warehouse for structured SQL; Delta supports batch and streaming; lakehouse queries files; Delta versioning.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-053",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "Why might an organization choose Azure Databricks as its analytical store? Which TWO reasons match Learn? (Select two.)",
+   "options": [
+    {
+     "text": "It's the one service that supports SQL",
+     "why": "Fabric and other services also support SQL."
+    },
+    {
+     "text": "It removes the need for any storage",
+     "why": "Data still needs storage (Delta Lake)."
+    },
+    {
+     "text": "Multicloud portability",
+     "why": "Correct. Learn lists multicloud portability."
+    },
+    {
+     "text": "Code-first Spark workflows",
+     "why": "Correct. Databricks suits code-first Spark workflows."
+    }
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "explain": "Databricks: Spark, multicloud, existing expertise.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-054",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "Learn says each of these services can be thought of as an analytical data store. What does it mean by that?",
+   "options": [
+    {
+     "text": "They give a schema and query interface",
+     "why": "Correct. They provide a schema and interface for querying; often the data actually lives in a lake."
+    },
+    {
+     "text": "They're all OLTP databases underneath",
+     "why": "They're analytical, not OLTP."
+    },
+    {
+     "text": "They keep their data in printed reports",
+     "why": "Reports aren't storage."
+    },
+    {
+     "text": "They each need a separate copy of all data",
+     "why": "Learn notes data is often in a lake, processed by the service."
+    }
+   ],
+   "answer": 0,
+   "explain": "Analytical store = schema + query interface, often over lake data.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m1-055",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A retailer wants monthly sales revenue by product for each store. Which warehouse design makes this aggregation easy?",
+   "options": [
+    {
+     "text": "A key-value table keyed by receipt ID",
+     "why": "Key-value lookups don't aggregate well."
+    },
+    {
+     "text": "One separate table for each day of sales",
+     "why": "A table per day makes aggregation harder."
+    },
+    {
+     "text": "Separate JSON files for each paper receipt",
+     "why": "Receipt files need processing first."
+    },
+    {
+     "text": "A fact table with product, store and time dimensions",
+     "why": "Correct. Facts aggregated by dimensions make this easy; it's Learn's example."
+    }
+   ],
+   "answer": 3,
+   "hint": "Revenue is the number. What are the three ways the question groups it?",
+   "explain": "Facts + dimensions for easy aggregation.",
+   "origin": "lab500"
+  }
+ ]
+}

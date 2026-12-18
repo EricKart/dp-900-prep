@@ -1,0 +1,1455 @@
+{
+ "module": "lp4m3",
+ "title": "Explore fundamentals of data visualization",
+ "questions": [
+  {
+   "id": "lp4m3-001",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "An analyst wants to import data from several sources, build a model and design interactive reports on their Windows PC. Which tool fits?",
+   "options": [
+    {
+     "text": "Power BI Desktop",
+     "why": "Correct. Power BI Desktop is the Windows app for importing data, modeling and building reports."
+    },
+    {
+     "text": "The Power BI phone app",
+     "why": "The phone app is for consuming reports."
+    },
+    {
+     "text": "Azure Files",
+     "why": "Azure Files provides file shares."
+    },
+    {
+     "text": "Azure Data Explorer",
+     "why": "Data Explorer queries logs and telemetry."
+    }
+   ],
+   "answer": 0,
+   "hint": "Importing, modelling and designing on Windows needs the full authoring tool.",
+   "explain": "Build models and reports → Power BI Desktop.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-002",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "After building a report, an analyst wants to share it, schedule data refreshes and let business users open it in a browser. Where should it be published?",
+   "options": [
+    {
+     "text": "Azure Table Storage",
+     "why": "Table Storage is a NoSQL store."
+    },
+    {
+     "text": "Power BI Desktop",
+     "why": "Desktop is where you build reports, not where users consume them."
+    },
+    {
+     "text": "The Power BI service",
+     "why": "Correct. The Power BI service is the cloud service for publishing, sharing and scheduled refresh."
+    },
+    {
+     "text": "An Excel file on a laptop",
+     "why": "A laptop file can't schedule refreshes or share securely."
+    }
+   ],
+   "answer": 2,
+   "explain": "Publish, share, refresh → Power BI service.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-003",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Power BI is a core workload of Microsoft Fabric.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Business users can view Power BI reports on mobile devices with the Power BI phone app.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Power BI Desktop is a web app, not a Windows application.",
+     "answer": false,
+     "why": "Power BI Desktop is a Microsoft Windows application."
+    }
+   ],
+   "hint": "One tool is installed on Windows and another is the web service. Check which is which.",
+   "explain": "Fabric workload; phone app; Desktop is a Windows app.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-004",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A sales team wants related reports grouped into one easy-to-use location in the Power BI service. What can the analyst create?",
+   "options": [
+    {
+     "text": "A stored procedure",
+     "why": "Stored procedures are database code."
+    },
+    {
+     "text": "A partition key",
+     "why": "Partition keys organize NoSQL data."
+    },
+    {
+     "text": "A Delta table",
+     "why": "Delta tables store data."
+    },
+    {
+     "text": "A Power BI app",
+     "why": "Correct. In the service, you can define dashboards and apps that combine related reports in one place."
+    }
+   ],
+   "answer": 3,
+   "hint": "It's a package of related reports in the service, and the name is a common word for software.",
+   "explain": "Bundle related reports → an app (or dashboard).",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-005",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "An analyst edits a report in the Power BI service in a browser but finds some modeling features missing. Why?",
+   "options": [
+    {
+     "text": "The service can't open reports at all",
+     "why": "The service opens and shares reports."
+    },
+    {
+     "text": "Reports are edited on a phone instead",
+     "why": "Phones are for consuming reports."
+    },
+    {
+     "text": "Desktop and the service have identical features",
+     "why": "Learn says the service's editing is more limited."
+    },
+    {
+     "text": "Browser modeling is more limited than Desktop",
+     "why": "Correct. You can do some basic modeling and editing in the service, but it's limited compared to Desktop."
+    }
+   ],
+   "answer": 3,
+   "hint": "Both tools can edit reports. Which one has the full set of modelling features?",
+   "explain": "Full modeling → Desktop; the service has limited editing.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-006",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A company wants to use Copilot in Power BI. What capacity does Learn say the workspace needs?",
+   "options": [
+    {
+     "text": "A Cosmos DB serverless account",
+     "why": "Cosmos DB isn't a Power BI capacity."
+    },
+    {
+     "text": "An Azure SQL Database free tier",
+     "why": "SQL Database isn't a Power BI capacity."
+    },
+    {
+     "text": "Any free Power BI account at all",
+     "why": "Copilot needs paid capacity."
+    },
+    {
+     "text": "F2+, P1+ or a Fabric Copilot capacity",
+     "why": "Correct. Copilot requires F2 or higher, P1 or higher, or a Fabric Copilot capacity."
+    }
+   ],
+   "answer": 3,
+   "hint": "Copilot needs paid capacity, so free accounts are out. Look for the minimum sizes.",
+   "explain": "Copilot → F2+, P1+ or Fabric Copilot capacity.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-007",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Which TWO things can Copilot in Power BI do, according to Learn? (Select two.)",
+   "options": [
+    {
+     "text": "Store reports in Azure Table Storage",
+     "why": "Reports aren't stored in Table Storage."
+    },
+    {
+     "text": "Replace Power BI Desktop's Windows installer",
+     "why": "Copilot doesn't replace installers."
+    },
+    {
+     "text": "Summarize what a report shows in plain language",
+     "why": "Correct. Copilot can summarize a report."
+    },
+    {
+     "text": "Write DAX from a natural-language description",
+     "why": "Correct. Copilot writes DAX queries and refines measures."
+    }
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "hint": "One use reads a report for you, the other writes a formula for you.",
+   "explain": "Copilot: summarize reports, create pages, write DAX.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-008",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "An analyst has no Copilot license but wants a text summary that updates as report data changes. What does Learn say is available?",
+   "options": [
+    {
+     "text": "Nothing at all without Copilot",
+     "why": "The Narrative visual is available without Copilot."
+    },
+    {
+     "text": "A Gremlin graph traversal query",
+     "why": "Gremlin is a graph language."
+    },
+    {
+     "text": "The custom smart narrative",
+     "why": "Correct. The custom smart narrative works without a Copilot license; its Copilot mode needs one."
+    },
+    {
+     "text": "Exporting the data to Notepad",
+     "why": "Notepad doesn't summarize data."
+    }
+   ],
+   "answer": 2,
+   "explain": "No Copilot license → custom smart narrative still works.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-009",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each task to the Power BI tool.",
+   "choices": [
+    "Power BI Desktop",
+    "Power BI service",
+    "Power BI phone app"
+   ],
+   "items": [
+    {
+     "text": "Combine data from several sources into a model",
+     "answer": 0,
+     "why": "Desktop is where you build models."
+    },
+    {
+     "text": "Schedule data refreshes for published reports",
+     "answer": 1,
+     "why": "The service schedules refreshes."
+    },
+    {
+     "text": "Check a dashboard while travelling",
+     "answer": 2,
+     "why": "The phone app is for mobile consumption."
+    },
+    {
+     "text": "Share reports with other users",
+     "answer": 1,
+     "why": "Sharing happens in the service."
+    }
+   ],
+   "hint": "Create on a PC, share and collaborate on the web, or check on the go?",
+   "explain": "Desktop builds; service shares and refreshes; phone app consumes.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-010",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A Fabric semantic model uses Direct Lake. New data arrives in the Delta tables. What lightweight refresh updates the model to reference the latest data?",
+   "options": [
+    {
+     "text": "Lifecycle management",
+     "why": "Lifecycle management tiers blobs."
+    },
+    {
+     "text": "Archive rehydration",
+     "why": "Rehydration brings archived blobs online."
+    },
+    {
+     "text": "Framing (lightweight refresh)",
+     "why": "Correct. Learn calls the lightweight refresh for Direct Lake 'framing'."
+    },
+    {
+     "text": "A full import refresh of all data",
+     "why": "Direct Lake doesn't copy data into the model."
+    }
+   ],
+   "answer": 2,
+   "explain": "Direct Lake refresh → framing.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-011",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "In Fabric, analysts can create and update reports entirely in the browser.",
+     "answer": true,
+     "why": "Learn lists web-based report editing."
+    },
+    {
+     "text": "Direct Lake copies the data into the semantic model before querying it.",
+     "answer": false,
+     "why": "Direct Lake loads Delta tables into memory without copying data into the model."
+    },
+    {
+     "text": "Copilot in Power BI is available in the phone app and nowhere else.",
+     "answer": false,
+     "why": "Copilot is available in both Power BI Desktop and the Power BI service."
+    },
+    {
+     "text": "Power BI content in Fabric is backed by the same OneLake storage layer.",
+     "answer": true,
+     "why": "Learn says so."
+    }
+   ],
+   "hint": "Direct Lake avoids copies. Copilot isn't limited to one device.",
+   "explain": "Web editing; Direct Lake avoids copies; Copilot everywhere; OneLake underneath.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-012",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "order",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Put the typical Power BI workflow in order.",
+   "steps": [
+    "Import data from sources in Power BI Desktop",
+    "Combine and organize data in a model",
+    "Create reports with interactive visuals",
+    "Publish to the Power BI service and share"
+   ],
+   "explain": "Import → model → report → publish and share.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-013",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each Fabric capability to what it gives Power BI users.",
+   "choices": [
+    "Workspaces",
+    "Semantic models",
+    "Direct Lake",
+    "Web-based report editing"
+   ],
+   "items": [
+    {
+     "text": "Teams collaborate on reports and models in a browser",
+     "answer": 0,
+     "why": "Workspaces are shared environments."
+    },
+    {
+     "text": "Measures, relationships and hierarchies shared across reports",
+     "answer": 1,
+     "why": "Semantic models are reusable."
+    },
+    {
+     "text": "In-memory speed over Delta tables in OneLake without copying",
+     "answer": 2,
+     "why": "That's Direct Lake."
+    },
+    {
+     "text": "Create reports without installing Power BI Desktop",
+     "answer": 3,
+     "why": "Web-based editing."
+    }
+   ],
+   "explain": "Fabric adds collaboration, reuse, Direct Lake and browser editing.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-014",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "An enterprise needs complex data modeling, interactive reporting and secure sharing. Why does Learn suggest Power BI rather than Excel charts alone? (Select two.)",
+   "options": [
+    {
+     "text": "Excel can't draw any charts",
+     "why": "Excel does have chart support."
+    },
+    {
+     "text": "Power BI requires no data model at all",
+     "why": "Power BI reports are built on models."
+    },
+    {
+     "text": "It supports secure sharing via the service",
+     "why": "Correct. The service supports sharing and scheduled refresh."
+    },
+    {
+     "text": "It's an integrated enterprise solution",
+     "why": "Correct. Enterprise analytics often needs an integrated solution like Power BI."
+    }
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "hint": "Excel can draw charts. What do large organizations need on top of that?",
+   "explain": "Enterprise needs → integrated modeling, reporting, sharing.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-015",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A team on a free Power BI account tries to have Copilot create report pages and gets an error. What is the most likely fix?",
+   "options": [
+    {
+     "text": "Convert all of the data to CSV",
+     "why": "File format doesn't enable Copilot."
+    },
+    {
+     "text": "Reinstall the Power BI phone app",
+     "why": "The phone app doesn't enable Copilot."
+    },
+    {
+     "text": "Turn off the report's semantic model",
+     "why": "Models are needed for reports."
+    },
+    {
+     "text": "Move to F2+, P1+ or Copilot capacity",
+     "why": "Correct. Copilot requires a workspace on a qualifying paid capacity."
+    }
+   ],
+   "answer": 3,
+   "hint": "The account is free. What does Copilot require from the workspace?",
+   "explain": "Copilot needs qualifying capacity.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-016",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "In a sales model, which item is a measure?",
+   "options": [
+    {
+     "text": "Month",
+     "why": "Month is part of the Time dimension."
+    },
+    {
+     "text": "Customer",
+     "why": "Customer is a dimension."
+    },
+    {
+     "text": "Revenue",
+     "why": "Correct. Measures are the numeric values you analyze, such as revenue."
+    },
+    {
+     "text": "Product",
+     "why": "Product is a dimension."
+    }
+   ],
+   "answer": 2,
+   "hint": "Which item is a number you would add up?",
+   "explain": "Numbers you aggregate → measures.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-017",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "An analyst wants to see total revenue broken down by customer. In model terms, what is 'customer'?",
+   "options": [
+    {
+     "text": "A fact row",
+     "why": "Fact rows store events with measures."
+    },
+    {
+     "text": "A dimension",
+     "why": "Correct. Dimensions are the entities you aggregate measures by."
+    },
+    {
+     "text": "A DAX error",
+     "why": "It isn't an error."
+    },
+    {
+     "text": "A measure",
+     "why": "Revenue is the measure."
+    }
+   ],
+   "answer": 1,
+   "hint": "Revenue is the number. \"By customer\" tells you how to group it.",
+   "explain": "Aggregate by → dimension.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-018",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Fact tables store the numeric measures you want to analyze.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Most analytical models include a Time dimension.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Each row in a dimension table represents a sales transaction.",
+     "answer": false,
+     "why": "Transactions are fact rows; dimension rows are entities with a unique key."
+    }
+   ],
+   "explain": "Facts hold measures; Time is common; dimensions are entities.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-019",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Where in Power BI Desktop do you create relationships between fact and dimension tables and define hierarchies?",
+   "options": [
+    {
+     "text": "Model view in Desktop",
+     "why": "Correct. Model view is used to create relationships, define hierarchies and set data types."
+    },
+    {
+     "text": "Azure Data Factory",
+     "why": "Data Factory builds pipelines."
+    },
+    {
+     "text": "Report view on a phone",
+     "why": "Relationships aren't built on a phone."
+    },
+    {
+     "text": "The Power BI phone app",
+     "why": "The phone app is for consuming reports."
+    }
+   ],
+   "answer": 0,
+   "hint": "One of the views in the desktop tool is made for relationships between tables.",
+   "explain": "Relationships and hierarchies → Model view.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-020",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A sales table relates to Product, Customer and Date tables. What is this design called?",
+   "options": [
+    {
+     "text": "A star schema",
+     "why": "Correct. A fact table related to dimension tables is a star schema."
+    },
+    {
+     "text": "A medallion layer",
+     "why": "Medallion layers are lakehouse quality stages."
+    },
+    {
+     "text": "A key-value store",
+     "why": "Key-value stores don't relate facts and dimensions."
+    },
+    {
+     "text": "A graph",
+     "why": "Graphs store nodes and edges."
+    }
+   ],
+   "answer": 0,
+   "hint": "Sales in the middle, with the descriptive tables directly around it.",
+   "explain": "Facts + dimensions → star schema.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-021",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A Product dimension links to a separate Category table. What does this make the schema?",
+   "options": [
+    {
+     "text": "A snowflake schema",
+     "why": "Correct. Dimensions linked to further detail tables form a snowflake schema."
+    },
+    {
+     "text": "A partition",
+     "why": "Partitions are a NoSQL storage concept."
+    },
+    {
+     "text": "A flat file",
+     "why": "A flat file has no relationships."
+    },
+    {
+     "text": "A kappa architecture",
+     "why": "Kappa is a streaming architecture."
+    }
+   ],
+   "answer": 0,
+   "hint": "The dimension now links to another dimension. How does the star change?",
+   "explain": "Dimension → detail table → snowflake.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-022",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "When data is imported into a semantic model (Import mode), how does Power BI store it?",
+   "options": [
+    {
+     "text": "In memory, columnar (VertiPaq)",
+     "why": "Correct. Import mode uses the in-memory columnar VertiPaq engine."
+    },
+    {
+     "text": "As page blobs on a VM disk",
+     "why": "Page blobs back VM disks."
+    },
+    {
+     "text": "As rows in Azure Table Storage",
+     "why": "Table Storage is a NoSQL store."
+    },
+    {
+     "text": "As XML files in Azure Files",
+     "why": "Azure Files holds file shares."
+    }
+   ],
+   "answer": 0,
+   "explain": "Import mode → VertiPaq, in-memory, columnar.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-023",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A manager views total sales by year, then drills down to months. What lets the report move between these levels?",
+   "options": [
+    {
+     "text": "A foreign key constraint",
+     "why": "Foreign keys link tables but don't define drill levels."
+    },
+    {
+     "text": "An attribute hierarchy",
+     "why": "Correct. Hierarchies let you drill up or down through levels of a dimension."
+    },
+    {
+     "text": "A lifecycle policy",
+     "why": "Lifecycle policies tier blobs."
+    },
+    {
+     "text": "A stored procedure",
+     "why": "Stored procedures run SQL."
+    }
+   ],
+   "answer": 1,
+   "hint": "Year, then month, then day: what do you call levels like these?",
+   "explain": "Year → month drill-down → hierarchy.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-024",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each example to its model concept.",
+   "choices": [
+    "Measure",
+    "Dimension",
+    "Hierarchy",
+    "Fact row"
+   ],
+   "items": [
+    {
+     "text": "Quantity sold",
+     "answer": 0,
+     "why": "A numeric value to analyze."
+    },
+    {
+     "text": "Customer",
+     "answer": 1,
+     "why": "An entity to aggregate by."
+    },
+    {
+     "text": "Category → Product",
+     "answer": 2,
+     "why": "Levels you drill through."
+    },
+    {
+     "text": "One sale on 3 March of two units",
+     "answer": 3,
+     "why": "A recorded event in the fact table."
+    }
+   ],
+   "hint": "A number, a way to group, levels, or a single recorded event?",
+   "explain": "Measures, dimensions, hierarchies, fact rows.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-025",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A modeler sets up a Date table. Which TWO things does Learn say happen in Model view? (Select two.)",
+   "options": [
+    {
+     "text": "Publish reports to the phone app",
+     "why": "Publishing happens in the service."
+    },
+    {
+     "text": "Set data types and display formats",
+     "why": "Correct. Data types and display formats are set there."
+    },
+    {
+     "text": "Define hierarchies, such as days into months",
+     "why": "Correct. Model view is where you define hierarchies."
+    },
+    {
+     "text": "Schedule refreshes in the service",
+     "why": "Refresh schedules are set in the service."
+    }
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "hint": "Two tasks shape the model itself. Publishing and refreshing happen elsewhere.",
+   "explain": "Model view: relationships, hierarchies, data types, formats.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-026",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A team's data is already in Delta tables in OneLake. They want in-memory performance without copying data into the model. Which storage mode fits?",
+   "options": [
+    {
+     "text": "Direct Lake",
+     "why": "Correct. Direct Lake loads Delta tables into memory without copying the data into the model."
+    },
+    {
+     "text": "CSV export",
+     "why": "CSV exports are copies."
+    },
+    {
+     "text": "Import mode",
+     "why": "Import copies data into the model."
+    },
+    {
+     "text": "Archive tier",
+     "why": "Archive is a blob tier."
+    }
+   ],
+   "answer": 0,
+   "explain": "OneLake data, no copy, in-memory speed → Direct Lake.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-027",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "In a semantic model, aggregations at each hierarchy level are computed at query time.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Dimension table rows don't need a key value.",
+     "answer": false,
+     "why": "Each dimension row has a unique key value."
+    },
+    {
+     "text": "A star schema requires dimension tables to link to further detail tables.",
+     "answer": false,
+     "why": "That describes a snowflake schema."
+    },
+    {
+     "text": "Import mode stores data in a row-based on-disk format.",
+     "answer": false,
+     "why": "Import uses an in-memory columnar store (VertiPaq)."
+    }
+   ],
+   "hint": "Import mode uses compressed columns. Every dimension row needs something unique.",
+   "explain": "Query-time aggregation; unique keys; star vs snowflake; VertiPaq is columnar.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-028",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each modeling need to the right choice.",
+   "choices": [
+    "Import mode",
+    "Direct Lake",
+    "Snowflake schema",
+    "Time dimension"
+   ],
+   "items": [
+    {
+     "text": "Data from many sources stored in the model's in-memory engine",
+     "answer": 0,
+     "why": "Import loads data into VertiPaq."
+    },
+    {
+     "text": "Query Delta tables in OneLake without a copy",
+     "answer": 1,
+     "why": "Direct Lake."
+    },
+    {
+     "text": "Represent Category above Product with its own table",
+     "answer": 2,
+     "why": "Snowflake adds detail tables."
+    },
+    {
+     "text": "Aggregate measures by month and year",
+     "answer": 3,
+     "why": "Most models include a Time dimension."
+    }
+   ],
+   "hint": "Fast in-memory copy, reading the lake directly, split dimensions, or dates?",
+   "explain": "Storage mode, schema shape and dimensions.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-029",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "An analyst wants total items sold by product per month. Which combination of model elements does this use?",
+   "options": [
+    {
+     "text": "A Time hierarchy with no measures at all",
+     "why": "You need a measure to aggregate."
+    },
+    {
+     "text": "Two fact tables joined with no dimensions",
+     "why": "Dimensions are needed to slice the measure."
+    },
+    {
+     "text": "Quantity by Product and Time dimensions",
+     "why": "Correct. Measures are aggregated across one or more dimensions, such as product and month."
+    },
+    {
+     "text": "A Product measure aggregated by Quantity",
+     "why": "Product is a dimension, not a measure."
+    }
+   ],
+   "answer": 2,
+   "hint": "Find the number first, then the two ways it's grouped.",
+   "explain": "Measure (quantity) × dimensions (product, time).",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-030",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "Which TWO statements about semantic models are true according to Learn? (Select two.)",
+   "options": [
+    {
+     "text": "They're built from related tables",
+     "why": "Correct. A model is built from related tables."
+    },
+    {
+     "text": "They define measures and dimensions",
+     "why": "Correct. Models define measures and dimensions."
+    },
+    {
+     "text": "They can't include a Time dimension",
+     "why": "Most models include a Time dimension."
+    },
+    {
+     "text": "They store unstructured images alone",
+     "why": "Models structure data for analysis, not images."
+    }
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explain": "Related tables + measures + dimensions.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-031",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A manager wants to see how monthly revenue has changed over the last two years. Which visual fits best?",
+   "options": [
+    {
+     "text": "Filled map",
+     "why": "Maps compare geographic areas."
+    },
+    {
+     "text": "Card",
+     "why": "A card shows one figure."
+    },
+    {
+     "text": "Line chart",
+     "why": "Correct. Line charts are useful for trends, often over time."
+    },
+    {
+     "text": "Pie chart",
+     "why": "Pie charts show proportions of a total."
+    }
+   ],
+   "answer": 2,
+   "hint": "Change over time, with many points in a row.",
+   "explain": "Trend over time → line chart.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-032",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A report must compare total sales for each of 8 product categories. Which visual does Learn suggest?",
+   "options": [
+    {
+     "text": "Bar or column chart",
+     "why": "Correct. Bar and column charts compare numeric values for discrete categories."
+    },
+    {
+     "text": "Map",
+     "why": "Maps compare locations."
+    },
+    {
+     "text": "Scatter plot",
+     "why": "Scatter plots compare two measures."
+    },
+    {
+     "text": "Line chart of one value",
+     "why": "A single-value line doesn't compare categories."
+    }
+   ],
+   "answer": 0,
+   "hint": "Eight categories to compare by size.",
+   "explain": "Compare categories → bar/column chart.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-033",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "An executive dashboard needs to show a single important figure: total revenue this year. What does Learn suggest?",
+   "options": [
+    {
+     "text": "A card",
+     "why": "Correct. Cards are a useful way to show important single figures or metrics."
+    },
+    {
+     "text": "A decomposition tree",
+     "why": "Decomposition trees drill into contributors."
+    },
+    {
+     "text": "A scatter plot",
+     "why": "Scatter plots compare two measures."
+    },
+    {
+     "text": "A map",
+     "why": "Maps show locations."
+    }
+   ],
+   "answer": 0,
+   "explain": "One key figure → card.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-034",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Pie charts compare categorized values as proportions of a total.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Maps are useful for comparing values across geographic areas.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Power BI's built-in visuals can't be extended.",
+     "answer": false,
+     "why": "They can be extended with custom and third-party visuals."
+    }
+   ],
+   "hint": "More visuals can be added to the built-in ones.",
+   "explain": "Pie = proportions; maps = places; visuals are extensible.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-035",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A user clicks 'Seattle' in a column chart, and every other visual in the report updates to show Seattle. What Power BI feature is this?",
+   "options": [
+    {
+     "text": "A stored procedure",
+     "why": "Stored procedures run SQL."
+    },
+    {
+     "text": "Report interactivity",
+     "why": "Correct. Related visuals are linked; selecting a category filters and highlights others."
+    },
+    {
+     "text": "Archive rehydration",
+     "why": "Rehydration is a blob storage process."
+    },
+    {
+     "text": "A scheduled refresh",
+     "why": "Refresh updates data on a schedule."
+    }
+   ],
+   "answer": 1,
+   "hint": "One click changes all the visuals because they're linked.",
+   "explain": "Click one visual, others filter → interactivity.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-036",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A data scientist wants to see whether advertising spend and sales revenue are correlated. Which visual fits?",
+   "options": [
+    {
+     "text": "Card",
+     "why": "Cards show one figure."
+    },
+    {
+     "text": "Table of text",
+     "why": "Tables list values without showing correlation."
+    },
+    {
+     "text": "Pie chart",
+     "why": "Pie charts show proportions."
+    },
+    {
+     "text": "Scatter plot",
+     "why": "Correct. Scatter plots compare two numeric measures to find a relationship or correlation."
+    }
+   ],
+   "answer": 3,
+   "hint": "Two numeric values, and the question is whether they move together.",
+   "explain": "Two measures, relationship → scatter plot.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-037",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "An analyst wants Power BI to identify which factors most strongly drive customer churn and show the result interactively. Which AI visual fits?",
+   "options": [
+    {
+     "text": "Map",
+     "why": "Maps show locations."
+    },
+    {
+     "text": "Key influencers",
+     "why": "Correct. Key influencers identify which factors most strongly drive a selected metric."
+    },
+    {
+     "text": "Decomposition tree",
+     "why": "The decomposition tree drills across dimensions to see contributions."
+    },
+    {
+     "text": "Pie chart",
+     "why": "Pie charts show proportions."
+    }
+   ],
+   "answer": 1,
+   "hint": "They want to know which factors matter most. Which visual's name says that?",
+   "explain": "What drives a metric → key influencers.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-038",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A report uses the Q&A visual. What does Learn say about it?",
+   "options": [
+    {
+     "text": "It replaces Copilot in 2027",
+     "why": "It's the other way around."
+    },
+    {
+     "text": "It's retiring in February 2027",
+     "why": "Correct. Copilot is the recommended replacement for the Q&A visual, retiring February 2027."
+    },
+    {
+     "text": "It's the newest visual and recommended",
+     "why": "The Q&A visual is being retired."
+    },
+    {
+     "text": "It works on maps and nothing else",
+     "why": "Q&A isn't a map visual."
+    }
+   ],
+   "answer": 1,
+   "hint": "Check whether this visual has a long future in Power BI.",
+   "explain": "Q&A visual → retiring Feb 2027 → use Copilot.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-039",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each question to the visual Learn suggests.",
+   "choices": [
+    "Line chart",
+    "Pie chart",
+    "Scatter plot",
+    "Map",
+    "Bar chart"
+   ],
+   "items": [
+    {
+     "text": "How have sales trended month by month?",
+     "answer": 0,
+     "why": "Trends over time → line."
+    },
+    {
+     "text": "What share of total sales does each region contribute?",
+     "answer": 1,
+     "why": "Proportions of a total → pie."
+    },
+    {
+     "text": "Is there a relationship between price and units sold?",
+     "answer": 2,
+     "why": "Two measures → scatter."
+    },
+    {
+     "text": "Which states have the highest sales?",
+     "answer": 3,
+     "why": "Geography → map."
+    },
+    {
+     "text": "Which of five products sold the most?",
+     "answer": 4,
+     "why": "Compare categories → bar."
+    }
+   ],
+   "explain": "Match the visual to the question.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-040",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Which TWO AI-powered visualization features does Learn list for Power BI? (Select two.)",
+   "options": [
+    {
+     "text": "Decomposition tree",
+     "why": "Correct. The decomposition tree drills across dimensions."
+    },
+    {
+     "text": "Gremlin traversals",
+     "why": "Gremlin is a graph query language."
+    },
+    {
+     "text": "Stored procedures",
+     "why": "Stored procedures are database code."
+    },
+    {
+     "text": "Smart narratives",
+     "why": "Correct. Smart narratives write summaries that update as data changes."
+    }
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "hint": "One writes text about the data. The other lets you break a number down step by step.",
+   "explain": "AI visuals: smart narratives, Copilot, key influencers, decomposition tree.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-041",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A finance lead wants to drill into total costs interactively, splitting by department, then supplier, then month, to see what contributes most. Which visual fits?",
+   "options": [
+    {
+     "text": "Key influencers",
+     "why": "Key influencers rank drivers of a metric, not a chosen drill path."
+    },
+    {
+     "text": "Pie chart",
+     "why": "Pie charts show proportions at one level."
+    },
+    {
+     "text": "KPI card",
+     "why": "A card shows one number."
+    },
+    {
+     "text": "Decomposition tree",
+     "why": "Correct. The decomposition tree enables interactive drill-down across multiple dimensions."
+    }
+   ],
+   "answer": 3,
+   "explain": "Drill across dimensions to see contributors → decomposition tree.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-042",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Line charts can also compare categorized values.",
+     "answer": true,
+     "why": "Learn says line charts can compare categorized values, especially trends."
+    },
+    {
+     "text": "Tables are useful when many related values must be displayed.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Selecting a category in one visual has no effect on other visuals in a Power BI report.",
+     "answer": false,
+     "why": "Related visuals are linked and filter each other."
+    },
+    {
+     "text": "Smart narratives are fixed text that stays the same as the data changes.",
+     "answer": false,
+     "why": "Smart narratives update dynamically as data changes."
+    }
+   ],
+   "hint": "Visuals on a page react to each other, and narratives update with the data.",
+   "explain": "Line charts compare; tables for many values; visuals interact; narratives update.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-043",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each AI visual to what it does.",
+   "choices": [
+    "Smart narrative",
+    "Copilot",
+    "Key influencers",
+    "Decomposition tree"
+   ],
+   "items": [
+    {
+     "text": "Writes a text summary of what a visual shows",
+     "answer": 0,
+     "why": "Smart narratives generate summaries."
+    },
+    {
+     "text": "Answers natural-language questions about report content",
+     "answer": 1,
+     "why": "Copilot answers questions with summaries and visuals."
+    },
+    {
+     "text": "Shows which factors most strongly drive a metric",
+     "answer": 2,
+     "why": "Key influencers."
+    },
+    {
+     "text": "Drill down across several dimensions to find contributors",
+     "answer": 3,
+     "why": "Decomposition tree."
+    }
+   ],
+   "hint": "Text summary, assistant, factors that matter, or drilling into a number?",
+   "explain": "Narrate, ask, explain drivers, decompose.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-044",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A designer uses a pie chart to show monthly revenue for 36 months to reveal a trend. What's the better choice according to Learn?",
+   "options": [
+    {
+     "text": "A map, for geographic areas",
+     "why": "Maps are for locations."
+    },
+    {
+     "text": "A scatter plot, for one measure",
+     "why": "Scatter plots compare two measures."
+    },
+    {
+     "text": "A card, for a single figure",
+     "why": "A card shows one figure."
+    },
+    {
+     "text": "A line chart, for trends",
+     "why": "Correct. Line charts are for trends, often over time; pies are for proportions of a total."
+    }
+   ],
+   "answer": 3,
+   "explain": "Trends → line, not pie.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m3-045",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A report author wants an executive page with one headline figure and a breakdown of revenue share by region. Which TWO visuals fit? (Select two.)",
+   "options": [
+    {
+     "text": "A line chart for share of total",
+     "why": "Line charts show trends, not shares."
+    },
+    {
+     "text": "A scatter plot for the headline figure",
+     "why": "Scatter plots compare two measures."
+    },
+    {
+     "text": "A pie chart for revenue share",
+     "why": "Correct. Pie charts show proportions of a total."
+    },
+    {
+     "text": "A card for the headline figure",
+     "why": "Correct. Cards show important single figures."
+    }
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "hint": "One visual shows a single number. The other shows parts of a whole.",
+   "explain": "Headline → card; share of total → pie.",
+   "origin": "lab500"
+  }
+ ]
+}

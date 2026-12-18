@@ -1,0 +1,1768 @@
+{
+ "module": "lp1m2",
+ "title": "Explore data roles and services",
+ "questions": [
+  {
+   "id": "lp1m2-001",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A database fails overnight, and someone must restore it from a backup and check who has access. Which role is responsible?",
+   "options": [
+    {
+     "text": "Database administrator",
+     "why": "Correct. DBAs store backups, restore data after a failure and assign permissions."
+    },
+    {
+     "text": "Data pipeline engineer",
+     "why": "Data engineers build pipelines; restoring backups and checking access are DBA tasks."
+    },
+    {
+     "text": "Business data analyst",
+     "why": "Data analysts explore data and build visualizations."
+    },
+    {
+     "text": "AI solutions engineer",
+     "why": "AI engineers build AI-powered features."
+    }
+   ],
+   "answer": 0,
+   "hint": "Backups, restores and access control are the core duties of one role.",
+   "explain": "Backups, restores and permissions → database administrator.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-002",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A company needs pipelines that move and transform data from transactional systems into a data warehouse. Which role builds them?",
+   "options": [
+    {
+     "text": "Data analyst",
+     "why": "Data analysts create insights and visualizations from prepared data."
+    },
+    {
+     "text": "Database administrator",
+     "why": "DBAs manage the databases themselves."
+    },
+    {
+     "text": "Data engineer",
+     "why": "Correct. Data engineers implement pipelines to transfer and transform data between systems."
+    },
+    {
+     "text": "Business user",
+     "why": "Business users consume reports."
+    }
+   ],
+   "answer": 2,
+   "explain": "Pipelines and data integration → data engineer.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-003",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A sales director wants interactive charts showing which regions are growing. Which role typically builds them?",
+   "options": [
+    {
+     "text": "AI engineer",
+     "why": "AI engineers build AI features."
+    },
+    {
+     "text": "Database administrator",
+     "why": "DBAs manage databases."
+    },
+    {
+     "text": "Data engineer",
+     "why": "Data engineers build pipelines and data stores."
+    },
+    {
+     "text": "Data analyst",
+     "why": "Correct. Data analysts create visualizations and charts that enable informed decisions."
+    }
+   ],
+   "answer": 3,
+   "explain": "Charts and reports for decisions → data analyst.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-004",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A company wants a chat assistant that answers employees' questions over company data using a large language model. Which role builds it?",
+   "options": [
+    {
+     "text": "AI engineer",
+     "why": "Correct. AI engineers build AI-powered features with LLMs, such as chat-over-your-data."
+    },
+    {
+     "text": "Data engineer",
+     "why": "Engineers prepare data; AI engineers build the AI feature."
+    },
+    {
+     "text": "Database administrator",
+     "why": "DBAs manage databases."
+    },
+    {
+     "text": "Data analyst",
+     "why": "Analysts build reports and models."
+    }
+   ],
+   "answer": 0,
+   "hint": "Building applications on language models is a newer role than the others.",
+   "explain": "LLM features like chat-over-your-data → AI engineer.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-005",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Database administrators grant or deny users access to data.",
+     "answer": true,
+     "why": "DBAs manage security and privileges."
+    },
+    {
+     "text": "Data analysts are mainly responsible for restoring databases after failures.",
+     "answer": false,
+     "why": "Restoring databases is a DBA task."
+    },
+    {
+     "text": "The same person might perform more than one data role.",
+     "answer": true,
+     "why": "Learn says so."
+    }
+   ],
+   "hint": "Restoring databases and analysing data are different jobs, though in small teams one person may do both.",
+   "explain": "Roles describe tasks; one person can do several.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-006",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Which platform does Learn say AI engineers use to build, test and deploy AI solutions?",
+   "options": [
+    {
+     "text": "Azure Files",
+     "why": "Azure Files provides file shares."
+    },
+    {
+     "text": "Microsoft Foundry",
+     "why": "Correct. Microsoft Foundry provides the tools and platform AI engineers use."
+    },
+    {
+     "text": "Azure Table storage",
+     "why": "Table storage is a key-value store."
+    },
+    {
+     "text": "Microsoft Purview",
+     "why": "Purview is for data governance."
+    }
+   ],
+   "answer": 1,
+   "explain": "AI solutions → Microsoft Foundry.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-007",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A recruiter asks which TWO tasks belong to a database administrator. (Select two.)",
+   "options": [
+    {
+     "text": "Assign permissions to users",
+     "why": "Correct. DBAs assign permissions."
+    },
+    {
+     "text": "Build LLM-powered chat features",
+     "why": "LLM features are an AI engineer task."
+    },
+    {
+     "text": "Store backup copies of data",
+     "why": "Correct. DBAs store backups and restore data."
+    },
+    {
+     "text": "Design report visuals for executives",
+     "why": "Report visuals are a data analyst task."
+    }
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "hint": "This role protects the database: recovery and permissions.",
+   "explain": "DBA: backups, restores, permissions, availability, performance.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-008",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A team must make sure data stays private as it moves from on-premises systems into cloud data stores, and that nightly loads run as expected. Which role owns this?",
+   "options": [
+    {
+     "text": "AI engineer",
+     "why": "AI engineers build AI features."
+    },
+    {
+     "text": "Database administrator",
+     "why": "DBAs focus on the databases, not cross-system pipelines."
+    },
+    {
+     "text": "Data analyst",
+     "why": "Analysts turn data into insights."
+    },
+    {
+     "text": "Data engineer",
+     "why": "Correct. Data engineers ensure data privacy across on-premises and cloud, and manage and monitor pipelines."
+    }
+   ],
+   "answer": 3,
+   "explain": "Privacy across the data flow + pipeline monitoring → data engineer.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-009",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each task to the role that typically owns it.",
+   "choices": [
+    "Database administrator",
+    "Data engineer",
+    "Data analyst",
+    "AI engineer"
+   ],
+   "items": [
+    {
+     "text": "Create a backup and recovery plan for a natural disaster",
+     "answer": 0,
+     "why": "Backup and recovery plans are a DBA responsibility."
+    },
+    {
+     "text": "Apply data cleaning routines in a pipeline",
+     "answer": 1,
+     "why": "Cleansing in pipelines is data engineering."
+    },
+    {
+     "text": "Find trends and relationships for a business report",
+     "answer": 2,
+     "why": "Exploring data for trends is the analyst's job."
+    },
+    {
+     "text": "Add automated classification with an LLM",
+     "answer": 3,
+     "why": "LLM-powered features are built by AI engineers."
+    }
+   ],
+   "explain": "DBA → databases; engineer → pipelines; analyst → insights; AI engineer → AI features.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-010",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "In a small company, one person provisions a transactional database and then builds a pipeline to copy its data into a warehouse. What does Learn say about this?",
+   "options": [
+    {
+     "text": "One person can perform multiple roles",
+     "why": "Correct. Learn: the same person might act as a DBA, then as a data engineer."
+    },
+    {
+     "text": "Pipelines are built by DBAs alone",
+     "why": "Pipelines are typically data engineering work."
+    },
+    {
+     "text": "This breaks the definition of data roles",
+     "why": "Roles describe tasks, so one person can do several."
+    },
+    {
+     "text": "A data analyst is the one who does both",
+     "why": "Analysts focus on insights, not provisioning or pipelines."
+    }
+   ],
+   "answer": 0,
+   "hint": "Job titles describe responsibilities, not people. Can responsibilities be combined?",
+   "explain": "Roles are sets of tasks; one person can wear several hats.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-011",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Which responsibility does Learn give to the data analyst?",
+   "options": [
+    {
+     "text": "Designing and building analytical models",
+     "why": "Correct. Analysts design and build analytical models and enable reports and visualizations."
+    },
+    {
+     "text": "Implementing ingestion pipelines",
+     "why": "Ingestion pipelines are a data engineer task."
+    },
+    {
+     "text": "Granting user privileges on tables",
+     "why": "Granting privileges is a DBA task."
+    },
+    {
+     "text": "Restoring a failed database server",
+     "why": "Restoring databases is a DBA task."
+    }
+   ],
+   "answer": 0,
+   "hint": "Analysts turn data into insight. Which task is about shaping data for analysis?",
+   "explain": "Analyst: explore data, build analytical models, reports and visualizations.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-012",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Data engineers identify data governance rules.",
+     "answer": true,
+     "why": "Learn lists governance rules among data engineer tasks."
+    },
+    {
+     "text": "AI engineers mainly restore database backups.",
+     "answer": false,
+     "why": "Backups are a DBA task. AI engineers work with large language models."
+    },
+    {
+     "text": "Data scientists and data architects are among the four key roles described in this unit.",
+     "answer": false,
+     "why": "Learn mentions them as additional roles not described in detail."
+    },
+    {
+     "text": "A DBA is responsible for the overall availability and performance of databases.",
+     "answer": true,
+     "why": "That's part of the DBA role."
+    }
+   ],
+   "hint": "Learn's four roles are DBA, data engineer, data analyst and one that works with AI.",
+   "explain": "Engineers and governance; AI engineers and LLMs; other roles exist.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-013",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "An AI engineer needs clean, prepared data for a chat-over-your-data app. Who does Learn say AI engineers collaborate with to access and prepare it?",
+   "options": [
+    {
+     "text": "Help desk staff",
+     "why": "Help desk staff aren't mentioned."
+    },
+    {
+     "text": "Data engineers",
+     "why": "Correct. AI engineers collaborate closely with data engineers to access and prepare data."
+    },
+    {
+     "text": "Database designers",
+     "why": "Database designer isn't a role in this unit."
+    },
+    {
+     "text": "Network engineers",
+     "why": "Network engineers aren't mentioned."
+    }
+   ],
+   "answer": 1,
+   "hint": "Who builds the pipelines that clean and prepare data?",
+   "explain": "AI engineers + data engineers (data) + data analysts (insights in reports).",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-014",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A hiring manager is writing a data engineer job description. Which TWO responsibilities from Learn belong in it? (Select two.)",
+   "options": [
+    {
+     "text": "Design ingestion and transformation pipelines",
+     "why": "Correct. Data engineers design ingestion pipelines, cleansing and transformation."
+    },
+    {
+     "text": "Manage and monitor pipeline loads",
+     "why": "Correct. They own management and monitoring of pipelines."
+    },
+    {
+     "text": "Approve the company's annual IT budget",
+     "why": "Budget approval isn't a data role task."
+    },
+    {
+     "text": "Design report layouts for each department",
+     "why": "Report layouts are analyst work."
+    }
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "hint": "This role moves and prepares data, then keeps that process running.",
+   "explain": "Data engineer: pipelines, transformation, analytical stores, privacy, monitoring.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-015",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A company's reports are slow because the database is poorly tuned, and an auditor finds that too many users have write access. Which role should fix both?",
+   "options": [
+    {
+     "text": "Business data analyst",
+     "why": "Analysts build reports but don't tune databases or manage privileges."
+    },
+    {
+     "text": "Database administrator",
+     "why": "Correct. DBAs handle performance and optimization, and grant or deny access."
+    },
+    {
+     "text": "AI solutions engineer",
+     "why": "AI engineers build AI features."
+    },
+    {
+     "text": "Research data scientist",
+     "why": "Data scientists aren't responsible for database tuning or access."
+    }
+   ],
+   "answer": 1,
+   "hint": "Tuning the database and controlling who can write both belong to the role that looks after the database itself.",
+   "explain": "Performance + security of the database → DBA.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-016",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each AI-assisted activity to the role Learn describes it for.",
+   "choices": [
+    "Database administrator",
+    "Data engineer",
+    "Data analyst",
+    "AI engineer"
+   ],
+   "items": [
+    {
+     "text": "Troubleshoot database performance and draft queries in natural language",
+     "answer": 0,
+     "why": "Learn: AI tools help DBAs troubleshoot performance and draft queries."
+    },
+    {
+     "text": "Generate transformation code for a pipeline",
+     "answer": 1,
+     "why": "Learn: AI tools help data engineers generate transformation code."
+    },
+    {
+     "text": "Summarize reports and suggest visualizations",
+     "answer": 2,
+     "why": "Learn: AI tools help analysts summarize reports and suggest visuals."
+    },
+    {
+     "text": "Generate code and explain model behavior while building AI apps",
+     "answer": 3,
+     "why": "Learn: AI assistance is central to the AI engineer's work."
+    }
+   ],
+   "hint": "Tuning a database, building pipelines, making reports, or creating AI apps? Match the activity to the daily work.",
+   "explain": "Every role uses AI tools, alongside human judgment.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-017",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "With AI tools, data engineers no longer make architectural decisions.",
+     "answer": false,
+     "why": "Learn: AI assists alongside the architectural decisions and judgment the role requires."
+    },
+    {
+     "text": "Data analysts are mainly responsible for building ingestion pipelines.",
+     "answer": false,
+     "why": "Pipelines are data engineering. Analysts turn data into insights based on business requirements."
+    },
+    {
+     "text": "Responsible deployment of AI systems remains a human responsibility.",
+     "answer": true,
+     "why": "Learn says design, evaluation and responsible deployment stay human."
+    },
+    {
+     "text": "AI engineers collaborate with data analysts to surface AI insights in reports.",
+     "answer": true,
+     "why": "Learn says so."
+    }
+   ],
+   "explain": "AI assists; humans keep judgment and responsibility.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-018",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A retailer has these tasks: (1) keep the order database available 24/7, (2) move order data nightly into a lakehouse, (3) build a weekly sales dashboard. Which roles match, in order?",
+   "options": [
+    {
+     "text": "DBA, data engineer, data analyst",
+     "why": "Correct. Availability → DBA; nightly data movement → data engineer; dashboard → data analyst."
+    },
+    {
+     "text": "Data engineer, data analyst, DBA",
+     "why": "The order is wrong: engineers don't own database availability."
+    },
+    {
+     "text": "Data analyst, DBA, data engineer",
+     "why": "The order is wrong: analysts don't own database availability."
+    },
+    {
+     "text": "AI engineer, DBA, data analyst",
+     "why": "AI engineers build AI features, not database availability."
+    }
+   ],
+   "answer": 0,
+   "hint": "Availability first, then movement, then insight. Name the role for each task in order.",
+   "explain": "Availability → DBA; pipelines → engineer; dashboards → analyst.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-019",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "Which TWO statements about data roles are true according to Learn? (Select two.)",
+   "options": [
+    {
+     "text": "Organizations may name roles differently",
+     "why": "Correct. Your organization may define roles differently or give them different names."
+    },
+    {
+     "text": "Data analysts manage database backups",
+     "why": "Backups are a DBA task."
+    },
+    {
+     "text": "Software developers often work with data too",
+     "why": "Correct. Learn mentions application developers and software engineers also work with data."
+    },
+    {
+     "text": "Each person can hold one data role at most",
+     "why": "One person can perform multiple roles."
+    }
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "hint": "One statement is about job titles; the other is about a role outside the data team.",
+   "explain": "Role names vary, roles can overlap, and many professionals work with data.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-020",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Which role does Learn say enables businesses to maximize the value of their data assets?",
+   "options": [
+    {
+     "text": "Data engineer",
+     "why": "Engineers build pipelines and stores."
+    },
+    {
+     "text": "Database administrator",
+     "why": "DBAs focus on databases' availability and security."
+    },
+    {
+     "text": "Data analyst",
+     "why": "Correct. A data analyst enables businesses to maximize the value of their data assets."
+    },
+    {
+     "text": "AI engineer",
+     "why": "AI engineers build AI features."
+    }
+   ],
+   "answer": 2,
+   "hint": "This role helps the business understand its data through reports and models.",
+   "explain": "Maximize the value of data assets → data analyst.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-021",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A team wants a fully managed relational database where Microsoft handles servers, patching and backups. Which Azure SQL option fits?",
+   "options": [
+    {
+     "text": "Azure Cosmos DB",
+     "why": "Cosmos DB is NoSQL, not relational."
+    },
+    {
+     "text": "Azure Table storage",
+     "why": "Table storage is key-value, not relational."
+    },
+    {
+     "text": "Azure SQL Database",
+     "why": "Correct. Azure SQL Database is a fully managed PaaS database."
+    },
+    {
+     "text": "Azure SQL VM",
+     "why": "SQL on a VM gives you full management responsibility."
+    }
+   ],
+   "answer": 2,
+   "hint": "Relational and fully managed. Rule out NoSQL services and anything with a VM.",
+   "explain": "Fully managed relational PaaS → Azure SQL Database.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-022",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A web app runs on a Linux, Apache, MySQL and PHP (LAMP) stack. Which managed Azure database service fits its database?",
+   "options": [
+    {
+     "text": "Azure Files",
+     "why": "Azure Files provides file shares."
+    },
+    {
+     "text": "Azure Cosmos DB",
+     "why": "Cosmos DB is a NoSQL database."
+    },
+    {
+     "text": "Azure SQL Managed Instance",
+     "why": "Managed Instance runs SQL Server, not MySQL."
+    },
+    {
+     "text": "Azure Database for MySQL",
+     "why": "Correct. Azure Database for MySQL is commonly used in LAMP stack apps."
+    }
+   ],
+   "answer": 3,
+   "hint": "One letter in LAMP names the database.",
+   "explain": "LAMP → MySQL.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-023",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A global app needs a NoSQL database that can store JSON documents, key-value pairs, column families or graphs. Which service fits?",
+   "options": [
+    {
+     "text": "Azure Data Factory",
+     "why": "Data Factory builds pipelines."
+    },
+    {
+     "text": "Azure SQL Database",
+     "why": "Azure SQL Database is relational."
+    },
+    {
+     "text": "Azure Database for MySQL",
+     "why": "MySQL is relational."
+    },
+    {
+     "text": "Azure Cosmos DB",
+     "why": "Correct. Cosmos DB is global-scale NoSQL with multiple APIs."
+    }
+   ],
+   "answer": 3,
+   "explain": "Global NoSQL, many data models → Cosmos DB.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-024",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Azure SQL is based on the Microsoft SQL Server database engine.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Azure Storage can't host network file shares.",
+     "answer": false,
+     "why": "File shares are one of the Azure Storage options."
+    },
+    {
+     "text": "PaaS means you install and patch the servers yourself.",
+     "answer": false,
+     "why": "With PaaS, Microsoft manages servers, patching and backups."
+    }
+   ],
+   "hint": "PaaS takes away server work. Azure Storage offers blobs, tables and one more kind of storage.",
+   "explain": "Azure SQL = SQL Server engine; Storage has file shares; PaaS is managed.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-025",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "An app needs key-value storage to read and write simple values quickly, inside Azure Storage. Which option fits?",
+   "options": [
+    {
+     "text": "File shares",
+     "why": "File shares are network shares."
+    },
+    {
+     "text": "Tables (key-value)",
+     "why": "Correct. Azure Storage tables are key-value storage for fast reads and writes."
+    },
+    {
+     "text": "Queues of documents",
+     "why": "Learn lists blobs, file shares and tables for this unit."
+    },
+    {
+     "text": "Blob containers",
+     "why": "Blob containers store binary files."
+    }
+   ],
+   "answer": 1,
+   "hint": "Simple key lookups inside Azure Storage: not large files and not network shares.",
+   "explain": "Fast key-value in Azure Storage → tables.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-026",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A company wants more flexible SQL Server configuration than Azure SQL Database offers, with automated maintenance, and accepts more admin responsibility. Which option fits?",
+   "options": [
+    {
+     "text": "Azure SQL Managed Instance",
+     "why": "Correct. Managed Instance is a hosted SQL Server instance with automated maintenance and more flexible configuration."
+    },
+    {
+     "text": "Azure SQL Database (single)",
+     "why": "SQL Database is the most managed, least configurable option."
+    },
+    {
+     "text": "Azure Table storage (NoSQL)",
+     "why": "Table storage is key-value."
+    },
+    {
+     "text": "Azure Cosmos DB for NoSQL",
+     "why": "Cosmos DB is NoSQL."
+    }
+   ],
+   "answer": 0,
+   "hint": "It sits between a single PaaS database and a full VM.",
+   "explain": "More flexibility than SQL DB, still automated maintenance → Managed Instance.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-027",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "An app needs a relational database that can also store custom data types with their own non-relational properties. Which service fits?",
+   "options": [
+    {
+     "text": "Azure Database for PostgreSQL",
+     "why": "Correct. PostgreSQL is a hybrid relational-object database that supports custom data types."
+    },
+    {
+     "text": "Azure Table storage",
+     "why": "Table storage is key-value."
+    },
+    {
+     "text": "Azure Files",
+     "why": "Azure Files is file shares."
+    },
+    {
+     "text": "Azure Database for MySQL",
+     "why": "MySQL is a simple open-source relational DBMS."
+    }
+   ],
+   "answer": 0,
+   "hint": "Of the two open-source engines, one is known as a relational-object hybrid.",
+   "explain": "Relational + custom data types → PostgreSQL.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-028",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each Azure SQL option to its description.",
+   "choices": [
+    "Azure SQL Database",
+    "Azure SQL Managed Instance",
+    "Azure SQL VM"
+   ],
+   "items": [
+    {
+     "text": "Fully managed PaaS database",
+     "answer": 0,
+     "why": "SQL Database is fully managed PaaS."
+    },
+    {
+     "text": "Hosted SQL Server instance with automated maintenance and flexible configuration",
+     "answer": 1,
+     "why": "That's Managed Instance."
+    },
+    {
+     "text": "SQL Server installed on a virtual machine, with full management responsibility",
+     "answer": 2,
+     "why": "That's SQL on a VM."
+    }
+   ],
+   "explain": "Database → Managed Instance → VM: more control, more responsibility.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-029",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A data engineering team wants to host a data lake in Azure Storage, with files organized in folders like a distributed file system. What does Learn say they use?",
+   "options": [
+    {
+     "text": "Azure Cosmos DB with the graph API",
+     "why": "The graph API is for graph data."
+    },
+    {
+     "text": "Azure Storage tables (key-value)",
+     "why": "Tables are key-value storage."
+    },
+    {
+     "text": "Azure SQL Managed Instance",
+     "why": "Managed Instance is a relational database."
+    },
+    {
+     "text": "Blob storage with a hierarchical namespace",
+     "why": "Correct. Data lakes are hosted on blob storage with a hierarchical namespace."
+    }
+   ],
+   "answer": 3,
+   "hint": "A data lake is built on object storage. Which setting adds real folders to it?",
+   "explain": "Data lake on Azure Storage → blobs + hierarchical namespace.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-030",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A DBA asks how different roles use Azure SQL. Which TWO statements match Learn? (Select two.)",
+   "options": [
+    {
+     "text": "Engineers use it as an ETL source",
+     "why": "Correct. Engineers use Azure SQL as a source for ETL."
+    },
+    {
+     "text": "Analysts can't query it directly",
+     "why": "Analysts may query Azure SQL directly to create reports."
+    },
+    {
+     "text": "DBAs manage it for LOB apps",
+     "why": "Correct. DBAs provision and manage Azure SQL for LOB apps."
+    },
+    {
+     "text": "It's a NoSQL document store",
+     "why": "Azure SQL is relational."
+    }
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "hint": "One role looks after the databases that run business apps. The other role reads from them to feed pipelines.",
+   "explain": "DBA manages, engineer extracts, analyst may query.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-031",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A company must run an old app that needs OS-level access and full control of the SQL Server installation. Which option fits, and what's the trade-off?",
+   "options": [
+    {
+     "text": "Azure SQL VM, with full management responsibility",
+     "why": "Correct. A VM gives maximum configurability, but you take full management responsibility."
+    },
+    {
+     "text": "Azure Cosmos DB, with global scale",
+     "why": "Cosmos DB is NoSQL, not SQL Server."
+    },
+    {
+     "text": "Azure SQL Database, with no admin work",
+     "why": "SQL Database is fully managed but less configurable."
+    },
+    {
+     "text": "Azure Table storage, with fast lookups",
+     "why": "Table storage is key-value, not SQL Server."
+    }
+   ],
+   "answer": 0,
+   "hint": "OS access is only possible on a server you control. What do you accept in return?",
+   "explain": "Maximum control → SQL on a VM, with full responsibility.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-032",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Copilot in Azure can help generate T-SQL queries for Azure SQL Database.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Cosmos DB storage is often managed by software developers as part of the app architecture.",
+     "answer": true,
+     "why": "Learn says this happens often."
+    },
+    {
+     "text": "Azure SQL Managed Instance gives less configuration flexibility than Azure SQL Database.",
+     "answer": false,
+     "why": "It gives more flexible configuration, with more admin responsibility."
+    },
+    {
+     "text": "Azure Database for PostgreSQL can't store custom data types.",
+     "answer": false,
+     "why": "PostgreSQL is a hybrid relational-object database that can store custom data types."
+    }
+   ],
+   "hint": "Managed Instance was designed to be closer to a full SQL Server. PostgreSQL is known for extensible types.",
+   "explain": "Copilot for T-SQL; developers and Cosmos DB; MI is more flexible; PostgreSQL is relational-object.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-033",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each requirement to the Azure data service.",
+   "choices": [
+    "Azure SQL Database",
+    "Azure Database for MySQL",
+    "Azure Cosmos DB",
+    "Azure Storage"
+   ],
+   "items": [
+    {
+     "text": "Fully managed SQL Server-based relational database",
+     "answer": 0,
+     "why": "Azure SQL Database is managed PaaS on SQL Server."
+    },
+    {
+     "text": "Open-source database for a LAMP app",
+     "answer": 1,
+     "why": "MySQL is common in LAMP stacks."
+    },
+    {
+     "text": "Global NoSQL store with document and graph APIs",
+     "answer": 2,
+     "why": "Cosmos DB supports multiple APIs."
+    },
+    {
+     "text": "Blob containers, file shares and key-value tables",
+     "answer": 3,
+     "why": "Those are Azure Storage options."
+    }
+   ],
+   "explain": "Relational (SQL, MySQL), NoSQL (Cosmos DB), files and tables (Storage).",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-034",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "In a large company, analysts want to combine Azure SQL sales data with marketing data from other systems for enterprise reports. What does Learn say usually happens?",
+   "options": [
+    {
+     "text": "Each report queries every source separately",
+     "why": "Querying each source separately doesn't combine the data."
+    },
+    {
+     "text": "The OLTP database is moved to Cosmos DB",
+     "why": "Moving the OLTP database doesn't combine sources."
+    },
+    {
+     "text": "Data is combined in an analytical data store",
+     "why": "Correct. In large organizations, data is generally combined in an analytical store to support enterprise analytics."
+    },
+    {
+     "text": "Analysts copy every table into Excel",
+     "why": "Copying into spreadsheets isn't Learn's approach."
+    }
+   ],
+   "answer": 2,
+   "hint": "Data from several systems has to come together somewhere before it's reported on.",
+   "explain": "Enterprise analytics: combine sources in an analytical store.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-035",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A team chooses between PaaS and SaaS for a data tool. What does Learn say SaaS means?",
+   "options": [
+    {
+     "text": "You manage the servers and patching",
+     "why": "With SaaS you don't manage infrastructure."
+    },
+    {
+     "text": "It runs in your own datacenter",
+     "why": "SaaS is delivered over the internet."
+    },
+    {
+     "text": "You install it on your own laptop",
+     "why": "SaaS needs no installation."
+    },
+    {
+     "text": "The whole product is a ready-to-use service",
+     "why": "Correct. SaaS delivers the entire product as a ready-to-use service over the internet."
+    }
+   ],
+   "answer": 3,
+   "explain": "SaaS = ready-to-use product; PaaS = managed platform for your data and apps.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-036",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "Which TWO data models can Azure Cosmos DB store, according to this unit? (Select two.)",
+   "options": [
+    {
+     "text": "JSON documents",
+     "why": "Correct. Cosmos DB stores JSON documents."
+    },
+    {
+     "text": "Fixed-width text files",
+     "why": "Fixed-width text is a file format."
+    },
+    {
+     "text": "Graphs",
+     "why": "Correct. Cosmos DB supports graphs."
+    },
+    {
+     "text": "Relational tables with foreign keys",
+     "why": "Relational tables with foreign keys are Azure SQL territory."
+    }
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "hint": "Cosmos DB is non-relational. Which options are NoSQL models?",
+   "explain": "Cosmos DB: documents, key-value, column-families, graphs.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-037",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A media company needs scalable, cost-effective storage for millions of binary video files. Which Azure Storage option fits?",
+   "options": [
+    {
+     "text": "Blob containers",
+     "why": "Correct. Blob containers are scalable, cost-effective storage for binary files."
+    },
+    {
+     "text": "File shares",
+     "why": "File shares are network shares for corporate networks."
+    },
+    {
+     "text": "Tables",
+     "why": "Tables are key-value storage."
+    },
+    {
+     "text": "Azure SQL VM",
+     "why": "A VM database isn't for storing video files."
+    }
+   ],
+   "answer": 0,
+   "explain": "Binary files at scale → blob containers.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-038",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A data engineer must schedule nightly pipelines that copy data from transactional systems and transform it into an analytical store. Which Azure service fits?",
+   "options": [
+    {
+     "text": "Microsoft Purview",
+     "why": "Purview is for governance."
+    },
+    {
+     "text": "Azure Data Factory",
+     "why": "Correct. Data Factory defines and schedules pipelines to transfer and transform data."
+    },
+    {
+     "text": "Azure Data Explorer",
+     "why": "Data Explorer queries logs and telemetry."
+    },
+    {
+     "text": "Power BI",
+     "why": "Power BI is for reports."
+    }
+   ],
+   "answer": 1,
+   "hint": "Scheduling, copying and transforming data is pipeline work.",
+   "explain": "Scheduled ETL pipelines → Azure Data Factory.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-039",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Analysts want to build interactive reports and dashboards and share them across the company. Which service fits?",
+   "options": [
+    {
+     "text": "Azure Data Factory",
+     "why": "Data Factory builds pipelines."
+    },
+    {
+     "text": "Microsoft Power BI",
+     "why": "Correct. Power BI is Microsoft's BI and visualization platform."
+    },
+    {
+     "text": "Azure Stream Analytics",
+     "why": "Stream Analytics processes live streams."
+    },
+    {
+     "text": "Microsoft Foundry",
+     "why": "Foundry is for building AI solutions."
+    }
+   ],
+   "answer": 1,
+   "hint": "Interactive reports and dashboards for business users.",
+   "explain": "Reports and dashboards → Power BI.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-040",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "An operations team wants high-performance queries over application logs and IoT telemetry that include timestamps. Which service fits?",
+   "options": [
+    {
+     "text": "Microsoft Purview",
+     "why": "Purview is governance."
+    },
+    {
+     "text": "Azure Database for MySQL",
+     "why": "MySQL is a relational OLTP database."
+    },
+    {
+     "text": "Azure Data Explorer",
+     "why": "Correct. Data Explorer offers high-performance querying of log and telemetry data."
+    },
+    {
+     "text": "Azure Files",
+     "why": "Azure Files is file shares."
+    }
+   ],
+   "answer": 2,
+   "hint": "Logs and telemetry with timestamps, queried at high speed.",
+   "explain": "Timestamped logs and telemetry → Azure Data Explorer.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-041",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Microsoft Fabric is a software as a service (SaaS) analytics platform.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "In Microsoft Fabric, you manage the servers and clusters yourself.",
+     "answer": false,
+     "why": "Microsoft runs the infrastructure; you create workspaces and items."
+    },
+    {
+     "text": "Each Fabric workload keeps its own separate storage silo.",
+     "answer": false,
+     "why": "Fabric workloads share one storage layer, OneLake."
+    }
+   ],
+   "hint": "SaaS means no servers to manage. Fabric workloads share one lake.",
+   "explain": "Fabric = SaaS on OneLake, no servers to manage.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-042",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A governance team wants a map of the company's data and to track data lineage across many systems. Which service fits?",
+   "options": [
+    {
+     "text": "Power BI",
+     "why": "Power BI visualizes data."
+    },
+    {
+     "text": "Azure Stream Analytics",
+     "why": "Stream Analytics processes streams."
+    },
+    {
+     "text": "Microsoft Purview",
+     "why": "Correct. Purview creates a data map and tracks lineage for governance and discoverability."
+    },
+    {
+     "text": "Azure Databricks",
+     "why": "Databricks processes data with Spark."
+    }
+   ],
+   "answer": 2,
+   "hint": "A map of data and its lineage is about governance, not about analysis.",
+   "explain": "Data map + lineage → Purview.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-043",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A team that already knows Apache Spark wants code-first notebooks for large-scale engineering on Delta Lake. Which service fits?",
+   "options": [
+    {
+     "text": "Microsoft Purview",
+     "why": "Purview is governance."
+    },
+    {
+     "text": "Azure Databricks",
+     "why": "Correct. Databricks is built on Apache Spark for code-first notebook workflows on Delta Lake."
+    },
+    {
+     "text": "Azure Data Explorer",
+     "why": "Data Explorer is for log and telemetry queries."
+    },
+    {
+     "text": "Azure Table storage",
+     "why": "Table storage is key-value."
+    }
+   ],
+   "answer": 1,
+   "hint": "Spark skills, notebooks and Delta Lake. Which platform was built around them?",
+   "explain": "Spark + notebooks + Delta Lake → Azure Databricks.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-044",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A sensor stream must be read from an input, filtered with a query, and written to an output in real time. Which service does Learn describe for this?",
+   "options": [
+    {
+     "text": "Azure Data Factory",
+     "why": "Data Factory schedules pipelines, typically batch."
+    },
+    {
+     "text": "Azure SQL Managed Instance",
+     "why": "Managed Instance is a relational database."
+    },
+    {
+     "text": "Microsoft Purview",
+     "why": "Purview is governance."
+    },
+    {
+     "text": "Azure Stream Analytics",
+     "why": "Correct. Stream Analytics captures a stream from an input, applies a query and writes results to an output."
+    }
+   ],
+   "answer": 3,
+   "explain": "Input → query → output in real time → Stream Analytics.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-045",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each need to the Azure or Microsoft data service.",
+   "choices": [
+    "Azure Data Factory",
+    "Microsoft Fabric",
+    "Azure Stream Analytics",
+    "Microsoft Foundry"
+   ],
+   "items": [
+    {
+     "text": "Schedule ETL pipelines across Azure services",
+     "answer": 0,
+     "why": "Data Factory defines and schedules pipelines."
+    },
+    {
+     "text": "One SaaS workspace for engineering, warehousing and Power BI on OneLake",
+     "answer": 1,
+     "why": "That's Fabric."
+    },
+    {
+     "text": "Apply a query to a live event stream",
+     "answer": 2,
+     "why": "That's Stream Analytics."
+    },
+    {
+     "text": "Build and deploy a multi-agent AI workflow",
+     "answer": 3,
+     "why": "That's Foundry."
+    }
+   ],
+   "explain": "Pipelines, unified analytics, streaming, AI.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-046",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A company already uses Microsoft Fabric and wants its pipelines to work directly with OneLake. What does Learn call the next generation of Azure Data Factory built into Fabric?",
+   "options": [
+    {
+     "text": "Fabric Data Factory",
+     "why": "Correct. Fabric Data Factory is the next generation of Data Factory, working with OneLake."
+    },
+    {
+     "text": "Real-Time Intelligence",
+     "why": "Real-Time Intelligence handles streaming data in Fabric."
+    },
+    {
+     "text": "Fabric IQ",
+     "why": "Fabric IQ provides shared business definitions."
+    },
+    {
+     "text": "Azure Data Explorer",
+     "why": "Data Explorer is for logs and telemetry."
+    }
+   ],
+   "answer": 0,
+   "hint": "It's the same kind of service, now part of Fabric. The name reflects that.",
+   "explain": "Data Factory inside Fabric → Fabric Data Factory.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-047",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A team lists capabilities included in Microsoft Fabric. Which TWO are in Learn's list? (Select two.)",
+   "options": [
+    {
+     "text": "Power BI visualization",
+     "why": "Correct. Power BI is built into Fabric."
+    },
+    {
+     "text": "Physical server rack management",
+     "why": "Fabric is SaaS; you don't manage servers."
+    },
+    {
+     "text": "On-premises tape backup jobs",
+     "why": "Tape backup isn't a Fabric capability."
+    },
+    {
+     "text": "Real-Time Intelligence",
+     "why": "Correct. Real-Time Intelligence is a Fabric capability."
+    }
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "hint": "Fabric is cloud software for analytics. Rule out the physical hardware jobs.",
+   "explain": "Fabric: Data Factory, Lakehouse, Warehouse, data science, RTI, Power BI, databases, governance.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-048",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "In Fabric, Power BI reports connect to data through structured analytical layers that define measures, relationships and business logic. What are these called?",
+   "options": [
+    {
+     "text": "Pipelines",
+     "why": "Pipelines move and transform data."
+    },
+    {
+     "text": "Event streams",
+     "why": "Event streams carry real-time events."
+    },
+    {
+     "text": "Blob containers",
+     "why": "Blob containers store files."
+    },
+    {
+     "text": "Semantic models",
+     "why": "Correct. In Fabric, Power BI connects to data through semantic models."
+    }
+   ],
+   "answer": 3,
+   "hint": "They sit between stored data and reports, and they give the data business meaning.",
+   "explain": "Power BI in Fabric → semantic models.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-049",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Power BI AI features can generate DAX measures.",
+     "answer": true,
+     "why": "Learn lists generating DAX measures."
+    },
+    {
+     "text": "Azure Data Explorer is designed for querying data that includes a timestamp, such as logs.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Microsoft Purview is used to schedule ETL pipelines.",
+     "answer": false,
+     "why": "Pipelines are Data Factory's job. Purview is governance and discoverability."
+    }
+   ],
+   "hint": "One service governs data and another runs pipelines. Don't mix them up.",
+   "explain": "Power BI AI; Data Explorer for timestamped data; Purview governs.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-050",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "Different teams define 'Customer' differently, and an AI agent gives inconsistent answers. Which Fabric capability is designed so people, tools and AI agents share the same definitions?",
+   "options": [
+    {
+     "text": "Fabric IQ (preview)",
+     "why": "Correct. Fabric IQ (preview) builds on OneLake and semantic models so everyone shares the same definitions."
+    },
+    {
+     "text": "Azure Table storage",
+     "why": "Table storage is key-value storage."
+    },
+    {
+     "text": "Fabric Data Factory",
+     "why": "Data Factory moves data."
+    },
+    {
+     "text": "Azure Stream Analytics",
+     "why": "Stream Analytics processes streams."
+    }
+   ],
+   "answer": 0,
+   "explain": "Shared business definitions for people and AI → Fabric IQ.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-051",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each team's request to the service.",
+   "choices": [
+    "Azure Databricks",
+    "Azure Data Explorer",
+    "Microsoft Purview",
+    "Power BI"
+   ],
+   "items": [
+    {
+     "text": "Notebook-based Spark jobs over Delta Lake",
+     "answer": 0,
+     "why": "Databricks is code-first Spark."
+    },
+    {
+     "text": "Fast queries over billions of telemetry rows with timestamps",
+     "answer": 1,
+     "why": "Data Explorer queries logs and telemetry."
+    },
+    {
+     "text": "Find trustworthy data and trace where a report's numbers came from",
+     "answer": 2,
+     "why": "Purview provides discoverability and lineage."
+    },
+    {
+     "text": "Share an interactive sales dashboard",
+     "answer": 3,
+     "why": "Power BI builds and shares dashboards."
+    }
+   ],
+   "hint": "Spark engineering, time-based log queries, governance or reports?",
+   "explain": "Pick by workload: Spark, telemetry, governance, BI.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-052",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Microsoft Foundry is a platform as a service (PaaS) for enterprise AI.",
+     "answer": true,
+     "why": "Learn describes it as a unified Azure PaaS."
+    },
+    {
+     "text": "Fabric IQ and its ontology item are generally available, not in preview.",
+     "answer": false,
+     "why": "Learn says they're in preview."
+    },
+    {
+     "text": "Data engineers can use Purview to enforce data governance across the enterprise.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Azure Databricks is built on the Microsoft SQL Server engine.",
+     "answer": false,
+     "why": "Azure Databricks is built on Apache Spark."
+    }
+   ],
+   "explain": "Foundry PaaS; IQ in preview; Purview governance; Databricks on Spark.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-053",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A startup wants analytics with no infrastructure to manage at all: create a workspace, load data, build a warehouse and Power BI reports in the browser. Which choice best matches Learn?",
+   "options": [
+    {
+     "text": "Azure SQL VM",
+     "why": "A VM means managing the server."
+    },
+    {
+     "text": "Microsoft Fabric",
+     "why": "Correct. Fabric is SaaS: you create workspaces and items, and Microsoft runs the infrastructure."
+    },
+    {
+     "text": "Azure Databricks clusters they size and tune",
+     "why": "Databricks is a managed service, but Learn positions it for code-first Spark work."
+    },
+    {
+     "text": "Azure Data Explorer alone",
+     "why": "Data Explorer alone covers logs and telemetry, not warehousing and reports."
+    }
+   ],
+   "answer": 1,
+   "hint": "\"No infrastructure at all\" and \"in the browser\" point to a SaaS product.",
+   "explain": "No infrastructure, all-in-one → Fabric.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-054",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "Which TWO services does Learn say include AI features that help write code or queries in natural language? (Select two.)",
+   "options": [
+    {
+     "text": "Azure Table storage",
+     "why": "Table storage has no such feature in Learn."
+    },
+    {
+     "text": "Azure Databricks",
+     "why": "Correct. Databricks has AI features to write Spark code and SQL."
+    },
+    {
+     "text": "Azure Files",
+     "why": "Azure Files has no such feature in Learn."
+    },
+    {
+     "text": "Microsoft Fabric",
+     "why": "Correct. Fabric includes Copilot features."
+    }
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "hint": "Look for analytics platforms with a built-in assistant, not storage services.",
+   "explain": "AI assistance: Fabric Copilot, Databricks AI features, Power BI AI, Copilot in Azure for SQL.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m2-055",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Which service does Learn describe as a fully managed, standalone big data analytics platform?",
+   "options": [
+    {
+     "text": "Azure Data Explorer",
+     "why": "Correct. Data Explorer is a fully managed, standalone big data analytics platform."
+    },
+    {
+     "text": "Azure Files",
+     "why": "Azure Files is file shares."
+    },
+    {
+     "text": "Azure Database for MySQL",
+     "why": "MySQL is an OLTP database."
+    },
+    {
+     "text": "Azure Table storage",
+     "why": "Table storage is key-value."
+    }
+   ],
+   "answer": 0,
+   "explain": "Standalone big data analytics for logs and telemetry → Data Explorer.",
+   "origin": "lab500"
+  }
+ ]
+}

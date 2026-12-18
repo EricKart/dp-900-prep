@@ -1,0 +1,1604 @@
+{
+ "module": "lp3m1",
+ "title": "Explore Azure Storage for nonrelational data",
+ "questions": [
+  {
+   "id": "lp3m1-001",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "An app writes a log file by continually adding new entries to the end, never changing old ones. Which blob type fits?",
+   "options": [
+    {
+     "text": "Page blob",
+     "why": "Page blobs suit random read/write, such as VM disks."
+    },
+    {
+     "text": "Block blob for large files",
+     "why": "Block blobs store large objects; append blobs are the append-optimized kind."
+    },
+    {
+     "text": "Archive blob",
+     "why": "Archive is an access tier, not a blob type."
+    },
+    {
+     "text": "Append blob",
+     "why": "Correct. Append blobs are optimized for adding blocks to the end; existing blocks can't be updated."
+    }
+   ],
+   "answer": 3,
+   "explain": "Add to the end only → append blob.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-002",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Azure needs storage for a virtual machine's disk, with random reads and writes of small pages. Which blob type does Azure use?",
+   "options": [
+    {
+     "text": "Cool blob",
+     "why": "Cool is an access tier."
+    },
+    {
+     "text": "Append blob",
+     "why": "Append blobs only add to the end."
+    },
+    {
+     "text": "Block blob",
+     "why": "Block blobs suit large objects that change infrequently."
+    },
+    {
+     "text": "Page blob",
+     "why": "Correct. Page blobs use 512-byte pages for random read/write and back VM disks."
+    }
+   ],
+   "answer": 3,
+   "hint": "Virtual disks need random access to small, fixed-size pieces.",
+   "explain": "VM disks → page blobs.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-003",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A photo app stores new images that users view often in the first week. Which access tier is the default and suits frequent access?",
+   "options": [
+    {
+     "text": "Hot",
+     "why": "Correct. Hot is the default tier for frequently accessed blobs."
+    },
+    {
+     "text": "Archive",
+     "why": "Archive is offline, for rarely needed historical data."
+    },
+    {
+     "text": "Cool",
+     "why": "Cool is for infrequent access."
+    },
+    {
+     "text": "Cold",
+     "why": "Cold is for rarely accessed data."
+    }
+   ],
+   "answer": 0,
+   "hint": "Viewed often and recently created: which tier is made for frequent access?",
+   "explain": "Frequent access, default → Hot.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-004",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Blobs are stored in containers in a storage account.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Archive-tier blobs can be read immediately, in milliseconds.",
+     "answer": false,
+     "why": "Archive is offline; rehydration can take up to 15 hours."
+    },
+    {
+     "text": "Microsoft Entra ID is the recommended sign-in method for Blob Storage.",
+     "answer": true,
+     "why": "Learn recommends Entra ID with Azure RBAC."
+    }
+   ],
+   "hint": "One tier is offline, so reading from it takes time.",
+   "explain": "Containers hold blobs; archive is slow; Entra ID is recommended.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-005",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A bank must keep historical records that are rarely needed but mustn't be lost, at the lowest storage cost. Which tier fits?",
+   "options": [
+    {
+     "text": "Archive",
+     "why": "Correct. Archive gives the lowest storage cost for rarely needed historical data."
+    },
+    {
+     "text": "Hot (default)",
+     "why": "Hot has the highest storage cost."
+    },
+    {
+     "text": "Cold",
+     "why": "Cold costs more to store than Archive."
+    },
+    {
+     "text": "Cool",
+     "why": "Cool costs more to store than Archive."
+    }
+   ],
+   "answer": 0,
+   "explain": "Lowest cost, rarely needed → Archive.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-006",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Backups are rarely accessed but must be retrievable in milliseconds when needed, and will be kept at least 90 days. Which tier fits?",
+   "options": [
+    {
+     "text": "Archive",
+     "why": "Archive retrieval can take up to 15 hours."
+    },
+    {
+     "text": "Cold",
+     "why": "Correct. Cold is for rarely accessed data that still needs fast retrieval; minimum 90 days."
+    },
+    {
+     "text": "Hot",
+     "why": "Hot costs more for rarely accessed data."
+    },
+    {
+     "text": "Premium page blobs",
+     "why": "Page blobs are a blob type, not an access tier."
+    }
+   ],
+   "answer": 1,
+   "hint": "It must be readable right away, so the offline tier is out. Then look at the 90 days.",
+   "explain": "Rare access + fast retrieval → Cold.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-007",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A team wants blobs to move automatically from Hot to Cool to Cold to Archive as they age, and be deleted when outdated. What should they configure?",
+   "options": [
+    {
+     "text": "A page blob",
+     "why": "Page blobs are a blob type."
+    },
+    {
+     "text": "Read-access geo-redundant storage",
+     "why": "RA-GRS is about redundancy, not tiering."
+    },
+    {
+     "text": "A virtual folder",
+     "why": "Virtual folders are name prefixes."
+    },
+    {
+     "text": "A lifecycle management policy",
+     "why": "Correct. Lifecycle policies move blobs between tiers by days since modification and can delete them."
+    }
+   ],
+   "answer": 3,
+   "explain": "Automatic tiering and deletion → lifecycle management.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-008",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A user needs to read a report that was moved to the Archive tier. What must happen first?",
+   "options": [
+    {
+     "text": "Convert the report into a page blob first",
+     "why": "Blob type changes don't rehydrate data."
+    },
+    {
+     "text": "Change its tier and wait for rehydration",
+     "why": "Correct. You change the tier and the blob is rehydrated before you can read it."
+    },
+    {
+     "text": "Create a new container and copy it there",
+     "why": "A new container doesn't bring the blob online."
+    },
+    {
+     "text": "Download it directly from the Archive tier",
+     "why": "Archive blobs are offline and can't be read directly."
+    }
+   ],
+   "answer": 1,
+   "hint": "The file is offline. What has to happen before it can be read?",
+   "explain": "Archive → change tier → rehydrate → read.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-009",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each access tier to its minimum storage period from Learn.",
+   "choices": [
+    "No minimum (default)",
+    "30 days",
+    "90 days",
+    "180 days"
+   ],
+   "items": [
+    {
+     "text": "Hot",
+     "answer": 0,
+     "why": "Hot is the default, with no early-deletion minimum mentioned."
+    },
+    {
+     "text": "Cool",
+     "answer": 1,
+     "why": "Cool: minimum 30 days."
+    },
+    {
+     "text": "Cold",
+     "answer": 2,
+     "why": "Cold: minimum 90 days."
+    },
+    {
+     "text": "Archive",
+     "answer": 3,
+     "why": "Archive: minimum 180 days."
+    }
+   ],
+   "explain": "Cool 30, Cold 90, Archive 180.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-010",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A storage admin organizes blobs as sales/2026/jan/report.csv. Which TWO statements about these default virtual folders are true? (Select two.)",
+   "options": [
+    {
+     "text": "Each folder can have its own permissions",
+     "why": "Folder-level permissions aren't possible on default virtual folders."
+    },
+    {
+     "text": "Folders support bulk move operations by default",
+     "why": "Folder-level bulk operations aren't supported by default."
+    },
+    {
+     "text": "The folders are created by '/' characters in blob names",
+     "why": "Correct. Default folders are '/' characters in blob names."
+    },
+    {
+     "text": "You can't set folder-level access control on them",
+     "why": "Correct. They're purely virtual, so no folder-level access control."
+    }
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "hint": "These folders are only a naming trick. What can't you do with something that isn't real?",
+   "explain": "Default blob folders are name prefixes only.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-011",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "Data is written to the Cool tier and moved to Hot after 10 days. What does Learn warn about?",
+   "options": [
+    {
+     "text": "Cool data should stay 30 days to avoid penalties",
+     "why": "Correct. Cool data should remain at least 30 days to avoid early deletion penalties."
+    },
+    {
+     "text": "The blob turns into an append blob when moved",
+     "why": "Tier changes don't change the blob type."
+    },
+    {
+     "text": "Blobs can't move back from Cool to Hot",
+     "why": "You can migrate a blob from Cool back to Hot."
+    },
+    {
+     "text": "Moving the blob to Hot deletes its contents",
+     "why": "Moving tiers doesn't delete the blob."
+    }
+   ],
+   "answer": 0,
+   "hint": "Each cooler tier expects data to stay for a minimum time. How long is it for Cool?",
+   "explain": "Minimum periods matter: Cool 30 days.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-012",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "A block blob can contain up to 190.7 TiB.",
+     "answer": true,
+     "why": "4,000 MiB × 50,000 blocks."
+    },
+    {
+     "text": "A page blob can hold up to 8 TiB.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Append blobs support updating existing blocks.",
+     "answer": false,
+     "why": "You can only add blocks to the end."
+    },
+    {
+     "text": "Lifecycle policies are based on how many users have downloaded a blob.",
+     "answer": false,
+     "why": "Lifecycle policies are based on the number of days since modification."
+    }
+   ],
+   "hint": "Append blobs only grow at the end. Lifecycle rules look at the age of data.",
+   "explain": "Block 190.7 TiB; page 8 TiB; append-only; lifecycle by days since modification.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-013",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each requirement to the redundancy option.",
+   "choices": [
+    "LRS",
+    "ZRS",
+    "GRS",
+    "RA-GRS"
+   ],
+   "items": [
+    {
+     "text": "Three copies in one datacenter, lowest protection",
+     "answer": 0,
+     "why": "LRS keeps three copies in a single datacenter."
+    },
+    {
+     "text": "Data stays available if one availability zone goes down",
+     "answer": 1,
+     "why": "ZRS spreads copies across three zones."
+    },
+    {
+     "text": "Asynchronous copy to a secondary region far away",
+     "answer": 2,
+     "why": "GRS replicates to a secondary region."
+    },
+    {
+     "text": "Read from the secondary region before any failover",
+     "answer": 3,
+     "why": "Read access is RA-GRS (or RA-GZRS)."
+    }
+   ],
+   "hint": "One datacenter, several zones, a second region, or a second region you can read from?",
+   "explain": "LRS → ZRS → GRS → RA-GRS: more protection and options.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-014",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A company stores large training videos that rarely change. Which TWO choices fit Learn's guidance? (Select two.)",
+   "options": [
+    {
+     "text": "Store them as block blobs",
+     "why": "Correct. Block blobs suit large objects that change infrequently."
+    },
+    {
+     "text": "Use append blobs so they can be edited in place",
+     "why": "Append blobs can't update existing blocks."
+    },
+    {
+     "text": "Use lifecycle policies to tier them as they age",
+     "why": "Correct. Lifecycle policies move aging blobs to cheaper tiers."
+    },
+    {
+     "text": "Store them as page blobs for random writes",
+     "why": "Page blobs are for random read/write, such as VM disks."
+    }
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "hint": "Large files that rarely change: choose the general-purpose blob type and a way to cut cost over time.",
+   "explain": "Large, rarely changed → block blobs + lifecycle tiering.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-015",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A data team wants a data lake in Azure Storage with a real folder hierarchy for analytics tools. What must they enable on the storage account?",
+   "options": [
+    {
+     "text": "Azure Files SMB protocol",
+     "why": "SMB is for Azure Files shares."
+    },
+    {
+     "text": "The Archive access tier",
+     "why": "Archive is an access tier."
+    },
+    {
+     "text": "The hierarchical namespace",
+     "why": "Correct. Enabling the hierarchical namespace creates an ADLS Gen2 file system."
+    },
+    {
+     "text": "Append blobs for every file",
+     "why": "Append blobs are a blob type."
+    }
+   ],
+   "answer": 2,
+   "hint": "A blob container is normally flat. Which setting turns it into real folders?",
+   "explain": "ADLS Gen2 = hierarchical namespace on a storage account.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-016",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Azure Data Lake Storage Gen2 is built into Azure Storage.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Azure Databricks can't read data stored in Data Lake Storage Gen2.",
+     "answer": false,
+     "why": "Learn: systems like Azure Databricks can connect to ADLS Gen2."
+    },
+    {
+     "text": "ADLS Gen2 doesn't support storage tiers or lifecycle management.",
+     "answer": false,
+     "why": "It includes Blob Storage's tiers and lifecycle management."
+    }
+   ],
+   "explain": "ADLS Gen2 keeps Blob features and adds a hierarchy.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-017",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Which Microsoft Fabric storage layer does Learn say is built on top of Azure Data Lake Storage Gen2?",
+   "options": [
+    {
+     "text": "Azure SQL Database",
+     "why": "SQL Database is relational."
+    },
+    {
+     "text": "Azure Table storage",
+     "why": "Table storage is key-value."
+    },
+    {
+     "text": "Microsoft OneLake",
+     "why": "Correct. Fabric tenants automatically provision OneLake, built on ADLS Gen2."
+    },
+    {
+     "text": "Azure Files shares",
+     "why": "Azure Files is file shares."
+    }
+   ],
+   "answer": 2,
+   "hint": "It's the single data lake that comes with every Fabric tenant.",
+   "explain": "OneLake sits on ADLS Gen2.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-018",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Analysts in one team may read the /finance folder but not write to it, while engineers can write. Which ADLS Gen2 feature allows this per-folder control?",
+   "options": [
+    {
+     "text": "Lifecycle management policies",
+     "why": "Lifecycle policies move or delete blobs by age."
+    },
+    {
+     "text": "Page blobs for each folder",
+     "why": "Page blobs are a blob type."
+    },
+    {
+     "text": "POSIX-compliant ACLs",
+     "why": "Correct. The hierarchical namespace enables POSIX ACLs on individual files and folders."
+    },
+    {
+     "text": "Read-access geo-redundancy",
+     "why": "RA-GRS is about reading a secondary region."
+    }
+   ],
+   "answer": 2,
+   "hint": "Permissions on a folder, with read and write set separately. This comes from the Unix world.",
+   "explain": "File/folder permissions → POSIX ACLs.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-019",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A company upgrades an existing storage account to a hierarchical namespace, then wants to go back. What does Learn say?",
+   "options": [
+    {
+     "text": "It reverts automatically after 30 days",
+     "why": "There's no automatic revert."
+    },
+    {
+     "text": "It can be reverted at any time",
+     "why": "Learn says the upgrade is one-way."
+    },
+    {
+     "text": "The upgrade is one-way and can't be reverted",
+     "why": "Correct. After upgrading, you can't revert to a flat namespace."
+    },
+    {
+     "text": "It can be undone by changing the access tier",
+     "why": "Access tiers don't affect the namespace."
+    }
+   ],
+   "answer": 2,
+   "explain": "Hierarchical namespace upgrade = one-way.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-020",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Which TWO things does ADLS Gen2 combine, according to Learn? (Select two.)",
+   "options": [
+    {
+     "text": "Blob scalability and cost control",
+     "why": "Correct. Scalability and cost control, including tiers and lifecycle management."
+    },
+    {
+     "text": "Graph database traversal features",
+     "why": "It isn't a graph database."
+    },
+    {
+     "text": "A relational SQL query engine",
+     "why": "ADLS Gen2 isn't a relational engine."
+    },
+    {
+     "text": "A hierarchical file system",
+     "why": "Correct. A hierarchical file system compatible with analytics systems."
+    }
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "hint": "One half comes from object storage, the other from how folders work on a disk.",
+   "explain": "Blob economics + file-system hierarchy.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-021",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A team needs both broad Azure RBAC roles on the storage account and fine-grained execute permissions on one folder of scripts. Which statement is correct?",
+   "options": [
+    {
+     "text": "ACLs give folder permissions separate from RBAC",
+     "why": "Correct. POSIX ACLs on the hierarchical namespace are separate from the broader RBAC model."
+    },
+    {
+     "text": "Page blobs alone support execute permissions",
+     "why": "Blob type isn't what enables ACLs."
+    },
+    {
+     "text": "RBAC alone can grant execute on one folder",
+     "why": "Learn describes ACLs, not RBAC, for per-folder execute permissions."
+    },
+    {
+     "text": "Default blob virtual folders support this",
+     "why": "Default virtual folders don't support folder-level access control."
+    }
+   ],
+   "answer": 0,
+   "explain": "RBAC = broad; ACLs = fine-grained on files and folders.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-022",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "You can enable the hierarchical namespace when you first create the storage account.",
+     "answer": true,
+     "why": "Or upgrade later."
+    },
+    {
+     "text": "After upgrading to a hierarchical namespace, you can switch back to a flat namespace.",
+     "answer": false,
+     "why": "The upgrade is one-way."
+    },
+    {
+     "text": "ACLs in ADLS Gen2 support read, write and execute permissions.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "ADLS Gen2 is a separate service from Azure Storage.",
+     "answer": false,
+     "why": "It's built into Azure Storage."
+    }
+   ],
+   "hint": "Gen2 is a capability of a storage account. The upgrade goes in one direction.",
+   "explain": "Enable at creation or upgrade (one-way); RWX ACLs; built into Storage.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-023",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each statement to the feature it describes.",
+   "choices": [
+    "Hierarchical namespace",
+    "POSIX ACLs",
+    "Lifecycle management",
+    "OneLake"
+   ],
+   "items": [
+    {
+     "text": "Turns a storage account into a Data Lake Storage Gen2 file system",
+     "answer": 0,
+     "why": "Enabling the hierarchical namespace."
+    },
+    {
+     "text": "Read, write and execute permissions on individual folders",
+     "answer": 1,
+     "why": "ACLs give fine-grained permissions."
+    },
+    {
+     "text": "Moves aging data to cheaper tiers automatically",
+     "answer": 2,
+     "why": "Lifecycle management works in ADLS Gen2 too."
+    },
+    {
+     "text": "Fabric's lake built on ADLS Gen2",
+     "answer": 3,
+     "why": "OneLake is built on ADLS Gen2."
+    }
+   ],
+   "hint": "Real folders, permissions, ageing data, or Fabric's lake?",
+   "explain": "Namespace, ACLs, lifecycle and OneLake.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-024",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A company starts using Microsoft Fabric. What does it get automatically as the central repository for analytics data?",
+   "options": [
+    {
+     "text": "An Azure Files share",
+     "why": "Azure Files isn't Fabric's lake."
+    },
+    {
+     "text": "OneLake, the tenant's data lake",
+     "why": "Correct. OneLake comes automatically with every Fabric tenant."
+    },
+    {
+     "text": "A Cosmos DB account",
+     "why": "Cosmos DB isn't automatically provisioned."
+    },
+    {
+     "text": "An Azure SQL Managed Instance",
+     "why": "Managed Instance isn't provisioned by Fabric."
+    }
+   ],
+   "answer": 1,
+   "hint": "There is one per organization, created automatically, and shared by every Fabric workload.",
+   "explain": "Every Fabric tenant → OneLake.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-025",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A Windows user wants to browse OneLake data like normal folders on their PC. Which tool does Learn mention?",
+   "options": [
+    {
+     "text": "OneLake file explorer",
+     "why": "Correct. You can navigate OneLake from Windows with OneLake file explorer."
+    },
+    {
+     "text": "Azure Storage Explorer",
+     "why": "Learn names OneLake file explorer for this."
+    },
+    {
+     "text": "pgAdmin",
+     "why": "pgAdmin manages PostgreSQL."
+    },
+    {
+     "text": "SQL Server Management Studio",
+     "why": "SSMS manages SQL Server."
+    }
+   ],
+   "answer": 0,
+   "hint": "They want it to look like folders in Windows. The tool is named after the lake.",
+   "explain": "Browse OneLake on Windows → OneLake file explorer.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-026",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "OneLake is built on Azure Data Lake Storage Gen2.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Each department creates its own separate OneLake.",
+     "answer": false,
+     "why": "There's one OneLake for the organization; teams use workspaces."
+    },
+    {
+     "text": "OneLake accepts structured tables but no unstructured files.",
+     "answer": false,
+     "why": "OneLake supports any type of file, structured or unstructured."
+    }
+   ],
+   "hint": "One organization has one lake, and a lake accepts any kind of file.",
+   "explain": "One lake per tenant on ADLS Gen2, for any file type.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-027",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Several analytics engines need the same sales tables. How does OneLake avoid extra copies?",
+   "options": [
+    {
+     "text": "Engines share data without copies",
+     "why": "Correct. OneLake lets you use the same data across engines without movement or duplication."
+    },
+    {
+     "text": "Engines read from Excel exports of the data",
+     "why": "Engines read OneLake directly."
+    },
+    {
+     "text": "Tables are converted to XML for each engine",
+     "why": "OneLake uses open formats like Delta Parquet."
+    },
+    {
+     "text": "Each engine copies the tables nightly",
+     "why": "Copying is what OneLake avoids."
+    }
+   ],
+   "answer": 0,
+   "hint": "Everyone reads the same stored data. How many copies does that need?",
+   "explain": "One copy, many engines.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-028",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Which table formats does Learn say OneLake stores tables in?",
+   "options": [
+    {
+     "text": "Page blobs and append blobs",
+     "why": "Page blobs are a blob type, not a table format."
+    },
+    {
+     "text": "Delta Parquet or Iceberg",
+     "why": "Correct. OneLake stores tables in Delta Parquet or Iceberg, open formats."
+    },
+    {
+     "text": "CSV or XML text files",
+     "why": "CSV and XML aren't OneLake's table formats."
+    },
+    {
+     "text": "Avro or JSON documents",
+     "why": "Learn names Delta Parquet and Iceberg."
+    }
+   ],
+   "answer": 1,
+   "hint": "Both are open table formats used in modern lakehouses.",
+   "explain": "OneLake tables: Delta Parquet or Iceberg.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-029",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "Marketing and Finance both want to manage their own data items in Fabric, but under one organization-wide lake with governance. What does Learn describe?",
+   "options": [
+    {
+     "text": "Workspaces for distributed ownership",
+     "why": "Correct. Workspaces let parts of the organization manage their data, within governance boundaries."
+    },
+    {
+     "text": "A separate data lake for every report",
+     "why": "OneLake replaces multiple separate lakes."
+    },
+    {
+     "text": "Separate Fabric tenants per department",
+     "why": "One tenant shares one OneLake."
+    },
+    {
+     "text": "Turning off governance for each team",
+     "why": "Governance boundaries are maintained."
+    }
+   ],
+   "answer": 0,
+   "explain": "Distributed ownership through workspaces.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-030",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "An existing app already uses ADLS Gen2 SDKs. Which TWO OneLake facts help it work with Fabric data? (Select two.)",
+   "options": [
+    {
+     "text": "OneLake supports existing ADLS Gen2 APIs and SDKs",
+     "why": "Correct. OneLake supports existing ADLS Gen2 APIs and SDKs."
+    },
+    {
+     "text": "OneLake stores tables in open formats",
+     "why": "Correct. Delta Parquet and Iceberg are open formats many tools read."
+    },
+    {
+     "text": "OneLake stores data as relational SQL tables alone",
+     "why": "It supports any type of file, not just SQL tables."
+    },
+    {
+     "text": "OneLake requires a custom proprietary API",
+     "why": "Learn says it's compatible with existing APIs."
+    }
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "hint": "One fact is about familiar programming interfaces; the other is about how tables are saved.",
+   "explain": "Open and compatible: ADLS Gen2 APIs + open table formats.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-031",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Before OneLake, organizations often created multiple data lakes for different groups.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "OneLake is provisioned manually by each user.",
+     "answer": false,
+     "why": "Fabric provisions it automatically for the tenant."
+    },
+    {
+     "text": "OneLake serves as the central repository for analytics data.",
+     "answer": true,
+     "why": "Learn says so."
+    }
+   ],
+   "explain": "One automatic, central lake replaces many.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-032",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A company wants to replace its office file server with cloud network shares that users map like a normal drive. Which service fits?",
+   "options": [
+    {
+     "text": "Azure Files",
+     "why": "Correct. Azure Files creates cloud-based network file shares."
+    },
+    {
+     "text": "Azure Cosmos DB",
+     "why": "Cosmos DB is a NoSQL database."
+    },
+    {
+     "text": "Azure Table storage",
+     "why": "Table storage is key-value."
+    },
+    {
+     "text": "Page blobs",
+     "why": "Page blobs back VM disks."
+    }
+   ],
+   "answer": 0,
+   "hint": "Users want a mapped network drive without a server in the office.",
+   "explain": "Cloud network shares → Azure Files.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-033",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Which file-sharing protocol does Learn say works across Windows, Linux and macOS for Azure Files?",
+   "options": [
+    {
+     "text": "HTTP Range",
+     "why": "HTTP isn't one of the two file-sharing protocols listed."
+    },
+    {
+     "text": "FTP",
+     "why": "FTP isn't one of the two protocols listed."
+    },
+    {
+     "text": "SMB",
+     "why": "Correct. SMB is used across Windows, Linux and macOS."
+    },
+    {
+     "text": "NFS",
+     "why": "NFS shares are for Linux clients."
+    }
+   ],
+   "answer": 2,
+   "hint": "One protocol works on all three systems; the other is mainly for Linux and macOS.",
+   "explain": "Cross-platform shares → SMB.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-034",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Azure Files can remove the need for on-premises file server hardware.",
+     "answer": true,
+     "why": "Learn: eliminate hardware costs and maintenance."
+    },
+    {
+     "text": "NFS Azure file shares are supported on Windows clients.",
+     "answer": false,
+     "why": "NFS shares aren't supported on Windows."
+    },
+    {
+     "text": "Files can be added to Azure Files through the portal alone.",
+     "answer": false,
+     "why": "You can also use tools such as AzCopy."
+    }
+   ],
+   "hint": "One of the protocols isn't available on Windows clients. Files can be added in several ways.",
+   "explain": "No hardware; NFS isn't for Windows; AzCopy works.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-035",
+   "unit": "U05",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Linux servers need an NFS share in Azure Files. What does Learn say is required?",
+   "options": [
+    {
+     "text": "The SSD tier and a VNet endpoint",
+     "why": "Correct. NFS shares need the SSD tier and a private or service endpoint in a virtual network."
+    },
+    {
+     "text": "A Cosmos DB account for the share",
+     "why": "Cosmos DB isn't involved."
+    },
+    {
+     "text": "A Windows file server running in Azure",
+     "why": "No Windows server is needed."
+    },
+    {
+     "text": "The HDD tier and a public internet endpoint",
+     "why": "NFS requires SSD and VNet-based access."
+    }
+   ],
+   "answer": 0,
+   "explain": "NFS → SSD tier + VNet endpoint.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-036",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Branch offices want fast local access to shared files while keeping the master copy in Azure Files. Which service does Learn mention?",
+   "options": [
+    {
+     "text": "Point-in-time restore",
+     "why": "PITR restores databases."
+    },
+    {
+     "text": "Azure Data Explorer",
+     "why": "Data Explorer queries logs and telemetry."
+    },
+    {
+     "text": "Lifecycle management",
+     "why": "Lifecycle management tiers blobs."
+    },
+    {
+     "text": "Azure File Sync",
+     "why": "Correct. Azure File Sync synchronizes locally cached copies with Azure Files."
+    }
+   ],
+   "answer": 3,
+   "hint": "A local copy for speed and a central master: which service keeps them matched?",
+   "explain": "Local cache + cloud master → Azure File Sync.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-037",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each Azure Files fact to its value from Learn.",
+   "choices": [
+    "4 TiB",
+    "2,000",
+    "256 TiB",
+    "5 PiB"
+   ],
+   "items": [
+    {
+     "text": "Maximum size of a single file",
+     "answer": 0,
+     "why": "The maximum single file size is 4 TiB."
+    },
+    {
+     "text": "Concurrent handles per file or directory",
+     "answer": 1,
+     "why": "Up to 2,000 concurrent handles."
+    },
+    {
+     "text": "Maximum data per SSD account (provisioned v2)",
+     "answer": 2,
+     "why": "Up to 256 TiB for SSD accounts."
+    },
+    {
+     "text": "Maximum data per HDD pay-as-you-go account",
+     "answer": 3,
+     "why": "Up to 5 PiB for HDD accounts."
+    }
+   ],
+   "hint": "Put the sizes in order: a single file is smaller than a share, and a share is smaller than an account.",
+   "explain": "4 TiB per file; 2,000 handles; 256 TiB SSD; 5 PiB HDD.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-038",
+   "unit": "U05",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A media firm needs the highest throughput for its Azure file shares and accepts a higher price. Which media tier fits?",
+   "options": [
+    {
+     "text": "Cool",
+     "why": "Cool is a blob access tier."
+    },
+    {
+     "text": "SSD",
+     "why": "Correct. The SSD tier offers greater throughput at a higher rate."
+    },
+    {
+     "text": "HDD",
+     "why": "HDD is cheaper but lower throughput."
+    },
+    {
+     "text": "Archive",
+     "why": "Archive is a blob access tier."
+    }
+   ],
+   "answer": 1,
+   "explain": "Greater throughput → SSD tier.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-039",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "An admin plans Azure Files for a mixed office. Which TWO statements are correct? (Select two.)",
+   "options": [
+    {
+     "text": "NFS shares work on Windows clients",
+     "why": "NFS isn't supported on Windows."
+    },
+    {
+     "text": "A single file can be up to 10 PiB",
+     "why": "The maximum single file size is 4 TiB."
+    },
+    {
+     "text": "Quotas can limit share size",
+     "why": "Correct. You can set quotas below the maximum."
+    },
+    {
+     "text": "SMB works from Windows and macOS",
+     "why": "Correct. SMB works across Windows, Linux and macOS."
+    }
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "hint": "Sizes can be capped, and one protocol works on more systems. Check the other options against the limits.",
+   "explain": "Quotas, SMB everywhere, NFS on Linux, 4 TiB files.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-040",
+   "unit": "U05",
+   "pool": "mock",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "File shares on a local network scale well as users spread across many sites.",
+     "answer": false,
+     "why": "Learn says on-premises shares don't scale well across many users or sites."
+    },
+    {
+     "text": "Azure Files data can be spread across any number of shares in a storage account.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "HDD and SSD are the two media tiers for Azure Files.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Azure Files is created as a separate service outside any storage account.",
+     "answer": false,
+     "why": "You create Azure File storage in a storage account."
+    }
+   ],
+   "explain": "Cloud shares scale; many shares per account; HDD/SSD; storage account.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-041",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "An app stores customer profiles as key/value rows in a NoSQL table inside an Azure storage account. Which service is this?",
+   "options": [
+    {
+     "text": "Azure Files shares",
+     "why": "Azure Files provides file shares."
+    },
+    {
+     "text": "Azure Data Factory",
+     "why": "Data Factory builds pipelines."
+    },
+    {
+     "text": "Azure SQL Database",
+     "why": "SQL Database is relational."
+    },
+    {
+     "text": "Azure Table Storage",
+     "why": "Correct. Table Storage is a NoSQL key/value store in Azure Storage."
+    }
+   ],
+   "answer": 3,
+   "hint": "Key/value rows inside a storage account: relational services and file shares don't fit.",
+   "explain": "NoSQL key/value tables in Azure Storage → Table Storage.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-042",
+   "unit": "U06",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "What two parts make up the unique key of each row in Azure Table Storage?",
+   "options": [
+    {
+     "text": "Partition key and row key",
+     "why": "Correct. The key combines the partition key and the row key."
+    },
+    {
+     "text": "Index and view",
+     "why": "Table Storage has no views."
+    },
+    {
+     "text": "Container and blob name",
+     "why": "Containers and blobs are Blob Storage concepts."
+    },
+    {
+     "text": "Primary key and foreign key",
+     "why": "Table Storage has no foreign keys."
+    }
+   ],
+   "answer": 0,
+   "explain": "Unique key = partition key + row key.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-043",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Azure Table Storage tables support foreign keys and stored procedures.",
+     "answer": false,
+     "why": "They have no foreign keys, relationships, stored procedures or views."
+    },
+    {
+     "text": "A timestamp column records when a row was modified.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Columns can vary between rows in the same table.",
+     "answer": true,
+     "why": "Table Storage holds semi-structured data."
+    }
+   ],
+   "hint": "This is a NoSQL store. Relational features are left out, but rows can differ.",
+   "explain": "No relational objects; timestamp; flexible columns.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-044",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "An app knows both the partition key and row key of the row it needs. Which kind of query can it run quickly?",
+   "options": [
+    {
+     "text": "A full table scan",
+     "why": "A full scan is what keys help avoid."
+    },
+    {
+     "text": "A JOIN query",
+     "why": "Table Storage doesn't support relational joins."
+    },
+    {
+     "text": "A range query across partitions",
+     "why": "Range queries fetch contiguous rows in a partition."
+    },
+    {
+     "text": "A point query",
+     "why": "Correct. Point queries identify a single row using both keys."
+    }
+   ],
+   "answer": 3,
+   "hint": "With both keys known, how many rows can match?",
+   "explain": "Both keys → point query.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-045",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A customer table stores each customer's several phone numbers and addresses in one row. How does Learn describe this design?",
+   "options": [
+    {
+     "text": "Fully normalized relational data",
+     "why": "Normalization splits data across tables."
+    },
+    {
+     "text": "Data split across several linked tables",
+     "why": "Linked tables are a relational design."
+    },
+    {
+     "text": "Data stored as page blobs in a container",
+     "why": "Page blobs are for VM disks."
+    },
+    {
+     "text": "Denormalized: one row per whole entity",
+     "why": "Correct. Table Storage data is usually denormalized, with each row holding the entire entity."
+    }
+   ],
+   "answer": 3,
+   "hint": "Everything about one customer is in a single row, duplicates included. Is that the opposite of splitting it up?",
+   "explain": "Whole entity per row → denormalized.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-046",
+   "unit": "U06",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A team needs Table-style key/value storage with global distribution and automatic secondary indexes. What does Learn suggest?",
+   "options": [
+    {
+     "text": "Azure SQL Managed Instance",
+     "why": "Managed Instance is relational."
+    },
+    {
+     "text": "Azure Files NFS",
+     "why": "Azure Files is file shares."
+    },
+    {
+     "text": "Azure Table Storage alone",
+     "why": "Table Storage doesn't add those features."
+    },
+    {
+     "text": "Azure Cosmos DB for Table",
+     "why": "Correct. Cosmos DB for Table offers higher performance, global distribution and automatic secondary indexes."
+    }
+   ],
+   "answer": 3,
+   "explain": "Table API + global + secondary indexes → Cosmos DB for Table.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-047",
+   "unit": "U06",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each Table Storage concept to its description.",
+   "choices": [
+    "Partition key",
+    "Row key",
+    "Point query",
+    "Range query"
+   ],
+   "items": [
+    {
+     "text": "Groups related rows into the same partition",
+     "answer": 0,
+     "why": "PartitionKey groups related rows."
+    },
+    {
+     "text": "Unique within a partition and sets the storage order",
+     "answer": 1,
+     "why": "Rows are stored in row key order."
+    },
+    {
+     "text": "Fetches exactly one row",
+     "answer": 2,
+     "why": "Point queries return a single row."
+    },
+    {
+     "text": "Fetches a contiguous block of rows in a partition",
+     "answer": 3,
+     "why": "Range queries use the row key order."
+    }
+   ],
+   "explain": "Keys organize rows; queries use them.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-048",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "Queries on a huge orders table are slow because each search scans many rows. What does Learn suggest including in the search criteria?",
+   "options": [
+    {
+     "text": "A foreign key",
+     "why": "Table Storage has no foreign keys."
+    },
+    {
+     "text": "A stored procedure",
+     "why": "Table Storage has no stored procedures."
+    },
+    {
+     "text": "A view name",
+     "why": "Table Storage has no views."
+    },
+    {
+     "text": "The partition key",
+     "why": "Correct. Including the partition key narrows the data examined and reduces I/O."
+    }
+   ],
+   "answer": 3,
+   "hint": "Searching everything is slow. Which key narrows the search to one group of rows?",
+   "explain": "Narrow searches with the partition key.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-049",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "A table in Table Storage can contain any number of partitions.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Partitions in Table Storage are fixed in size once they're created.",
+     "answer": false,
+     "why": "Partitions are independent and can grow or shrink."
+    },
+    {
+     "text": "Rows in the same partition are stored in row key order.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Azure Table Storage stores fully structured relational data.",
+     "answer": false,
+     "why": "It stores semi-structured data."
+    }
+   ],
+   "hint": "Partitions grow as data is added. Within one, rows are kept in sequence.",
+   "explain": "Any number of independent partitions; row key order; semi-structured.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp3m1-050",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A developer coming from SQL Server designs an Azure Table Storage table. Which TWO differences should they expect? (Select two.)",
+   "options": [
+    {
+     "text": "Every row has the same fixed schema",
+     "why": "Table Storage doesn't require a fixed schema."
+    },
+    {
+     "text": "Rows can have different columns",
+     "why": "Correct. Columns can vary between rows."
+    },
+    {
+     "text": "There are no relationships or views",
+     "why": "Correct. No foreign keys, relationships, stored procedures or views."
+    },
+    {
+     "text": "Foreign keys enforce referential integrity",
+     "why": "Table Storage has no foreign keys."
+    }
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "hint": "Think about what a NoSQL table leaves out compared with SQL Server.",
+   "explain": "Flexible columns, no relational objects.",
+   "origin": "lab500"
+  }
+ ]
+}

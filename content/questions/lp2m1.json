@@ -1,0 +1,2062 @@
+{
+ "module": "lp2m1",
+ "title": "Explore fundamental relational data concepts",
+ "questions": [
+  {
+   "id": "lp2m1-001",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "In a retail database, each row of the Customer table holds the data for one customer. What does each row represent?",
+   "options": [
+    {
+     "text": "One instance of the Customer entity",
+     "why": "Correct. Each row represents a single instance of the entity."
+    },
+    {
+     "text": "One attribute (column) of the entity",
+     "why": "Columns hold attributes; rows hold instances."
+    },
+    {
+     "text": "The datatype definition for the table",
+     "why": "Datatypes define what a column can store."
+    },
+    {
+     "text": "An index entry on the Customer table",
+     "why": "An index is a separate structure for faster searches."
+    }
+   ],
+   "answer": 0,
+   "hint": "The table is about customers in general. What is one row about?",
+   "explain": "Row = one instance of the entity.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-002",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Some customers have no middle name. In a Customer table with a MiddleName column, what does that column contain for those customers?",
+   "options": [
+    {
+     "text": "The text 'none'",
+     "why": "The text 'none' is a value, not NULL."
+    },
+    {
+     "text": "A zero",
+     "why": "Zero is a value, not an empty column."
+    },
+    {
+     "text": "A copy of the first name",
+     "why": "Copying another column would be wrong data."
+    },
+    {
+     "text": "NULL (no value)",
+     "why": "Correct. A column can be empty (NULL) when a value is missing or unknown."
+    }
+   ],
+   "answer": 3,
+   "explain": "Missing or unknown values → NULL.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-003",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Relational tables are a format for structured data.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Each row in a relational table can have different columns.",
+     "answer": false,
+     "why": "Each row has the same columns; some values can be NULL."
+    },
+    {
+     "text": "Entities are limited to physical objects, not events.",
+     "answer": false,
+     "why": "Learn: entities are typically important objects and events, such as orders."
+    }
+   ],
+   "hint": "In a relational table every row has the same columns. An entity can also be something that happens.",
+   "explain": "Structured, same columns per row, entities are objects or events.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-004",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A developer is creating a column to store product prices such as 9.99. Which datatype does Learn suggest?",
+   "options": [
+    {
+     "text": "Integer numeric",
+     "why": "Integers can't hold the .99 part."
+    },
+    {
+     "text": "Date/time",
+     "why": "Date/time stores dates, not prices."
+    },
+    {
+     "text": "Decimal numeric",
+     "why": "Correct. Learn: a Price column might store decimal numeric data."
+    },
+    {
+     "text": "Binary large object",
+     "why": "A BLOB stores binary files like images."
+    }
+   ],
+   "answer": 2,
+   "hint": "The price has digits after the point.",
+   "explain": "Prices → decimal; quantities → integer; dates → date/time.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-005",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each column to the datatype Learn suggests for it.",
+   "choices": [
+    "Character (text)",
+    "Decimal numeric",
+    "Integer numeric",
+    "Date/time"
+   ],
+   "items": [
+    {
+     "text": "Customer.Email",
+     "answer": 0,
+     "why": "Email is character-based text."
+    },
+    {
+     "text": "Product.Price",
+     "answer": 1,
+     "why": "Prices need decimals."
+    },
+    {
+     "text": "Order.Quantity",
+     "answer": 2,
+     "why": "Quantities are whole numbers."
+    },
+    {
+     "text": "Order.OrderDate",
+     "answer": 3,
+     "why": "Dates are stored as date/time values."
+    }
+   ],
+   "hint": "Words, prices, whole counts or calendar values?",
+   "explain": "Choose the datatype that fits the values.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-006",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A team designs a retail database. Which set of tables matches Learn's example?",
+   "options": [
+    {
+     "text": "Scanned images of every paper receipt",
+     "why": "Receipt images are unstructured data."
+    },
+    {
+     "text": "A single table of JSON order documents",
+     "why": "JSON documents are semi-structured, not relational tables."
+    },
+    {
+     "text": "One spreadsheet with every sale on a row",
+     "why": "A single spreadsheet is the un-normalized design Learn starts from."
+    },
+    {
+     "text": "Customers, products, orders, line items",
+     "why": "Correct. Learn's retail example uses customers, products, orders and line items."
+    }
+   ],
+   "answer": 3,
+   "hint": "Each kind of thing gets its own table, including the individual lines inside an order.",
+   "explain": "Model each entity as its own table.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-007",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A company moves its database from one system to another. Why do most column datatypes still work?",
+   "options": [
+    {
+     "text": "Every system uses exactly the same datatypes",
+     "why": "Datatypes vary between systems."
+    },
+    {
+     "text": "Most systems support ANSI standard datatypes",
+     "why": "Correct. Datatypes depend on the system, but ANSI standard datatypes are supported by most."
+    },
+    {
+     "text": "Datatypes are stored inside each row",
+     "why": "Datatypes are defined per column, not stored per row."
+    },
+    {
+     "text": "Datatypes don't matter in relational tables",
+     "why": "Each column stores data of a specific datatype."
+    }
+   ],
+   "answer": 1,
+   "explain": "ANSI standard datatypes make designs portable.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-008",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "A Quantity column might be constrained to integer values.",
+     "answer": true,
+     "why": "Learn gives this example."
+    },
+    {
+     "text": "An Email column is typically defined as a date/time column.",
+     "answer": false,
+     "why": "Email is character-based (text) data."
+    },
+    {
+     "text": "Text columns can't be variable in length.",
+     "answer": false,
+     "why": "Text columns can be fixed or variable in length."
+    }
+   ],
+   "hint": "Match each column to the kind of value it holds. Text lengths can vary.",
+   "explain": "Pick datatypes that match the data.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-009",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A line-items table records which products were in each order. What does one row in it represent?",
+   "options": [
+    {
+     "text": "One product's full price history",
+     "why": "Price history isn't what a line item row represents."
+    },
+    {
+     "text": "One customer and their address",
+     "why": "Customers are in the customer table."
+    },
+    {
+     "text": "All of the orders placed in a day",
+     "why": "A day's orders would be many rows."
+    },
+    {
+     "text": "One product in one order",
+     "why": "Correct. Learn: each row in the line item table represents a product included in an order."
+    }
+   ],
+   "answer": 3,
+   "explain": "Line item row = one product in one order.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-010",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A reviewer checks a Product table design. Which TWO statements fit Learn's description of relational tables? (Select two.)",
+   "options": [
+    {
+     "text": "Columns hold one instance of the entity each",
+     "why": "Rows hold instances; columns hold attributes."
+    },
+    {
+     "text": "Each column stores data of a specific datatype",
+     "why": "Correct. Each column has a specific datatype."
+    },
+    {
+     "text": "Each row can choose its own set of columns",
+     "why": "Every row has the same columns."
+    },
+    {
+     "text": "Some columns can be NULL for some rows",
+     "why": "Correct. Not all columns need a value in every row."
+    }
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "hint": "One statement is about what a field accepts; the other is about missing values.",
+   "explain": "Same columns, typed values, NULL allowed where values are missing.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-011",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "In the relational model, each kind of entity is typically stored in its own table.",
+     "answer": true,
+     "why": "Tables model collections of entities."
+    },
+    {
+     "text": "Relational datatypes are identical in every database system.",
+     "answer": false,
+     "why": "They depend on the system; ANSI standard types are widely supported."
+    },
+    {
+     "text": "A table of orders could include an OrderDate column of date/time type.",
+     "answer": true,
+     "why": "Learn gives this example."
+    },
+    {
+     "text": "Rows in a relational table are a format for unstructured data.",
+     "answer": false,
+     "why": "Relational tables are a format for structured data."
+    }
+   ],
+   "explain": "One entity per table; typed columns; structured data.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-012",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A sales spreadsheet repeats each customer's name and address on every row. Which schema design process removes this duplication?",
+   "options": [
+    {
+     "text": "Indexing",
+     "why": "Indexing speeds up searches."
+    },
+    {
+     "text": "Denormalization",
+     "why": "Denormalization adds duplication."
+    },
+    {
+     "text": "Normalization",
+     "why": "Correct. Normalization minimizes data duplication and enforces integrity."
+    },
+    {
+     "text": "Encryption",
+     "why": "Encryption protects data; it doesn't remove duplication."
+    }
+   ],
+   "answer": 2,
+   "explain": "Remove duplication, enforce integrity → normalization.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-013",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Each customer row needs a value that uniquely identifies it. What is this column called?",
+   "options": [
+    {
+     "text": "NULL column",
+     "why": "A NULL column has no value."
+    },
+    {
+     "text": "Primary key",
+     "why": "Correct. A primary key uniquely identifies each entity instance."
+    },
+    {
+     "text": "Composite index",
+     "why": "Composite index isn't the term for this."
+    },
+    {
+     "text": "Foreign key",
+     "why": "A foreign key references another table's primary key."
+    }
+   ],
+   "answer": 1,
+   "hint": "It must be unique for every row in its own table.",
+   "explain": "Unique row identifier → primary key.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-014",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "An Order table stores the ID of the customer who placed each order. What is that column in the Order table?",
+   "options": [
+    {
+     "text": "A stored procedure",
+     "why": "A stored procedure is saved SQL code."
+    },
+    {
+     "text": "A view",
+     "why": "A view is a virtual table."
+    },
+    {
+     "text": "A foreign key",
+     "why": "Correct. The related entity's primary key stored in another table is a foreign key."
+    },
+    {
+     "text": "A primary key of Order",
+     "why": "The Order table has its own primary key, such as OrderNo."
+    }
+   ],
+   "answer": 2,
+   "hint": "The column points to a row in a different table.",
+   "explain": "Referencing another table's key → foreign key.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-015",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Normalization separates each entity into its own table.",
+     "answer": true,
+     "why": "That's one of Learn's practical rules."
+    },
+    {
+     "text": "After normalization, a customer's address is stored on every order row.",
+     "answer": false,
+     "why": "It's stored once, in the customer table."
+    },
+    {
+     "text": "Normalization helps enforce data integrity.",
+     "answer": true,
+     "why": "Learn says so."
+    }
+   ],
+   "hint": "After normalization, each fact is stored once and referred to by a key.",
+   "explain": "Own tables, store once, integrity.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-016",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A spreadsheet stores 'Jane Smith, 42 Oak St Seattle' in one cell. What does normalization do with the name and address?",
+   "options": [
+    {
+     "text": "Keeps them together to save disk space",
+     "why": "Combined cells are what normalization fixes."
+    },
+    {
+     "text": "Puts each attribute in its own column",
+     "why": "Correct. Each discrete attribute goes into its own column."
+    },
+    {
+     "text": "Deletes the address to remove duplicates",
+     "why": "The address is still needed, just in its own column."
+    },
+    {
+     "text": "Moves both values into a new index",
+     "why": "Indexes don't store attributes this way."
+    }
+   ],
+   "answer": 1,
+   "hint": "Two facts share one cell. Normalization splits values into their smallest useful parts.",
+   "explain": "One attribute per column.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-017",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A customer moves house. In a normalized database, how many rows must change to update their address?",
+   "options": [
+    {
+     "text": "Every row in every table",
+     "why": "Only the customer row holds the address."
+    },
+    {
+     "text": "No rows; addresses can't change",
+     "why": "Addresses can be updated."
+    },
+    {
+     "text": "One row in the customer table",
+     "why": "Correct. Each customer is stored once, so you change one row."
+    },
+    {
+     "text": "Every order row for that customer",
+     "why": "That's the duplication problem normalization removes."
+    }
+   ],
+   "answer": 2,
+   "explain": "Stored once → updated once.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-018",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Someone tries to insert an order for customer ID 999, but no customer 999 exists. The database rejects it. What enforced this?",
+   "options": [
+    {
+     "text": "Referential integrity",
+     "why": "Correct. Referential integrity ensures a foreign key value has a matching primary key."
+    },
+    {
+     "text": "Denormalization rules",
+     "why": "Denormalization adds duplication."
+    },
+    {
+     "text": "A composite index scan",
+     "why": "An index speeds searches; it isn't how this rule is described."
+    },
+    {
+     "text": "A view on the tables",
+     "why": "Views don't enforce relationships."
+    }
+   ],
+   "answer": 0,
+   "hint": "The rule makes sure that a reference always points to something that exists.",
+   "explain": "No orders for nonexistent customers → referential integrity.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-019",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A LineItem table identifies each row by the combination of OrderNo and ItemNo. What kind of key is this?",
+   "options": [
+    {
+     "text": "An alias key",
+     "why": "'Alias key' isn't a relational term."
+    },
+    {
+     "text": "A composite key",
+     "why": "Correct. A composite key is based on a unique combination of multiple columns."
+    },
+    {
+     "text": "A NULL key",
+     "why": "There's no 'NULL key'."
+    },
+    {
+     "text": "A foreign key by itself",
+     "why": "OrderNo may also be a foreign key, but the combined identifier is a composite key."
+    }
+   ],
+   "answer": 1,
+   "hint": "Two columns are needed together to identify the row.",
+   "explain": "Multiple columns together → composite key.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-020",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each normalization term to its meaning.",
+   "choices": [
+    "Primary key",
+    "Foreign key",
+    "Composite key",
+    "Referential integrity"
+   ],
+   "items": [
+    {
+     "text": "Uniquely identifies each row in its table",
+     "answer": 0,
+     "why": "That's a primary key."
+    },
+    {
+     "text": "Stores the key of a related row in another table",
+     "answer": 1,
+     "why": "That's a foreign key."
+    },
+    {
+     "text": "A key made from a combination of several columns",
+     "answer": 2,
+     "why": "That's a composite key."
+    },
+    {
+     "text": "A rule that foreign keys must match existing primary keys",
+     "answer": 3,
+     "why": "That's referential integrity."
+    }
+   ],
+   "hint": "Identifies a row, points to another table, uses several columns, or keeps references valid?",
+   "explain": "Keys identify and link; integrity keeps links valid.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-021",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "order",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Put Learn's practical normalization steps in a sensible order.",
+   "steps": [
+    "Separate each entity into its own table",
+    "Separate each discrete attribute into its own column",
+    "Uniquely identify each row with a primary key",
+    "Use foreign key columns to link related entities"
+   ],
+   "explain": "Entities → attributes → primary keys → foreign keys.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-022",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A team normalizes a sales spreadsheet into Customer, Product, Order and LineItem tables. Which TWO benefits does Learn describe? (Select two.)",
+   "options": [
+    {
+     "text": "Each value can be constrained to an appropriate data type",
+     "why": "Correct. Separate columns let prices be decimals and quantities integers."
+    },
+    {
+     "text": "Every query becomes faster with no trade-offs",
+     "why": "Learn doesn't claim every query gets faster."
+    },
+    {
+     "text": "Customers can be filtered easily by city",
+     "why": "Correct. Separate columns give granularity, such as filtering by city."
+    },
+    {
+     "text": "Customer details are copied into each order for speed",
+     "why": "Copying details is the duplication normalization removes."
+    }
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "hint": "Splitting the sheet means each column holds one kind of value. What becomes easier to check and to search?",
+   "explain": "Proper datatypes and query granularity.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-023",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "A key can be defined as a composite key based on several columns.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "A foreign key value can point to a primary key that doesn't exist, if referential integrity is enforced.",
+     "answer": false,
+     "why": "Referential integrity prevents that."
+    },
+    {
+     "text": "In an un-normalized spreadsheet, product details may be duplicated for each item sold.",
+     "answer": true,
+     "why": "That's Learn's example."
+    },
+    {
+     "text": "Normalization increases data duplication to improve integrity.",
+     "answer": false,
+     "why": "Normalization minimizes duplication."
+    }
+   ],
+   "hint": "Normalization reduces duplication. Enforced references can't point to nothing.",
+   "explain": "Composite keys; integrity blocks orphan references; normalization reduces duplication.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-024",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "An analyst wants to find the address for each order. In the normalized design, how is it found?",
+   "options": [
+    {
+     "text": "Use the order's composite key as the address",
+     "why": "Keys identify rows; they aren't addresses."
+    },
+    {
+     "text": "Search every row of every table for it",
+     "why": "Keys avoid scanning everything."
+    },
+    {
+     "text": "Read the address stored on each order row",
+     "why": "In the normalized design the address isn't on the order row."
+    },
+    {
+     "text": "Follow the foreign key to the customer row",
+     "why": "Correct. The customer's address is stored once and looked up through the foreign key."
+    }
+   ],
+   "answer": 3,
+   "explain": "Orders → foreign key → customer row → address.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-025",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "A sales spreadsheet is normalized. Match each problem to how normalization fixes it.",
+   "choices": [
+    "Store each customer once",
+    "Separate columns for name and address",
+    "Use a foreign key",
+    "Composite key"
+   ],
+   "items": [
+    {
+     "text": "Customer details repeated on every row",
+     "answer": 0,
+     "why": "Each entity instance is stored once."
+    },
+    {
+     "text": "Name and address combined in one cell",
+     "answer": 1,
+     "why": "Each discrete attribute gets its own column."
+    },
+    {
+     "text": "Orders need to know which customer placed them",
+     "answer": 2,
+     "why": "Store the customer's primary key as a foreign key."
+    },
+    {
+     "text": "Line items need a unique ID made of OrderNo + ItemNo",
+     "answer": 3,
+     "why": "A composite key uses several columns."
+    }
+   ],
+   "hint": "Duplicate details, combined values, missing links, or a row that needs two columns to identify it?",
+   "explain": "Normalization tackles duplication, combined values and linking.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-026",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A DBA lets user1 read and insert data in the Product table with GRANT SELECT, INSERT ON Product TO user1. Which group is GRANT in?",
+   "options": [
+    {
+     "text": "Data Manipulation Language (DML)",
+     "why": "DML works with rows."
+    },
+    {
+     "text": "Data Definition Language (DDL)",
+     "why": "DDL creates and changes objects."
+    },
+    {
+     "text": "Data Control Language (DCL)",
+     "why": "Correct. GRANT, DENY and REVOKE are DCL statements."
+    },
+    {
+     "text": "Transaction Control Language",
+     "why": "Learn groups SQL into DDL, DCL and DML."
+    }
+   ],
+   "answer": 2,
+   "hint": "GRANT decides who can do what. Which group is about permissions?",
+   "explain": "Permissions → DCL.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-027",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A developer creates a new Product table. Which statement group does CREATE belong to?",
+   "options": [
+    {
+     "text": "DML",
+     "why": "DML manipulates rows."
+    },
+    {
+     "text": "PL/SQL",
+     "why": "PL/SQL is Oracle's dialect, not a statement group."
+    },
+    {
+     "text": "DCL",
+     "why": "DCL manages permissions."
+    },
+    {
+     "text": "DDL",
+     "why": "Correct. CREATE, ALTER, DROP and RENAME are DDL."
+    }
+   ],
+   "answer": 3,
+   "hint": "CREATE changes the structure of the database, not the rows in it.",
+   "explain": "Creating objects → DDL.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-028",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Which SQL dialect does Azure SQL Database use?",
+   "options": [
+    {
+     "text": "PL/pgSQL",
+     "why": "PL/pgSQL is PostgreSQL's dialect."
+    },
+    {
+     "text": "Transact-SQL (T-SQL)",
+     "why": "Correct. T-SQL is used by SQL Server and Azure SQL services."
+    },
+    {
+     "text": "Gremlin graph queries",
+     "why": "Gremlin is a graph query language."
+    },
+    {
+     "text": "PL/SQL (Procedural SQL)",
+     "why": "PL/SQL is Oracle's dialect."
+    }
+   ],
+   "answer": 1,
+   "explain": "SQL Server family → T-SQL.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-029",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "SELECT, INSERT, UPDATE and DELETE are DML statements.",
+     "answer": true,
+     "why": "They manipulate rows."
+    },
+    {
+     "text": "DROP removes rows but keeps the table.",
+     "answer": false,
+     "why": "DROP removes the whole object; DELETE removes rows."
+    },
+    {
+     "text": "SQL isn't standardized by ANSI or ISO.",
+     "answer": false,
+     "why": "SQL was standardized by ANSI (1986) and ISO (1987)."
+    }
+   ],
+   "hint": "DROP removes the object itself. SQL is an agreed standard.",
+   "explain": "DML manipulates rows; DROP removes objects.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-030",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A table needs a new column for discount codes. Which statement modifies the table's structure?",
+   "options": [
+    {
+     "text": "UPDATE",
+     "why": "UPDATE changes data in existing rows."
+    },
+    {
+     "text": "ALTER",
+     "why": "Correct. ALTER modifies an object's structure, such as adding a column."
+    },
+    {
+     "text": "GRANT",
+     "why": "GRANT gives permissions."
+    },
+    {
+     "text": "INSERT",
+     "why": "INSERT adds rows."
+    }
+   ],
+   "answer": 1,
+   "hint": "You need to change the structure of a table that exists, not the data in its rows.",
+   "explain": "Change structure → ALTER (DDL).",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-031",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A contractor's earlier permission to update the Product table must be taken away. Which statement removes a previously granted permission?",
+   "options": [
+    {
+     "text": "DELETE",
+     "why": "DELETE removes rows."
+    },
+    {
+     "text": "REVOKE",
+     "why": "Correct. REVOKE removes a previously granted permission."
+    },
+    {
+     "text": "DENY",
+     "why": "DENY explicitly denies permission; Learn lists REVOKE for removing a grant."
+    },
+    {
+     "text": "DROP",
+     "why": "DROP removes an object."
+    }
+   ],
+   "answer": 1,
+   "explain": "Take back a grant → REVOKE.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-032",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each SQL statement to its group.",
+   "choices": [
+    "DDL",
+    "DCL",
+    "DML"
+   ],
+   "items": [
+    {
+     "text": "RENAME",
+     "answer": 0,
+     "why": "RENAME changes an object, so it's DDL."
+    },
+    {
+     "text": "DENY",
+     "answer": 1,
+     "why": "DENY manages permissions: DCL."
+    },
+    {
+     "text": "INSERT",
+     "answer": 2,
+     "why": "INSERT adds rows: DML."
+    },
+    {
+     "text": "DROP",
+     "answer": 0,
+     "why": "DROP removes an object: DDL."
+    },
+    {
+     "text": "SELECT",
+     "answer": 2,
+     "why": "SELECT reads rows: DML."
+    }
+   ],
+   "hint": "Objects, permissions or rows? Sort the statements by what they act on.",
+   "explain": "DDL = objects; DCL = permissions; DML = rows.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-033",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A column is defined as Name VARCHAR(20) NOT NULL. What does NOT NULL mean?",
+   "options": [
+    {
+     "text": "The column is mandatory",
+     "why": "Correct. NOT NULL columns are mandatory columns."
+    },
+    {
+     "text": "The column can store any kind of datatype",
+     "why": "VARCHAR(20) fixes the datatype."
+    },
+    {
+     "text": "The column has to stay empty",
+     "why": "That would be the opposite."
+    },
+    {
+     "text": "The column is the table's primary key",
+     "why": "PRIMARY KEY is a separate clause."
+    }
+   ],
+   "answer": 0,
+   "hint": "NULL means \"no value\". What does the rule say about leaving it empty?",
+   "explain": "NOT NULL = mandatory.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-034",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A team moves from Oracle to Azure SQL. Which TWO statements about SQL dialects are correct? (Select two.)",
+   "options": [
+    {
+     "text": "Azure SQL uses Transact-SQL",
+     "why": "Correct. Azure SQL services use T-SQL."
+    },
+    {
+     "text": "All vendors use identical SQL",
+     "why": "Vendors add proprietary extensions, creating dialects."
+    },
+    {
+     "text": "Oracle uses PL/SQL",
+     "why": "Correct. PL/SQL is Oracle's dialect."
+    },
+    {
+     "text": "PostgreSQL uses Transact-SQL",
+     "why": "PostgreSQL uses PL/pgSQL."
+    }
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "hint": "Microsoft's dialect has \"Transact\" in its name. Oracle has its own.",
+   "explain": "Oracle PL/SQL; SQL Server/Azure SQL T-SQL; PostgreSQL PL/pgSQL.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-035",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "An admin runs DROP TABLE Orders by mistake and has no backup. What happens?",
+   "options": [
+    {
+     "text": "The table is moved to a database recycle bin",
+     "why": "Learn describes no recycle bin."
+    },
+    {
+     "text": "The table and its rows are gone for good",
+     "why": "Correct. DROP permanently removes the object; without a backup you can't retrieve the data."
+    },
+    {
+     "text": "The rows are removed, but the table remains",
+     "why": "That describes DELETE without a WHERE clause."
+    },
+    {
+     "text": "Nothing happens until a COMMIT is typed",
+     "why": "Learn warns DROP permanently removes the object."
+    }
+   ],
+   "answer": 1,
+   "hint": "DROP isn't the same as deleting rows. What does it remove?",
+   "explain": "DROP removes the object and its rows permanently.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-036",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "SQL enforces that every table has a primary key.",
+     "answer": false,
+     "why": "Each table should have one, but SQL doesn't enforce it."
+    },
+    {
+     "text": "T-SQL includes extensions for writing stored procedures and triggers.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Proprietary vendor extensions have resulted in different SQL dialects.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Copilot in Azure can't help with T-SQL for Azure SQL Database.",
+     "answer": false,
+     "why": "Learn: Copilot in Azure can generate T-SQL queries from natural language."
+    }
+   ],
+   "explain": "Primary keys aren't enforced by SQL; T-SQL extensions; dialects; Copilot.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-037",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each task to the statement that does it.",
+   "choices": [
+    "CREATE",
+    "GRANT",
+    "UPDATE",
+    "DELETE"
+   ],
+   "items": [
+    {
+     "text": "Build a new view for delivery addresses",
+     "answer": 0,
+     "why": "CREATE makes new objects such as views."
+    },
+    {
+     "text": "Let the reporting group read the Sales table",
+     "answer": 1,
+     "why": "GRANT gives permissions."
+    },
+    {
+     "text": "Change a customer's address",
+     "answer": 2,
+     "why": "UPDATE modifies existing rows."
+    },
+    {
+     "text": "Remove discontinued products from a table",
+     "answer": 3,
+     "why": "DELETE removes rows."
+    }
+   ],
+   "hint": "A new object, a permission, a change to existing rows, or removing rows?",
+   "explain": "Pick the statement by what it acts on: objects, permissions or rows.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-038",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A junior says, “DDL and DML are the same, they both change the database.” What's the best correction?",
+   "options": [
+    {
+     "text": "DDL reads rows, while DML grants permissions",
+     "why": "Reading rows is DML; permissions are DCL."
+    },
+    {
+     "text": "DDL changes objects; DML changes their rows",
+     "why": "Correct. DDL works on object definitions; DML works on data rows."
+    },
+    {
+     "text": "DML deletes tables, while DDL inserts rows",
+     "why": "It's the other way around: DDL drops tables, DML inserts rows."
+    },
+    {
+     "text": "DDL is for Oracle, and DML is for SQL Server",
+     "why": "Both groups are part of standard SQL."
+    }
+   ],
+   "answer": 1,
+   "explain": "DDL = structure; DML = data.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-039",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A sales rep needs every column for customers who live in Seattle. Which query does this?",
+   "options": [
+    {
+     "text": "DELETE FROM Customer WHERE City = 'Seattle';",
+     "why": "This deletes the Seattle customers."
+    },
+    {
+     "text": "UPDATE Customer SET City = 'Seattle' WHERE ID > 0;",
+     "why": "This changes customers' cities to Seattle instead of reading data."
+    },
+    {
+     "text": "SELECT City FROM Customer ORDER BY City;",
+     "why": "This returns only the City column for all customers."
+    },
+    {
+     "text": "SELECT * FROM Customer WHERE City = 'Seattle';",
+     "why": "Correct. * selects all columns and WHERE filters to Seattle."
+    }
+   ],
+   "answer": 3,
+   "hint": "\"Every column\" and \"only Seattle\" need one part each in a query that only reads.",
+   "explain": "SELECT * … WHERE filters rows and returns all columns.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-040",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A report must list Seattle customers sorted by last name. Which clause sorts the results?",
+   "options": [
+    {
+     "text": "SORT ROWS LastName",
+     "why": "SORT ROWS isn't SQL syntax."
+    },
+    {
+     "text": "WHERE LastName",
+     "why": "WHERE filters rows."
+    },
+    {
+     "text": "GROUP LastName",
+     "why": "GROUP isn't the sorting clause in this unit."
+    },
+    {
+     "text": "ORDER BY LastName",
+     "why": "Correct. ORDER BY sorts the data by the given column."
+    }
+   ],
+   "answer": 3,
+   "hint": "One clause filters, another sorts. Which one is about sequence?",
+   "explain": "Sort → ORDER BY.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-041",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A developer adds a new product, ID 99, named 'Drill', priced 4.99. Which statement does this?",
+   "options": [
+    {
+     "text": "UPDATE Product SET Name = 'Drill', Price = 4.99 WHERE ID = 99;",
+     "why": "UPDATE changes an existing row; it doesn't add a new product."
+    },
+    {
+     "text": "INSERT INTO Product(ID, Name, Price) VALUES (99, 'Drill', 4.99);",
+     "why": "Correct. INSERT INTO … VALUES adds a new row."
+    },
+    {
+     "text": "SELECT ID, Name, Price FROM Product WHERE ID = 99 ORDER BY Name;",
+     "why": "This reads rows; it doesn't add one."
+    },
+    {
+     "text": "CREATE TABLE Product (ID INT, Name VARCHAR(20), Price DECIMAL);",
+     "why": "This creates a table, not a row."
+    }
+   ],
+   "answer": 1,
+   "explain": "Add a row → INSERT.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-042",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "A WHERE clause limits which rows a query selects.",
+     "answer": true,
+     "why": "Only rows matching the criteria are selected."
+    },
+    {
+     "text": "Without ORDER BY, SELECT results come back sorted by the primary key.",
+     "answer": false,
+     "why": "Rows aren't guaranteed in any order without ORDER BY."
+    },
+    {
+     "text": "You can list specific column names in the SELECT clause.",
+     "answer": true,
+     "why": "That returns a subset of columns."
+    }
+   ],
+   "hint": "Without a sort clause, is any sequence guaranteed?",
+   "explain": "WHERE filters; ORDER BY sorts; list columns for a subset.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-043",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A query must combine order details with each customer's address from another table. Which clause connects the two tables?",
+   "options": [
+    {
+     "text": "ORDER BY",
+     "why": "ORDER BY sorts."
+    },
+    {
+     "text": "VALUES",
+     "why": "VALUES supplies data for INSERT."
+    },
+    {
+     "text": "WHERE … IN",
+     "why": "WHERE filters rows."
+    },
+    {
+     "text": "JOIN … ON",
+     "why": "Correct. JOIN with an ON condition combines rows from two tables."
+    }
+   ],
+   "answer": 3,
+   "explain": "Combine tables → JOIN.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-044",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A developer runs UPDATE Customer SET Address = '123 High St.' and forgets the WHERE clause. What happens?",
+   "options": [
+    {
+     "text": "SQL asks for confirmation first",
+     "why": "SQL has no 'are you sure?' prompt."
+    },
+    {
+     "text": "Every customer's address is changed",
+     "why": "Correct. Without WHERE, UPDATE modifies every row."
+    },
+    {
+     "text": "Just customer ID 1 is changed",
+     "why": "Only a WHERE ID = 1 clause would limit it."
+    },
+    {
+     "text": "Nothing changes until a WHERE is added",
+     "why": "The statement runs as written."
+    }
+   ],
+   "answer": 1,
+   "hint": "WHERE limits which rows are affected. What's the limit when it's missing?",
+   "explain": "No WHERE = every row.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-045",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A JOIN between [Order] AS o and Customer AS c needs a join condition. What does a typical condition match?",
+   "options": [
+    {
+     "text": "The datatypes of the joined columns",
+     "why": "Datatypes don't connect rows."
+    },
+    {
+     "text": "The names of the two tables involved",
+     "why": "Table names don't connect rows."
+    },
+    {
+     "text": "A foreign key to its matching primary key",
+     "why": "Correct. A typical join condition matches a foreign key to its associated primary key."
+    },
+    {
+     "text": "Every column in both of the tables",
+     "why": "Matching every column isn't a join condition."
+    }
+   ],
+   "answer": 2,
+   "hint": "The link between two tables is a value stored in one that identifies a row in the other.",
+   "explain": "ON o.Customer = c.ID: foreign key = primary key.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-046",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Why is the Order table written as [Order] in a T-SQL query?",
+   "options": [
+    {
+     "text": "ORDER is a reserved T-SQL keyword",
+     "why": "Correct. Learn: because ORDER is a reserved keyword, the name is enclosed in square brackets."
+    },
+    {
+     "text": "Brackets mark the object as a view",
+     "why": "Brackets don't mark views."
+    },
+    {
+     "text": "Every table name in T-SQL needs brackets",
+     "why": "Only names that clash with keywords need them here."
+    },
+    {
+     "text": "Brackets make the query run faster",
+     "why": "Brackets don't affect speed."
+    }
+   ],
+   "answer": 0,
+   "hint": "Think about another use of that word in SQL, such as sorting.",
+   "explain": "Reserved word → [Order].",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-047",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each clause to what it does.",
+   "choices": [
+    "SELECT",
+    "FROM",
+    "WHERE",
+    "ORDER BY"
+   ],
+   "items": [
+    {
+     "text": "Chooses the columns to return",
+     "answer": 0,
+     "why": "SELECT lists the columns."
+    },
+    {
+     "text": "Names the table to read",
+     "answer": 1,
+     "why": "FROM names the table."
+    },
+    {
+     "text": "Keeps only rows that match criteria",
+     "answer": 2,
+     "why": "WHERE filters rows."
+    },
+    {
+     "text": "Sorts the result",
+     "answer": 3,
+     "why": "ORDER BY sorts."
+    }
+   ],
+   "hint": "Which columns, which table, which rows, and in what sequence?",
+   "explain": "SELECT columns, FROM table, WHERE rows, ORDER BY sort.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-048",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "Product 162 is discontinued and must be removed. Which statement removes only that product?",
+   "options": [
+    {
+     "text": "DELETE FROM Product WHERE ID = 162;",
+     "why": "Correct. DELETE with a WHERE clause removes only matching rows."
+    },
+    {
+     "text": "DELETE FROM Product;",
+     "why": "Without WHERE, every product is deleted."
+    },
+    {
+     "text": "UPDATE Product SET Name = NULL WHERE ID = 162;",
+     "why": "This blanks the product's name, but the row still exists."
+    },
+    {
+     "text": "DROP TABLE Product WHERE ID = 162;",
+     "why": "DROP TABLE removes the whole table; it doesn't take a WHERE clause."
+    }
+   ],
+   "answer": 0,
+   "hint": "You want to remove one row, not all of them and not the table.",
+   "explain": "Remove specific rows → DELETE … WHERE.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-049",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "order",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Put the clauses of this query in the order they're written: return name and city of Seattle customers, sorted by last name.",
+   "steps": [
+    "SELECT FirstName, LastName, City",
+    "FROM Customer",
+    "WHERE City = 'Seattle'",
+    "ORDER BY LastName"
+   ],
+   "explain": "SELECT … FROM … WHERE … ORDER BY.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-050",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "T-SQL lets you insert several rows with multiple value lists in one INSERT.",
+     "answer": true,
+     "why": "Learn says some dialects, including T-SQL, allow this."
+    },
+    {
+     "text": "DELETE without a WHERE clause removes every row from the table.",
+     "answer": true,
+     "why": "Learn warns about this."
+    },
+    {
+     "text": "Table aliases such as o and c change the table names permanently.",
+     "answer": false,
+     "why": "Aliases just abbreviate names inside the query."
+    },
+    {
+     "text": "SQL prompts 'are you sure?' before an UPDATE without WHERE.",
+     "answer": false,
+     "why": "SQL doesn't provide confirmation prompts."
+    }
+   ],
+   "hint": "Aliases last only for the query. SQL carries out what you write without asking.",
+   "explain": "Multi-row INSERT; DELETE without WHERE; aliases are query-only; no prompts.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-051",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A team reviews a script before running it on production. Which TWO lines are dangerous because they affect every row? (Select two.)",
+   "options": [
+    {
+     "text": "UPDATE Customer SET City = 'Pune';",
+     "why": "Correct. No WHERE clause, so every customer's city changes."
+    },
+    {
+     "text": "UPDATE Customer SET City = 'Pune' WHERE ID = 7;",
+     "why": "The WHERE clause limits it to one row."
+    },
+    {
+     "text": "SELECT * FROM Customer WHERE ID = 1;",
+     "why": "SELECT only reads one row."
+    },
+    {
+     "text": "DELETE FROM Product;",
+     "why": "Correct. No WHERE clause, so every product is deleted."
+    }
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "explain": "UPDATE/DELETE without WHERE hit every row.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-052",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "An analyst needs OrderNo, OrderDate and the customer's City for every order. Which query fits?",
+   "options": [
+    {
+     "text": "UPDATE [Order] SET City = (SELECT City FROM Customer WHERE ID = 1);",
+     "why": "UPDATE changes data instead of reading it."
+    },
+    {
+     "text": "SELECT o.OrderNo, o.OrderDate, c.City FROM [Order] AS o JOIN Customer AS c ON o.Customer = c.ID;",
+     "why": "Correct. The JOIN matches each order's customer foreign key to the customer's primary key."
+    },
+    {
+     "text": "SELECT OrderNo, OrderDate, City FROM [Order] WHERE City IS NOT NULL ORDER BY City;",
+     "why": "Orders don't store City; you need the JOIN."
+    },
+    {
+     "text": "SELECT c.City FROM Customer AS c WHERE c.ID IN (SELECT OrderNo FROM [Order]);",
+     "why": "This compares customer IDs with order numbers, which aren't related, and returns City alone."
+    }
+   ],
+   "answer": 1,
+   "hint": "The data comes from two tables, so they have to be connected by customer ID.",
+   "explain": "Columns from two tables → JOIN on foreign key = primary key.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-053",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A team wants a single object that shows delivery details by combining the Order and Customer tables, and that can be queried like a table. What should they create?",
+   "options": [
+    {
+     "text": "A view",
+     "why": "Correct. A view is a virtual table based on a SELECT query over one or more tables."
+    },
+    {
+     "text": "A primary key",
+     "why": "A primary key identifies rows."
+    },
+    {
+     "text": "An index",
+     "why": "An index speeds searches; it doesn't combine tables."
+    },
+    {
+     "text": "A trigger",
+     "why": "A trigger is code that runs automatically when data changes; it isn't a queryable combined object."
+    }
+   ],
+   "answer": 0,
+   "hint": "It behaves like a table but is really a saved SELECT.",
+   "explain": "Virtual table from a query → view.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-054",
+   "unit": "U05",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Searches by product name are slow on a table with millions of rows. Which object can speed them up?",
+   "options": [
+    {
+     "text": "A DROP statement",
+     "why": "DROP removes objects."
+    },
+    {
+     "text": "A NULL column",
+     "why": "NULL columns have no effect on speed."
+    },
+    {
+     "text": "A view on the Product table",
+     "why": "A view doesn't make searches faster by itself."
+    },
+    {
+     "text": "An index on the Name column",
+     "why": "Correct. An index on the searched column lets the database find rows without scanning the whole table."
+    }
+   ],
+   "answer": 3,
+   "explain": "Faster lookups by a column → index.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-055",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Apps often need to rename a product by ID. Which object can encapsulate that logic and run on command with parameters?",
+   "options": [
+    {
+     "text": "An index on Product",
+     "why": "Indexes speed searches."
+    },
+    {
+     "text": "A stored procedure",
+     "why": "Correct. Stored procedures define SQL statements that run on command, with parameters."
+    },
+    {
+     "text": "A composite key",
+     "why": "Keys identify rows."
+    },
+    {
+     "text": "A view on Product",
+     "why": "Views return data from a SELECT."
+    }
+   ],
+   "answer": 1,
+   "hint": "It runs on command and takes parameters. Which object stores logic?",
+   "explain": "Reusable logic with parameters → stored procedure.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-056",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "You can query and filter a view in much the same way as a table.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "An index is like the index at the back of a book.",
+     "answer": true,
+     "why": "Learn uses this analogy."
+    },
+    {
+     "text": "A stored procedure runs once and is then deleted.",
+     "answer": false,
+     "why": "It runs on command, as often as needed."
+    }
+   ],
+   "hint": "A saved procedure can be used many times.",
+   "explain": "Views query like tables; indexes like a book index; procedures run on demand.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-057",
+   "unit": "U05",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "How do you run the stored procedure RenameProduct to rename product 201 to 'Spanner'?",
+   "options": [
+    {
+     "text": "CREATE VIEW RenameProduct;",
+     "why": "CREATE VIEW makes a view."
+    },
+    {
+     "text": "EXEC RenameProduct 201, 'Spanner';",
+     "why": "Correct. EXEC runs the procedure, passing the parameters."
+    },
+    {
+     "text": "INSERT RenameProduct VALUES (201);",
+     "why": "INSERT adds rows to a table."
+    },
+    {
+     "text": "SELECT RenameProduct(201);",
+     "why": "SELECT doesn't run a procedure this way."
+    }
+   ],
+   "answer": 1,
+   "explain": "Run a procedure → EXEC with parameters.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-058",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "What does an index contain, according to Learn?",
+   "options": [
+    {
+     "text": "A list of user permissions for the table",
+     "why": "Permissions are managed with DCL."
+    },
+    {
+     "text": "A full backup copy of the whole table",
+     "why": "Indexes aren't backups."
+    },
+    {
+     "text": "A saved SELECT query over the table",
+     "why": "A saved SELECT is a view."
+    },
+    {
+     "text": "A sorted copy of a column, with row pointers",
+     "why": "Correct. An index holds a sorted copy of the column with pointers to the rows."
+    }
+   ],
+   "answer": 3,
+   "hint": "Think of the index in a book: the terms are in order, and each one tells you where to look.",
+   "explain": "Index = sorted copy + pointers.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-059",
+   "unit": "U05",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each object to its description.",
+   "choices": [
+    "View",
+    "Stored procedure",
+    "Index"
+   ],
+   "items": [
+    {
+     "text": "A virtual table based on a SELECT query",
+     "answer": 0,
+     "why": "That's a view."
+    },
+    {
+     "text": "SQL statements run on command, with parameters",
+     "answer": 1,
+     "why": "That's a stored procedure."
+    },
+    {
+     "text": "A tree-based structure that helps find rows quickly",
+     "answer": 2,
+     "why": "That's an index."
+    }
+   ],
+   "explain": "View = virtual table; procedure = saved logic; index = fast lookup.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-060",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A table has only 20 rows and an index on Name. The query optimizer reads the whole table instead of using the index. Why?",
+   "options": [
+    {
+     "text": "The index was deleted automatically",
+     "why": "Nothing deletes the index."
+    },
+    {
+     "text": "Indexes work on views, not tables",
+     "why": "Indexes work on tables."
+    },
+    {
+     "text": "Small tables can't have any indexes",
+     "why": "Small tables can have indexes; they just may not help."
+    },
+    {
+     "text": "With few rows, the index isn't faster",
+     "why": "Correct. Learn: for a table with few rows, the optimizer may ignore the index."
+    }
+   ],
+   "answer": 3,
+   "hint": "Reading 20 rows takes almost no time. When is a shortcut worth using?",
+   "explain": "Indexes help most on large tables.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-061",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A DBA explains the cost of adding many indexes. Which TWO points does Learn make? (Select two.)",
+   "options": [
+    {
+     "text": "Indexes make every query slower",
+     "why": "Indexes usually speed up queries on large tables."
+    },
+    {
+     "text": "Indexes stop users from reading data",
+     "why": "Indexes don't block reading."
+    },
+    {
+     "text": "Writes must maintain every index",
+     "why": "Correct. Every write must maintain the indexes, which can slow writes."
+    },
+    {
+     "text": "Each index consumes storage space",
+     "why": "Correct. Indexes aren't free; they use storage."
+    }
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "hint": "It is an extra structure, and it has to be kept up to date. What are the two costs of that?",
+   "explain": "Indexes: faster reads, more storage, slower writes.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-062",
+   "unit": "U05",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "An order-entry table gets thousands of inserts a second. Someone proposes an index on every column 'to make everything fast'. What's the main risk?",
+   "options": [
+    {
+     "text": "The table can't have more than one index",
+     "why": "You can create many indexes on a table."
+    },
+    {
+     "text": "Reads on the table become impossible",
+     "why": "Indexes don't stop reads."
+    },
+    {
+     "text": "Indexes start deleting the oldest rows",
+     "why": "Indexes don't delete data."
+    },
+    {
+     "text": "Writes slow down as indexes are maintained",
+     "why": "Correct. Each insert, update and delete must maintain every index, slowing writes."
+    }
+   ],
+   "answer": 3,
+   "explain": "Balance query speed against write cost.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-063",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "A view can be based on rows from more than one table.",
+     "answer": true,
+     "why": "A view is a window on rows in one or more tables."
+    },
+    {
+     "text": "An index stores an unsorted copy of the whole table.",
+     "answer": false,
+     "why": "An index stores a sorted copy of the indexed column, with pointers to the rows."
+    },
+    {
+     "text": "Indexes speed up insert operations on a table.",
+     "answer": false,
+     "why": "Maintaining indexes can slow inserts, updates and deletes."
+    },
+    {
+     "text": "A stored procedure can take parameters such as a product ID.",
+     "answer": true,
+     "why": "Learn's example uses @ProductID and @NewName."
+    }
+   ],
+   "hint": "An index is kept in order, and it has to be updated when rows are added.",
+   "explain": "Views over many tables; indexes speed reads, slow writes; procedures take parameters.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-064",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each requirement to the object that meets it.",
+   "choices": [
+    "View",
+    "Stored procedure",
+    "Index"
+   ],
+   "items": [
+    {
+     "text": "Give analysts one simple object for 'order + delivery address'",
+     "answer": 0,
+     "why": "A view combines tables into one queryable object."
+    },
+    {
+     "text": "Run the same price-change logic for any product ID",
+     "answer": 1,
+     "why": "A stored procedure with parameters."
+    },
+    {
+     "text": "Speed up WHERE Name = '…' searches on a huge table",
+     "answer": 2,
+     "why": "An index on Name."
+    },
+    {
+     "text": "Find products quickly by Price as well",
+     "answer": 2,
+     "why": "Another index on Price."
+    }
+   ],
+   "hint": "Simplify a query, run logic with parameters, or find rows faster?",
+   "explain": "View for convenience, procedure for logic, index for speed.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m1-065",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A developer creates CREATE VIEW Deliveries AS SELECT … FROM [Order] JOIN Customer …, then runs SELECT … FROM Deliveries WHERE City = 'Seattle'. What happens?",
+   "options": [
+    {
+     "text": "The Customer table is deleted",
+     "why": "Views don't delete tables."
+    },
+    {
+     "text": "The view's query runs and is filtered to Seattle",
+     "why": "Correct. A view is a virtual table; you query and filter it like a table."
+    },
+    {
+     "text": "A new physical table of all deliveries is created",
+     "why": "A view is virtual, not a separate physical table."
+    },
+    {
+     "text": "The WHERE clause is ignored for views",
+     "why": "You can filter a view with WHERE."
+    }
+   ],
+   "answer": 1,
+   "hint": "A view holds no data of its own. What happens behind the scenes when you select from it?",
+   "explain": "Query a view like a table.",
+   "origin": "lab500"
+  }
+ ]
+}

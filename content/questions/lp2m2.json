@@ -1,0 +1,1604 @@
+{
+ "module": "lp2m2",
+ "title": "Explore relational database services in Azure",
+ "questions": [
+  {
+   "id": "lp2m2-001",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A company wants SQL Server in Azure with full control of the operating system and SQL Server configuration. Which option is IaaS?",
+   "options": [
+    {
+     "text": "Azure SQL elastic pool",
+     "why": "Elastic pools are part of SQL Database (PaaS)."
+    },
+    {
+     "text": "Azure SQL Database",
+     "why": "SQL Database is PaaS."
+    },
+    {
+     "text": "SQL Server on Azure VMs",
+     "why": "Correct. A VM running SQL Server is IaaS with full control."
+    },
+    {
+     "text": "Azure SQL Managed Instance",
+     "why": "Managed Instance is PaaS."
+    }
+   ],
+   "answer": 2,
+   "hint": "Full control of the operating system means you need a server of your own.",
+   "explain": "Full control, IaaS → SQL Server on Azure VMs.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-002",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A startup is building a brand-new cloud application and wants a fully managed, highly scalable relational database. Which option does Learn suggest?",
+   "options": [
+    {
+     "text": "SQL Server on Azure VMs",
+     "why": "A VM means managing the OS and SQL Server yourself."
+    },
+    {
+     "text": "Azure SQL Managed Instance",
+     "why": "Managed Instance is aimed at migrations needing instance-level compatibility."
+    },
+    {
+     "text": "Azure Table storage",
+     "why": "Table storage is NoSQL key-value."
+    },
+    {
+     "text": "Azure SQL Database",
+     "why": "Correct. SQL Database is designed for the cloud and suits new cloud solutions."
+    }
+   ],
+   "answer": 3,
+   "hint": "New app, fully managed, relational. There's no old instance to stay compatible with.",
+   "explain": "New cloud app → Azure SQL Database.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-003",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Azure SQL Managed Instance is a platform as a service (PaaS) option.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "With SQL Server on Azure VMs, Microsoft patches SQL Server for you.",
+     "answer": false,
+     "why": "On a VM you manage OS and SQL Server updates yourself."
+    },
+    {
+     "text": "Azure SQL Database is an IaaS virtual machine you manage.",
+     "answer": false,
+     "why": "Azure SQL Database is a fully managed PaaS service."
+    }
+   ],
+   "hint": "Two of the Azure SQL options are PaaS. Which one leaves patching to you?",
+   "explain": "MI and SQL DB are PaaS; VMs are IaaS and self-managed.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-004",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A company wants to move a whole on-premises SQL Server instance and all its databases to Azure with minimal changes, without managing a VM. Which option fits?",
+   "options": [
+    {
+     "text": "Azure SQL Managed Instance",
+     "why": "Correct. Managed Instance suits lifting and shifting an instance with minimal changes, without VM overhead."
+    },
+    {
+     "text": "Azure Database for MySQL",
+     "why": "MySQL is a different database engine."
+    },
+    {
+     "text": "Azure SQL Database single database",
+     "why": "SQL Database may lack some instance-level features the app depends on."
+    },
+    {
+     "text": "SQL Server on Azure VMs",
+     "why": "A VM works, but means managing the server yourself."
+    }
+   ],
+   "answer": 0,
+   "explain": "Instance migration, minimal changes, no VM → Managed Instance.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-005",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Which Azure SQL option offers near-100% compatibility with on-premises SQL Server while Microsoft handles updates and backups?",
+   "options": [
+    {
+     "text": "Azure SQL Managed Instance",
+     "why": "Correct. Managed Instance provides near-100% compatibility and automated maintenance."
+    },
+    {
+     "text": "SQL Server on Azure VMs",
+     "why": "VMs are fully compatible, but you manage updates and backups."
+    },
+    {
+     "text": "Azure SQL Database single database",
+     "why": "SQL Database supports most core database-level features, not near-100%."
+    },
+    {
+     "text": "Azure Cosmos DB for NoSQL",
+     "why": "Cosmos DB is NoSQL."
+    }
+   ],
+   "answer": 0,
+   "explain": "Near-100% compatible + managed → Managed Instance.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-006",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "An app needs operating system features that aren't supported at the PaaS level. Which option does Learn suggest?",
+   "options": [
+    {
+     "text": "Azure SQL serverless tier",
+     "why": "Serverless is a SQL Database compute tier."
+    },
+    {
+     "text": "Azure SQL Database",
+     "why": "SQL Database is PaaS, without OS access."
+    },
+    {
+     "text": "SQL Server on Azure VMs",
+     "why": "Correct. VMs suit applications requiring OS features unsupported at PaaS level."
+    },
+    {
+     "text": "Azure SQL Managed Instance",
+     "why": "Managed Instance is PaaS, without OS access."
+    }
+   ],
+   "answer": 2,
+   "hint": "The app needs something PaaS doesn't expose. Which option gives you the whole machine?",
+   "explain": "Need OS-level access → VM.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-007",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each Azure SQL option to its service type and compatibility.",
+   "choices": [
+    "IaaS, fully compatible",
+    "PaaS, near-100% compatible",
+    "PaaS, most core features"
+   ],
+   "items": [
+    {
+     "text": "SQL Server on Azure VMs",
+     "answer": 0,
+     "why": "VMs are IaaS and fully compatible."
+    },
+    {
+     "text": "Azure SQL Managed Instance",
+     "answer": 1,
+     "why": "MI is PaaS with near-100% compatibility."
+    },
+    {
+     "text": "Azure SQL Database",
+     "answer": 2,
+     "why": "SQL Database is PaaS supporting most core database-level capabilities."
+    }
+   ],
+   "explain": "VM → MI → SQL DB: less compatibility work, more automation.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-008",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Before migrating, a DBA wants to know whether on-premises SQL Server instances are ready for Azure SQL. What does Learn suggest?",
+   "options": [
+    {
+     "text": "Create an elastic pool first",
+     "why": "An elastic pool doesn't check compatibility."
+    },
+    {
+     "text": "Enable zone redundancy",
+     "why": "Zone redundancy affects availability, not compatibility."
+    },
+    {
+     "text": "Copy the databases and hope",
+     "why": "Learn suggests assessing first."
+    },
+    {
+     "text": "Run an Azure SQL assessment",
+     "why": "Correct. An Azure SQL assessment (with Azure Migrate or SQL Server enabled by Azure Arc) reports migration readiness."
+    }
+   ],
+   "answer": 3,
+   "hint": "Find out what would break before you move anything.",
+   "explain": "Check readiness → Azure SQL assessment.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-009",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A team runs SQL Server on an Azure VM and asks what the availability SLA covers. What does Learn say?",
+   "options": [
+    {
+     "text": "The SQL Server processes and every database",
+     "why": "Learn says the SLA doesn't cover SQL Server processes."
+    },
+    {
+     "text": "Nothing; VMs have no SLA",
+     "why": "VMs do have an enterprise-class SLA."
+    },
+    {
+     "text": "The client applications that connect",
+     "why": "Client applications aren't covered."
+    },
+    {
+     "text": "The VM itself, not the SQL Server processes on it",
+     "why": "Correct. The SLA covers the VMs, not the SQL Server processes running on them."
+    }
+   ],
+   "answer": 3,
+   "hint": "With IaaS, where does Microsoft's responsibility stop?",
+   "explain": "VM SLA = the VM.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-010",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A company is considering SQL Server on Azure VMs. Which TWO uses does Learn describe? (Select two.)",
+   "options": [
+    {
+     "text": "Avoiding all database administration work",
+     "why": "Learn says VMs don't eliminate the need to administer your DBMS."
+    },
+    {
+     "text": "Getting automated OS patching from Microsoft",
+     "why": "On a VM you manage OS updates yourself."
+    },
+    {
+     "text": "Extending on-premises apps in a hybrid setup",
+     "why": "Correct. VMs can extend on-premises apps in hybrid deployments."
+    },
+    {
+     "text": "Rapid dev and test without new hardware",
+     "why": "Correct. VMs enable rapid dev/test without buying nonproduction hardware."
+    }
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "explain": "VMs: dev/test, lift and shift, hybrid, scale up by resizing.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-011",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Users of a Managed Instance want single sign-on instead of typing a username and password each time. Which login type does Learn mention?",
+   "options": [
+    {
+     "text": "SQL Server database engine logins",
+     "why": "SQL Server logins need a username and password each time."
+    },
+    {
+     "text": "Storage account shared access keys",
+     "why": "Shared keys are a storage concept, not MI logins."
+    },
+    {
+     "text": "Microsoft Entra ID logins",
+     "why": "Correct. Entra authentication allows single sign-on."
+    },
+    {
+     "text": "Anonymous public logins",
+     "why": "Learn doesn't describe anonymous logins."
+    }
+   ],
+   "answer": 2,
+   "hint": "Single sign-on needs an identity service rather than a login stored in the database.",
+   "explain": "Single sign-on → Microsoft Entra authentication.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-012",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "You can quickly resize an Azure VM running SQL Server without reinstalling the software.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Azure SQL Managed Instance can host multiple databases on the same instance.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Azure SQL Database is fully compatible with every on-premises SQL Server feature.",
+     "answer": false,
+     "why": "Some features an on-premises app depends on might not be available."
+    },
+    {
+     "text": "Managed Instance sends its communications unencrypted inside Azure.",
+     "answer": false,
+     "why": "Learn: all communications are encrypted and signed using certificates."
+    }
+   ],
+   "hint": "Of the PaaS options, one is nearly fully compatible, and it isn't the single database.",
+   "explain": "Resize VMs; MI hosts many databases; SQL DB isn't fully compatible; MI encrypts traffic.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-013",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "An old app uses advanced SQL Server instance features. The team wants to move it with minimal changes and less admin work than a VM. Which is the better choice, and why?",
+   "options": [
+    {
+     "text": "Managed Instance, for its higher compatibility level",
+     "why": "Correct. MI has higher compatibility than SQL Database and less admin overhead than a VM."
+    },
+    {
+     "text": "Cosmos DB, because it's globally distributed",
+     "why": "Cosmos DB is NoSQL and would need a rewrite."
+    },
+    {
+     "text": "SQL Database, because it's fully compatible",
+     "why": "SQL Database isn't fully compatible with on-premises SQL Server."
+    },
+    {
+     "text": "A VM, because Microsoft manages the VM for you",
+     "why": "On a VM, you manage the server."
+    }
+   ],
+   "answer": 0,
+   "hint": "They want few changes and little admin. Which PaaS option is closest to a full SQL Server instance?",
+   "explain": "Advanced features + minimal changes + less admin → Managed Instance.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-014",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each scenario to the Azure SQL option.",
+   "choices": [
+    "SQL Server on Azure VMs",
+    "Azure SQL Managed Instance",
+    "Azure SQL Database"
+   ],
+   "items": [
+    {
+     "text": "Lift and shift with no changes, keeping full control of server configuration",
+     "answer": 0,
+     "why": "VMs are fully compatible with full control."
+    },
+    {
+     "text": "Migrate many databases from one instance with minimal code changes",
+     "answer": 1,
+     "why": "MI is for most migrations with minimal changes."
+    },
+    {
+     "text": "A new cloud-native app with minimal instance-level dependencies",
+     "answer": 2,
+     "why": "SQL Database suits new cloud solutions."
+    },
+    {
+     "text": "The organization already has IT staff to maintain virtual machines",
+     "answer": 0,
+     "why": "Learn: a VM is a good choice when IT resources are available to maintain it."
+    }
+   ],
+   "explain": "Control → VM; migration → MI; new cloud app → SQL Database.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-015",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "SQL Server on Azure VMs removes the need to administer the DBMS carefully.",
+     "answer": false,
+     "why": "Learn: using VMs doesn't eliminate the need to administer your DBMS."
+    },
+    {
+     "text": "Instance pools let smaller managed instances share resources efficiently.",
+     "answer": true,
+     "why": "Learn mentions instance pools."
+    },
+    {
+     "text": "The availability SLA for Managed Instance increases with zone redundancy.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Managed Instance gives you full administrative rights over the operating system.",
+     "answer": false,
+     "why": "That's VMs. MI abstracts the hardware and OS."
+    }
+   ],
+   "hint": "PaaS never gives you the operating system. On a VM, the database is still yours to run.",
+   "explain": "VMs still need careful admin; instance pools; zone redundancy; OS access only on VMs.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-016",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A bank's DBA says, “We picked Managed Instance, so we no longer control security or resource allocation.” What's the correction?",
+   "options": [
+    {
+     "text": "Managed Instance has no security features at all",
+     "why": "MI includes security, such as encrypted communications."
+    },
+    {
+     "text": "That's right; Microsoft controls all security",
+     "why": "Learn says you control security and resource allocation."
+    },
+    {
+     "text": "Maintenance is automated; security stays yours",
+     "why": "Correct. MI automates backups and patching, but you control security and resource allocation for your databases."
+    },
+    {
+     "text": "You control the operating system and nothing else",
+     "why": "MI abstracts the OS; you don't control it."
+    }
+   ],
+   "answer": 2,
+   "explain": "MI: Microsoft automates maintenance; you keep security and resources.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-017",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "Which TWO tasks does Azure SQL Managed Instance automate, according to Learn? (Select two.)",
+   "options": [
+    {
+     "text": "Backups and database replication",
+     "why": "Correct. Backups and replication (including system databases) are automated."
+    },
+    {
+     "text": "Software installation and patching",
+     "why": "Correct. OS and DBMS installation and patching are automated."
+    },
+    {
+     "text": "Writing the application's queries",
+     "why": "Your queries are still yours to write."
+    },
+    {
+     "text": "Designing the database schema",
+     "why": "Schema design is still your job."
+    }
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "hint": "A managed service takes over maintenance. Your data design stays with you.",
+   "explain": "MI automates patching, resizing, backups, replication, HA and monitoring setup.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-018",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A VM running SQL Server needs more memory and CPU for a heavy month. What does Learn say you can do?",
+   "options": [
+    {
+     "text": "Rebuild the VM from scratch with more RAM",
+     "why": "A rebuild isn't needed."
+    },
+    {
+     "text": "Add the VM to an Azure SQL elastic pool",
+     "why": "Elastic pools belong to Azure SQL Database."
+    },
+    {
+     "text": "Move the VM to a different Azure region",
+     "why": "Changing region doesn't add memory or CPU."
+    },
+    {
+     "text": "Resize the VM, without reinstalling",
+     "why": "Correct. You can quickly resize an Azure VM without reinstalling the software on it."
+    }
+   ],
+   "answer": 3,
+   "hint": "A cloud VM's hardware isn't fixed. Do you need to start again to change it?",
+   "explain": "Scale up a SQL VM by resizing it.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-019",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A payroll database is busy at month-end and a reporting database is busy mid-month. The company wants them to share resources to cut costs. Which option fits?",
+   "options": [
+    {
+     "text": "SQL Server on a VM",
+     "why": "A VM doesn't pool PaaS database resources."
+    },
+    {
+     "text": "Elastic pool",
+     "why": "Correct. Elastic pools let databases share resources when demand varies over time; this is Learn's own example."
+    },
+    {
+     "text": "Hyperscale",
+     "why": "Hyperscale is for very large databases."
+    },
+    {
+     "text": "Single database",
+     "why": "A single database has its own preallocated resources."
+    }
+   ],
+   "answer": 1,
+   "hint": "The busy periods don't overlap, so one set of resources could serve both databases.",
+   "explain": "Different peak times, shared resources → elastic pool.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-020",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A company's database will grow to around 100 TB and needs fast backup and restore. Which Azure SQL Database tier fits?",
+   "options": [
+    {
+     "text": "Elastic pool",
+     "why": "Elastic pools share resources between databases."
+    },
+    {
+     "text": "Free tier",
+     "why": "The free tier includes 32 GB of storage per database."
+    },
+    {
+     "text": "Serverless",
+     "why": "Serverless is about auto-scaling compute and pausing."
+    },
+    {
+     "text": "Hyperscale",
+     "why": "Correct. Hyperscale supports very large databases, up to 128 TB, with fast backup and restore."
+    }
+   ],
+   "answer": 3,
+   "hint": "Around 100 TB needs the tier designed for very large databases.",
+   "explain": "Very large databases → Hyperscale.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-021",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Someone deletes important rows by mistake at 10:15. The team wants the database as it was at 10:00. Which feature does Learn describe?",
+   "options": [
+    {
+     "text": "Advanced Threat Protection",
+     "why": "Threat Protection detects suspicious activity."
+    },
+    {
+     "text": "Elastic pool",
+     "why": "Elastic pools share resources."
+    },
+    {
+     "text": "Auditing",
+     "why": "Auditing records events; it doesn't restore data."
+    },
+    {
+     "text": "Point-in-time restore (PITR)",
+     "why": "Correct. Point-in-time restore recovers a database to its state at a past point in time."
+    }
+   ],
+   "answer": 3,
+   "hint": "They want to go back to an exact moment before the mistake.",
+   "explain": "Recover to a past moment → point-in-time restore.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-022",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Azure SQL Database automatically updates and patches the SQL Server software.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Azure SQL Database encrypts data at rest and in motion.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Azure SQL Database is fully compatible with every on-premises SQL Server installation.",
+     "answer": false,
+     "why": "It isn't fully compatible with on-premises installations."
+    }
+   ],
+   "explain": "Auto-patched, encrypted, not fully compatible.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-023",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A developer wants to start building on Azure SQL Database at no cost. What does Learn say is available?",
+   "options": [
+    {
+     "text": "A free tier with monthly limits",
+     "why": "Correct. The free tier gives 100,000 vCore seconds of serverless compute and 32 GB storage per database each month."
+    },
+    {
+     "text": "No free option of any kind for SQL Database",
+     "why": "Learn describes a free tier."
+    },
+    {
+     "text": "Unlimited free Hyperscale databases",
+     "why": "Hyperscale isn't free and unlimited."
+    },
+    {
+     "text": "A free VM running SQL Server Enterprise",
+     "why": "Learn doesn't describe a free Enterprise VM."
+    }
+   ],
+   "answer": 0,
+   "hint": "There's a way to start without paying, but with a cap.",
+   "explain": "Free tier: 100,000 vCore seconds + 32 GB per database per month.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-024",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A security team wants alerts about possible SQL injection attacks against an Azure SQL database. Which capability provides this?",
+   "options": [
+    {
+     "text": "An elastic pool for the database",
+     "why": "Elastic pools share resources."
+    },
+    {
+     "text": "Point-in-time restore",
+     "why": "Point-in-time restore recovers data."
+    },
+    {
+     "text": "Advanced Threat Protection",
+     "why": "Correct. Advanced Threat Protection (part of Defender for SQL) alerts on SQL injection and anomalous access."
+    },
+    {
+     "text": "The Hyperscale service tier",
+     "why": "Hyperscale is for large databases."
+    }
+   ],
+   "answer": 2,
+   "hint": "You need something that watches for suspicious activity and alerts you.",
+   "explain": "SQL injection alerts → Advanced Threat Protection.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-025",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A dev database is used for a few hours a week. The team wants compute to scale with demand and pause when idle, paying only for compute used. Which option fits?",
+   "options": [
+    {
+     "text": "A preallocated single database",
+     "why": "Preallocated resources are charged per hour whether used or not."
+    },
+    {
+     "text": "SQL Server on an Azure VM",
+     "why": "A VM runs (and costs) until you stop it."
+    },
+    {
+     "text": "The serverless compute tier",
+     "why": "Correct. Serverless scales compute within a range, bills for compute used and can pause when inactive (General Purpose)."
+    },
+    {
+     "text": "The Hyperscale service tier",
+     "why": "Hyperscale targets very large databases."
+    }
+   ],
+   "answer": 2,
+   "explain": "Intermittent use → serverless.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-026",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "An admin needs one place to manage firewall rules, logins, auditing rules and failover groups for several Azure SQL databases. What does Learn call it?",
+   "options": [
+    {
+     "text": "The logical SQL Database server for them",
+     "why": "Correct. A SQL Database server is a logical construct and central administrative point for these settings."
+    },
+    {
+     "text": "The elastic pool for those databases",
+     "why": "An elastic pool shares compute and storage."
+    },
+    {
+     "text": "The managed instance pool",
+     "why": "Instance pools belong to Managed Instance."
+    },
+    {
+     "text": "The Hyperscale service tier",
+     "why": "Hyperscale is a service tier."
+    }
+   ],
+   "answer": 0,
+   "hint": "It's an administrative container for several databases, not a resource pool or a tier.",
+   "explain": "Central admin point → logical server.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-027",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each requirement to the Azure SQL Database feature.",
+   "choices": [
+    "Elastic pool",
+    "Serverless tier",
+    "Hyperscale",
+    "Auditing"
+   ],
+   "items": [
+    {
+     "text": "Several databases share resources as their peaks differ",
+     "answer": 0,
+     "why": "Elastic pools share resources."
+    },
+    {
+     "text": "Compute scales automatically and can pause when idle",
+     "answer": 1,
+     "why": "That's serverless."
+    },
+    {
+     "text": "A 120 TB database with fast restores",
+     "answer": 2,
+     "why": "Hyperscale supports up to 128 TB."
+    },
+    {
+     "text": "Write database events to a log in a storage account",
+     "answer": 3,
+     "why": "Auditing writes an audit log."
+    }
+   ],
+   "hint": "Sharing, pausing when idle, very large size, or a record of events?",
+   "explain": "Pools share, serverless scales and pauses, Hyperscale grows big, auditing records.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-028",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Which TWO workloads does Learn list as common uses of Azure SQL Database? (Select two.)",
+   "options": [
+    {
+     "text": "Workloads that require full on-premises compatibility",
+     "why": "SQL Database isn't fully compatible with on-premises SQL Server."
+    },
+    {
+     "text": "Applications that require high availability",
+     "why": "Correct. High availability is a listed use."
+    },
+    {
+     "text": "Apps that need direct access to the operating system",
+     "why": "OS access needs a VM."
+    },
+    {
+     "text": "Systems with variable load that need to scale up and down quickly",
+     "why": "Correct. Variable load with quick scaling is a listed use."
+    }
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "explain": "Modern cloud apps, high availability, variable load.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-029",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "By default, single databases have preallocated resources charged per hour.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Auditing in Azure SQL Database has no role in compliance.",
+     "answer": false,
+     "why": "Auditing helps you maintain regulatory compliance."
+    },
+    {
+     "text": "Elastic pools can be shared by databases from any customer.",
+     "answer": false,
+     "why": "Only your databases can use the pool."
+    }
+   ],
+   "hint": "Auditing is used to prove what happened. A pool belongs to one customer.",
+   "explain": "Preallocated by default; auditing for compliance; pools are yours.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-030",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A business expects its database's load to rise sharply during a campaign and wants to add resources without a costly manual upgrade. Which Azure SQL Database benefit fits?",
+   "options": [
+    {
+     "text": "Its lack of updates",
+     "why": "It's automatically updated."
+    },
+    {
+     "text": "Its on-premises compatibility",
+     "why": "It isn't fully on-premises compatible."
+    },
+    {
+     "text": "Its fixed hardware sizing",
+     "why": "Learn doesn't describe fixed sizing as a benefit."
+    },
+    {
+     "text": "Its scalability features",
+     "why": "Correct. Scalability lets you increase resources without a costly manual upgrade."
+    }
+   ],
+   "answer": 3,
+   "hint": "The load will rise sharply. Which quality lets you add resources easily?",
+   "explain": "Grow without manual upgrades → scalability.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-031",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Advanced Threat Protection detects anomalous activity and recommends how to mitigate it.",
+     "answer": true,
+     "why": "Learn says alerts include details and recommended actions."
+    },
+    {
+     "text": "Microsoft Defender for SQL includes vulnerability assessment.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Azure SQL Database databases can't be replicated to other regions.",
+     "answer": false,
+     "why": "Learn: databases can be replicated to different regions for resiliency and disaster recovery."
+    },
+    {
+     "text": "Copilot in Azure with Azure SQL Database replaces the need for any security features.",
+     "answer": false,
+     "why": "Copilot answers questions; it doesn't replace security features."
+    }
+   ],
+   "hint": "AI assistance doesn't replace security. Managed databases can be copied to other regions.",
+   "explain": "Defender for SQL, replication and Copilot each have a separate role.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-032",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each business problem to the Azure SQL Database capability.",
+   "choices": [
+    "Point-in-time restore",
+    "Advanced Threat Protection",
+    "Elastic pool",
+    "Zone redundancy"
+   ],
+   "items": [
+    {
+     "text": "Undo a bad data change from this morning",
+     "answer": 0,
+     "why": "Point-in-time restore recovers a past state."
+    },
+    {
+     "text": "Alert on unusual attempts to access the database",
+     "answer": 1,
+     "why": "Threat Protection detects anomalous access."
+    },
+    {
+     "text": "Cut cost for many small databases with different peak times",
+     "answer": 2,
+     "why": "Pools share resources."
+    },
+    {
+     "text": "Raise the availability SLA",
+     "answer": 3,
+     "why": "The SLA increases with zone redundancy."
+    }
+   ],
+   "explain": "Restore, protect, pool, and zone redundancy.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-033",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A team builds a new cloud app on Azure SQL Database and can adapt its code. Which statement best explains why SQL Database suits them?",
+   "options": [
+    {
+     "text": "It gives the team full operating system access",
+     "why": "OS access needs a VM."
+    },
+    {
+     "text": "It's fully compatible with every on-premises feature",
+     "why": "It isn't fully compatible with on-premises SQL Server."
+    },
+    {
+     "text": "It's the one Azure option that supports SQL",
+     "why": "VMs and Managed Instance also support SQL."
+    },
+    {
+     "text": "It's low-cost, low-admin, and the app design can adapt",
+     "why": "Correct. SQL Database is low-cost with minimal admin, used where the app design can accommodate required changes."
+    }
+   ],
+   "answer": 3,
+   "hint": "The team can change its code, so full compatibility isn't needed. What do they gain?",
+   "explain": "New cloud projects that can adapt → Azure SQL Database.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-034",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A compliance officer asks how Azure SQL Database helps with security and compliance. Which TWO features from Learn apply? (Select two.)",
+   "options": [
+    {
+     "text": "Encryption of data at rest and in motion",
+     "why": "Correct. SQL Database encrypts data at rest and in motion."
+    },
+    {
+     "text": "Turning off all logins to the database",
+     "why": "Turning off logins isn't a described feature."
+    },
+    {
+     "text": "Auditing events to a storage account",
+     "why": "Correct. Auditing tracks events and helps with compliance."
+    },
+    {
+     "text": "Storing passwords in plain text for easy recovery",
+     "why": "Plain-text passwords would be insecure."
+    }
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "hint": "One feature records what happened, and the other protects the data itself.",
+   "explain": "Auditing + encryption + Defender for SQL.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-035",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "An admin asks Copilot in Azure, 'Why is my database slow today?' in the Azure portal. What does Learn say this feature does?",
+   "options": [
+    {
+     "text": "Replaces the need for indexes on its tables",
+     "why": "Indexes are still needed."
+    },
+    {
+     "text": "Moves the database to Hyperscale automatically",
+     "why": "It doesn't change tiers automatically."
+    },
+    {
+     "text": "Answers natural language questions about it",
+     "why": "Correct. Copilot in Azure with Azure SQL Database (preview) answers natural language questions, such as troubleshooting performance."
+    },
+    {
+     "text": "Rebuilds the database on new hardware",
+     "why": "Copilot doesn't rebuild databases."
+    }
+   ],
+   "answer": 2,
+   "explain": "Copilot in Azure: natural language help for your database.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-036",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A company runs PostgreSQL on-premises and wants to move to Azure quickly without big application changes. Which service fits?",
+   "options": [
+    {
+     "text": "Azure Database for PostgreSQL",
+     "why": "Correct. Azure Database for PostgreSQL lets PostgreSQL apps move to Azure without significant changes."
+    },
+    {
+     "text": "Azure Cosmos DB for NoSQL",
+     "why": "Cosmos DB is NoSQL."
+    },
+    {
+     "text": "Azure SQL Managed Instance",
+     "why": "Azure SQL is SQL Server-based."
+    },
+    {
+     "text": "Azure Table storage",
+     "why": "Table storage is key-value."
+    }
+   ],
+   "answer": 0,
+   "explain": "PostgreSQL apps → Azure Database for PostgreSQL.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-037",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Which MySQL edition is Azure Database for MySQL based on?",
+   "options": [
+    {
+     "text": "Oracle Database",
+     "why": "Oracle is a different DBMS."
+    },
+    {
+     "text": "MySQL Enterprise Edition",
+     "why": "Enterprise is a commercial edition."
+    },
+    {
+     "text": "MySQL Community Edition",
+     "why": "Correct. Azure Database for MySQL is based on the MySQL Community Edition."
+    },
+    {
+     "text": "MySQL Standard Edition",
+     "why": "Standard is a commercial edition."
+    }
+   ],
+   "answer": 2,
+   "hint": "The managed service is based on the free, open-source edition.",
+   "explain": "Azure Database for MySQL ← Community Edition.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-038",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "PostgreSQL can store geometric data such as lines, circles and polygons.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "The MySQL Community edition is a paid commercial edition.",
+     "answer": false,
+     "why": "Community is free; Standard and Enterprise are commercial."
+    },
+    {
+     "text": "Azure Database for MySQL requires you to manage the server hardware.",
+     "answer": false,
+     "why": "It's a PaaS service; Azure manages the hardware and patches."
+    }
+   ],
+   "hint": "Azure runs the hardware for a managed service. Is the open-source edition sold or free?",
+   "explain": "PostgreSQL geometry; MySQL Community is free; MySQL on Azure is PaaS.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-039",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "What is PostgreSQL's procedural language for writing stored procedures inside the database?",
+   "options": [
+    {
+     "text": "PL/SQL",
+     "why": "PL/SQL is Oracle's."
+    },
+    {
+     "text": "KQL",
+     "why": "KQL is a query language for log analytics."
+    },
+    {
+     "text": "PL/pgSQL",
+     "why": "Correct. PostgreSQL has its own procedural language, PL/pgSQL."
+    },
+    {
+     "text": "Transact-SQL",
+     "why": "T-SQL is SQL Server's dialect."
+    }
+   ],
+   "answer": 2,
+   "explain": "PostgreSQL → PL/pgSQL.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-040",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A student has an Azure free account and wants to try Azure Database for MySQL Flexible Server. What does Learn say?",
+   "options": [
+    {
+     "text": "It's free for 7 days",
+     "why": "Seven days is the default backup retention, not the free period."
+    },
+    {
+     "text": "It isn't available on a free account",
+     "why": "Learn says it's available free for 12 months."
+    },
+    {
+     "text": "It can be used free for the first 12 months",
+     "why": "Correct. With an Azure free account, Flexible Server is free for 12 months."
+    },
+    {
+     "text": "It's free forever with no limits",
+     "why": "It isn't free forever."
+    }
+   ],
+   "answer": 2,
+   "hint": "The Azure free account has an introductory period for some services.",
+   "explain": "Flexible Server: free for 12 months with an Azure free account.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-041",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "An admin needs to restore an Azure Database for MySQL server to its state from 20 days ago. Is this possible?",
+   "options": [
+    {
+     "text": "Yes, any date at all, with no retention limit",
+     "why": "There's a 35-day maximum."
+    },
+    {
+     "text": "No, restores are limited to the last 24 hours",
+     "why": "Learn gives up to 35 days, not 24 hours."
+    },
+    {
+     "text": "Yes, if retention exceeds the 7-day default",
+     "why": "Correct. Point-in-time restore is available for up to 35 days, 7 days by default."
+    },
+    {
+     "text": "No, MySQL on Azure has no automatic backups",
+     "why": "Automatic backups are provided."
+    }
+   ],
+   "answer": 2,
+   "hint": "20 days is longer than what you get out of the box. Is that setting fixed?",
+   "explain": "MySQL PITR: up to 35 days, 7 by default.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-042",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A developer needs a relational database that also stores custom data types and can be extended with code modules. Which engine fits?",
+   "options": [
+    {
+     "text": "PostgreSQL",
+     "why": "Correct. PostgreSQL is object-relational, supports custom types and is extensible."
+    },
+    {
+     "text": "Azure Files",
+     "why": "Azure Files is file shares."
+    },
+    {
+     "text": "MySQL Community",
+     "why": "MySQL is a simpler relational DBMS."
+    },
+    {
+     "text": "Azure Table storage",
+     "why": "Table storage is key-value."
+    }
+   ],
+   "answer": 0,
+   "hint": "Custom types and extensions point to the more extensible of the two open-source engines.",
+   "explain": "Custom types + extensions → PostgreSQL.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-043",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Which TWO benefits does Learn list for Azure Database for MySQL? (Select two.)",
+   "options": [
+    {
+     "text": "Unlimited free usage on any subscription",
+     "why": "Pricing is pay-as-you-go."
+    },
+    {
+     "text": "Automatic backups with point-in-time restore",
+     "why": "Correct. Automatic backups with PITR up to 35 days."
+    },
+    {
+     "text": "High availability features built in",
+     "why": "Correct. High availability is built in."
+    },
+    {
+     "text": "Full access to the server's operating system",
+     "why": "Azure manages the server; you don't get OS access."
+    }
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "explain": "HA, predictable performance, easy scaling, encryption, backups, compliance.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-044",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each fact to the right database service.",
+   "choices": [
+    "Azure Database for MySQL",
+    "Azure Database for PostgreSQL"
+   ],
+   "items": [
+    {
+     "text": "Based on the Community Edition, popular for LAMP apps",
+     "answer": 0,
+     "why": "That's MySQL."
+    },
+    {
+     "text": "Query store saves query data in the azure_sys database",
+     "answer": 1,
+     "why": "That's PostgreSQL's query store."
+    },
+    {
+     "text": "Object-relational with custom data types",
+     "answer": 1,
+     "why": "PostgreSQL is object-relational."
+    },
+    {
+     "text": "Free, open-source edition popular for Linux web apps",
+     "answer": 0,
+     "why": "MySQL Community has historically been popular for web apps on Linux."
+    }
+   ],
+   "hint": "One engine is common in LAMP apps; the other is a hybrid that can store custom types.",
+   "explain": "MySQL: simple, LAMP. PostgreSQL: object-relational, extensible, query store.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-045",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "You can keep using pgAdmin with Azure Database for PostgreSQL.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Server backup and restore through pgAdmin works the same as on-premises.",
+     "answer": false,
+     "why": "Server-focused functions such as backup and restore aren't available, because Microsoft manages the server."
+    },
+    {
+     "text": "Azure Database for MySQL can require TLS connections.",
+     "answer": true,
+     "why": "Learn says connections can optionally require TLS."
+    }
+   ],
+   "explain": "pgAdmin works, minus server-level operations; MySQL supports TLS.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-046",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A team moves an on-premises PostgreSQL database that relies on a rare custom extension. What should they check first?",
+   "options": [
+    {
+     "text": "Whether MySQL Community Edition is installed",
+     "why": "MySQL isn't involved."
+    },
+    {
+     "text": "Whether the app also connects to Cosmos DB",
+     "why": "Cosmos DB isn't involved."
+    },
+    {
+     "text": "Whether Azure supports the extension",
+     "why": "Correct. Some on-premises PostgreSQL extensions aren't available; Azure supports a set of extensions."
+    },
+    {
+     "text": "Whether the database is written in T-SQL",
+     "why": "PostgreSQL uses PL/pgSQL, not T-SQL."
+    }
+   ],
+   "answer": 2,
+   "hint": "A managed service allows a fixed list of add-ons. What does this database depend on?",
+   "explain": "Check the extension list before migrating PostgreSQL.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-047",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A DBA wants to see which queries users run against an Azure Database for PostgreSQL server to tune them. What does Learn describe?",
+   "options": [
+    {
+     "text": "Use the MySQL server parameters page",
+     "why": "MySQL parameters don't apply to PostgreSQL."
+    },
+    {
+     "text": "Enable query store and read qs_view",
+     "why": "Correct. Query store saves query information in azure_sys, viewed through query_store.qs_view."
+    },
+    {
+     "text": "Turn on an elastic pool for the server",
+     "why": "Elastic pools belong to Azure SQL Database."
+    },
+    {
+     "text": "Read the Hyperscale tier's backup logs",
+     "why": "Hyperscale is an Azure SQL Database tier."
+    }
+   ],
+   "answer": 1,
+   "hint": "PostgreSQL has a feature that records what runs on the server, and you read it like a table.",
+   "explain": "Tune PostgreSQL queries → query store (azure_sys).",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-048",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Some security and administration operations aren't available in Azure Database for MySQL because Azure manages the server.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Flexible Server gives more granular control over configuration settings.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Azure Database for PostgreSQL offers fewer availability benefits than the MySQL service.",
+     "answer": false,
+     "why": "Learn: it provides the same availability, performance, scaling, security and admin benefits."
+    },
+    {
+     "text": "With Azure Database for MySQL, you apply the software patches yourself.",
+     "answer": false,
+     "why": "Learn: it scales without you managing hardware, software patches and other components."
+    }
+   ],
+   "hint": "A managed service gives up some admin operations but takes over patching.",
+   "explain": "Managed server limits some admin; Flexible Server = more control; PostgreSQL matches MySQL benefits.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-049",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each requirement to the right choice.",
+   "choices": [
+    "Azure Database for MySQL",
+    "Azure Database for PostgreSQL",
+    "Azure SQL Database"
+   ],
+   "items": [
+    {
+     "text": "Move a LAMP-stack web app's database with minimal changes",
+     "answer": 0,
+     "why": "MySQL suits LAMP apps."
+    },
+    {
+     "text": "Store polygons for a mapping app in a relational database",
+     "answer": 1,
+     "why": "PostgreSQL stores geometric data."
+    },
+    {
+     "text": "New cloud app on the SQL Server engine",
+     "answer": 2,
+     "why": "Azure SQL Database is SQL Server-based."
+    },
+    {
+     "text": "Write stored procedures in PL/pgSQL",
+     "answer": 1,
+     "why": "PL/pgSQL is PostgreSQL's language."
+    }
+   ],
+   "explain": "Pick by engine and features.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp2m2-050",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "Why does Azure offer managed MySQL and PostgreSQL services? Which TWO reasons match Learn? (Select two.)",
+   "options": [
+    {
+     "text": "To remove the need for any database at all",
+     "why": "Apps still need databases."
+    },
+    {
+     "text": "To replace SQL Server in every company",
+     "why": "Learn doesn't say they replace SQL Server."
+    },
+    {
+     "text": "To avoid big application changes",
+     "why": "Correct. Without making significant changes to applications."
+    },
+    {
+     "text": "To move existing apps quickly",
+     "why": "Correct. The primary reason is to move on-premises apps to Azure quickly."
+    }
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "hint": "Think of a company that already runs these engines. What does it want from a migration?",
+   "explain": "Move quickly, change little.",
+   "origin": "lab500"
+  }
+ ]
+}

@@ -1,0 +1,1704 @@
+{
+ "module": "lp4m2",
+ "title": "Explore fundamentals of real-time analytics",
+ "questions": [
+  {
+   "id": "lp4m2-001",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A credit card company sends each customer one bill a month for all purchases. Which type of processing is this?",
+   "options": [
+    {
+     "text": "Rolling window processing",
+     "why": "Rolling windows are a streaming concept."
+    },
+    {
+     "text": "Batch processing",
+     "why": "Correct. Learn's example: one monthly bill instead of a bill per purchase is batch processing."
+    },
+    {
+     "text": "Event processing in real time",
+     "why": "Real-time event processing is streaming."
+    },
+    {
+     "text": "Stream processing",
+     "why": "Stream processing handles each event as it arrives."
+    }
+   ],
+   "answer": 1,
+   "hint": "Purchases are collected and handled together once a month.",
+   "explain": "Collect, then process together → batch.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-002",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A building system must trigger alarms and unlock doors immediately when sensors detect smoke and heat. Which processing type fits?",
+   "options": [
+    {
+     "text": "Stream processing",
+     "why": "Correct. Stream processing suits time-critical operations needing an instant response."
+    },
+    {
+     "text": "Monthly reporting",
+     "why": "Monthly reports can't react to a fire."
+    },
+    {
+     "text": "Weekly data warehouse loads",
+     "why": "Weekly loads are batch."
+    },
+    {
+     "text": "Batch processing overnight",
+     "why": "An overnight batch would be far too late."
+    }
+   ],
+   "answer": 0,
+   "hint": "Waiting even a few minutes would be dangerous.",
+   "explain": "Instant response → stream processing.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-003",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "What is the typical latency of batch processing, according to Learn?",
+   "options": [
+    {
+     "text": "Exactly one second",
+     "why": "Learn doesn't give one second for batch."
+    },
+    {
+     "text": "Several years",
+     "why": "Years isn't a processing latency."
+    },
+    {
+     "text": "A few milliseconds",
+     "why": "Milliseconds describes streaming."
+    },
+    {
+     "text": "A few hours",
+     "why": "Correct. Batch latency is typically a few hours."
+    }
+   ],
+   "answer": 3,
+   "hint": "Batch work is measured in a longer unit than streaming, but not in years.",
+   "explain": "Batch: hours. Stream: seconds or milliseconds.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-004",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Batch jobs can be scheduled for off-peak times such as overnight.",
+     "answer": true,
+     "why": "Learn lists this as an advantage."
+    },
+    {
+     "text": "Stream processing waits until a full batch of data is collected before processing.",
+     "answer": false,
+     "why": "Stream processing handles each piece of data as it arrives."
+    },
+    {
+     "text": "Stream processing is beneficial when new data is generated continually.",
+     "answer": true,
+     "why": "Learn says so."
+    }
+   ],
+   "explain": "Batch off-peak; stream processes each event; continuous data suits streaming.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-005",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Counting cars as they pass each minute, instead of parking them all and counting later, is an example of what?",
+   "options": [
+    {
+     "text": "Stream processing",
+     "why": "Correct. Counting cars as they pass in real time is Learn's streaming example."
+    },
+    {
+     "text": "Normalization",
+     "why": "Normalization is a database design process."
+    },
+    {
+     "text": "Batch processing",
+     "why": "Parking and counting later is batch."
+    },
+    {
+     "text": "Denormalization",
+     "why": "Denormalization is a schema choice."
+    }
+   ],
+   "answer": 0,
+   "hint": "Each car is counted as it passes.",
+   "explain": "Count as they pass → streaming.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-006",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Which kind of analysis does Learn say batch processing is typically used for?",
+   "options": [
+    {
+     "text": "Complex analytics",
+     "why": "Correct. Batch processing is typically used for complex analytics."
+    },
+    {
+     "text": "Simple rolling averages",
+     "why": "Rolling averages are typical streaming calculations."
+    },
+    {
+     "text": "Single-event responses",
+     "why": "Single-event responses suit streaming."
+    },
+    {
+     "text": "Instant fire alarms",
+     "why": "Instant alarms need streaming."
+    }
+   ],
+   "answer": 0,
+   "explain": "Complex analytics → batch.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-007",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A streaming job reports the average temperature over the last 30 seconds, recalculated continuously. What does this window describe?",
+   "options": [
+    {
+     "text": "A star schema date dimension",
+     "why": "Dimensions belong to warehouse schemas."
+    },
+    {
+     "text": "A monthly batch of readings",
+     "why": "Monthly batches are batch processing."
+    },
+    {
+     "text": "A rolling time window",
+     "why": "Correct. Stream processing typically works on recent data or a rolling time window."
+    },
+    {
+     "text": "The full historical dataset",
+     "why": "Streaming doesn't usually see all historical data."
+    }
+   ],
+   "answer": 2,
+   "hint": "It always covers the most recent 30 seconds and moves forward with time.",
+   "explain": "Streaming data scope → recent data / rolling windows.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-008",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each characteristic to batch or stream processing.",
+   "choices": [
+    "Batch",
+    "Stream"
+   ],
+   "items": [
+    {
+     "text": "Handles large datasets efficiently",
+     "answer": 0,
+     "why": "Batch suits large datasets."
+    },
+    {
+     "text": "Latency in seconds or milliseconds",
+     "answer": 1,
+     "why": "Streaming is near-instant."
+    },
+    {
+     "text": "Individual records or micro batches",
+     "answer": 1,
+     "why": "Streaming processes small units."
+    },
+    {
+     "text": "Can process all the data in the dataset",
+     "answer": 0,
+     "why": "Batch can see everything."
+    }
+   ],
+   "hint": "All collected data at once, or each event as it arrives?",
+   "explain": "Batch: big, complete, slower. Stream: small, recent, fast.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-009",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A nightly batch job fails because a few records contain bad dates. Which batch disadvantage does this show?",
+   "options": [
+    {
+     "text": "Batch jobs can't run during the night",
+     "why": "Running at night is a batch advantage."
+    },
+    {
+     "text": "Batch processing has millisecond latency",
+     "why": "Batch latency is typically hours."
+    },
+    {
+     "text": "Batch can't process large datasets at all",
+     "why": "Batch handles large datasets efficiently."
+    },
+    {
+     "text": "Small data errors can stop the whole job",
+     "why": "Correct. Even small data errors can prevent the whole batch job from running."
+    }
+   ],
+   "answer": 3,
+   "hint": "Batch input has to be ready and clean. What happens to the rest if a few records are bad?",
+   "explain": "Batch risk: one bad input can stop the job.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-010",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Which TWO are real-world streaming examples from Learn? (Select two.)",
+   "options": [
+    {
+     "text": "Rebalancing portfolios as prices move",
+     "why": "Correct. Real-time stock tracking and rebalancing is a streaming example."
+    },
+    {
+     "text": "A monthly credit card bill",
+     "why": "A monthly bill is batch."
+    },
+    {
+     "text": "A yearly archive of sales records",
+     "why": "A yearly archive is batch."
+    },
+    {
+     "text": "Live, location-based property tips",
+     "why": "Correct. Location-based property recommendations are streaming."
+    }
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "explain": "Stocks, gaming, location recommendations, alarms → streaming.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-011",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A team shows a running total of cars this hour on a live dashboard, and also stores results to analyze traffic over the past year. What is this approach?",
+   "options": [
+    {
+     "text": "Combining stream and batch",
+     "why": "Correct. Many solutions combine real-time dashboards with stored results for historical analysis."
+    },
+    {
+     "text": "Stream processing with no storage",
+     "why": "Results are also stored for history."
+    },
+    {
+     "text": "OLTP transaction processing",
+     "why": "OLTP records transactions; this is analytics."
+    },
+    {
+     "text": "Batch processing by itself",
+     "why": "A live dashboard needs streaming."
+    }
+   ],
+   "answer": 0,
+   "hint": "There's a live dashboard and a yearly analysis. How many kinds of processing is that?",
+   "explain": "Live + historical → combine stream and batch.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-012",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Batch processes can be triggered when a certain amount of data has arrived.",
+     "answer": true,
+     "why": "Learn lists scheduled, amount-based and event-based triggers."
+    },
+    {
+     "text": "Captured streaming data can't be stored for later batch processing.",
+     "answer": false,
+     "why": "Learn: streaming tech is often used to capture data and store it for later batch processing."
+    },
+    {
+     "text": "Stream processing is mainly used for complex analytics over all historical data.",
+     "answer": false,
+     "why": "Streaming is for simple responses, aggregates and rolling averages."
+    }
+   ],
+   "hint": "Streams can be saved for later. Deep analysis of history suits the other approach.",
+   "explain": "Batch triggers; streaming can feed batch; streaming is simple and recent.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-013",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "An architect wants one design without a separate batch layer, treating all data as a stream and replaying it to reprocess history. Which architecture is this?",
+   "options": [
+    {
+     "text": "Star schema",
+     "why": "A star schema is a warehouse design."
+    },
+    {
+     "text": "Lambda",
+     "why": "Lambda keeps both batch and stream layers."
+    },
+    {
+     "text": "Kappa",
+     "why": "Correct. Kappa eliminates the separate batch layer and replays the stream for reprocessing."
+    },
+    {
+     "text": "Medallion bronze layer",
+     "why": "Bronze is a medallion layer, not a processing architecture."
+    }
+   ],
+   "answer": 2,
+   "hint": "One design drops the batch layer and replays the stream instead.",
+   "explain": "No batch layer, replay the stream → kappa.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-014",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "order",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Put these lambda architecture steps in a sensible order.",
+   "steps": [
+    "Capture data events from a streaming source in real time",
+    "Prepare streaming data for real-time analysis, often over time windows",
+    "Periodically batch process non-streaming data into the analytical store",
+    "Present real-time and historical data with analytical tools"
+   ],
+   "hint": "New data is split into two paths, processed, and then brought back together for reports.",
+   "explain": "Capture → stream-process → batch-process → present.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-015",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each scenario to batch or stream processing.",
+   "choices": [
+    "Batch",
+    "Stream"
+   ],
+   "items": [
+    {
+     "text": "Online game offering incentives based on live player behavior",
+     "answer": 1,
+     "why": "Real-time engagement → streaming."
+    },
+    {
+     "text": "Reprocessing a full year of sales for a complex forecast",
+     "answer": 0,
+     "why": "Large dataset, complex analytics → batch."
+    },
+    {
+     "text": "Counting sensor readings per minute for a live dashboard",
+     "answer": 1,
+     "why": "Per-minute live aggregation → streaming."
+    },
+    {
+     "text": "Loading yesterday's orders into the warehouse overnight",
+     "answer": 0,
+     "why": "Scheduled off-peak load → batch."
+    }
+   ],
+   "explain": "Live and simple → stream; large and complex → batch.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-016",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Lambda and delta architectures combine batch and stream processing.",
+     "answer": true,
+     "why": "Learn names both."
+    },
+    {
+     "text": "In a lambda architecture, stream processing results may also be stored for historical analysis.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "With batch processing, results arrive as soon as each record is generated.",
+     "answer": false,
+     "why": "There's often a delay between input and results."
+    },
+    {
+     "text": "The kappa architecture keeps a separate batch layer.",
+     "answer": false,
+     "why": "Kappa eliminates the separate batch layer."
+    }
+   ],
+   "hint": "One of these architectures exists to avoid a second layer.",
+   "explain": "Lambda/delta combine; stream results can be stored; batch delays; kappa has no batch layer.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-017",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A team compares batch and streaming for a new workload. Which TWO statements are correct? (Select two.)",
+   "options": [
+    {
+     "text": "Batch input must be fully prepared before processing starts",
+     "why": "Correct. All input data must be prepared before batch processing begins."
+    },
+    {
+     "text": "Batch processing guarantees millisecond latency",
+     "why": "Batch latency is typically hours."
+    },
+    {
+     "text": "Streaming typically works with micro batches or single records",
+     "why": "Correct. Streaming handles individual records or micro batches."
+    },
+    {
+     "text": "Streaming analyzes the entire historical dataset",
+     "why": "Streaming typically sees recent data or a rolling window."
+    }
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "hint": "Batch works on a complete set. Streaming handles data in very small pieces.",
+   "explain": "Batch needs prepared input; streaming handles small units.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-018",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A retailer doesn't need real-time dashboards, but still captures clickstream events as they occur. What does Learn say is common here?",
+   "options": [
+    {
+     "text": "Store them for later batch processing",
+     "why": "Correct. Streaming tech often captures real-time data and stores it for subsequent batch processing."
+    },
+    {
+     "text": "Discard the events until a report is needed",
+     "why": "Discarding events loses data."
+    },
+    {
+     "text": "Process each event in a monthly bill",
+     "why": "Monthly bills are a batch example, not how events are captured."
+    },
+    {
+     "text": "Load the events directly into OLTP tables",
+     "why": "Clickstream analytics doesn't belong in OLTP tables."
+    }
+   ],
+   "answer": 0,
+   "explain": "Capture now, batch later.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-019",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Thousands of IoT devices send telemetry that must be ingested for stream processing. Which source service is optimized for IoT devices?",
+   "options": [
+    {
+     "text": "Azure Files",
+     "why": "Azure Files is file shares."
+    },
+    {
+     "text": "Power BI",
+     "why": "Power BI is a sink for visuals."
+    },
+    {
+     "text": "Azure SQL Managed Instance",
+     "why": "Managed Instance is a relational database."
+    },
+    {
+     "text": "Azure IoT Hub",
+     "why": "Correct. IoT Hub is like Event Hubs but optimized for IoT device data."
+    }
+   ],
+   "answer": 3,
+   "hint": "The question names the type of device. One service is built to connect them.",
+   "explain": "IoT device events → IoT Hub.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-020",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "In a stream processing architecture, where do processing results finally go?",
+   "options": [
+    {
+     "text": "Into the event that created them",
+     "why": "Events generate data; they don't receive results."
+    },
+    {
+     "text": "Back to the original sensor",
+     "why": "Results don't return to the sensor."
+    },
+    {
+     "text": "Nowhere; streams aren't stored",
+     "why": "Results can be stored or visualized."
+    },
+    {
+     "text": "To an output, also called a sink",
+     "why": "Correct. Results are written to an output (sink): a file, table, dashboard or queue."
+    }
+   ],
+   "answer": 3,
+   "hint": "Input comes from a source. What is the opposite end?",
+   "explain": "Processing results → sink.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-021",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A team wants a PaaS service to define a streaming job that ingests from a source, applies a perpetual query and writes to an output, outside Fabric. Which service fits?",
+   "options": [
+    {
+     "text": "Azure Stream Analytics",
+     "why": "Correct. Stream Analytics is a PaaS streaming service, usable standalone or in hybrid scenarios outside Fabric."
+    },
+    {
+     "text": "Azure Table Storage",
+     "why": "Table Storage is a key-value store."
+    },
+    {
+     "text": "Azure Data Lake Storage Gen2",
+     "why": "ADLS Gen2 is storage (a possible source or sink)."
+    },
+    {
+     "text": "Microsoft Purview",
+     "why": "Purview is governance."
+    }
+   ],
+   "answer": 0,
+   "explain": "PaaS streaming jobs → Azure Stream Analytics.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-022",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "A sensor signal or a social media post can be an event that generates streaming data.",
+     "answer": true,
+     "why": "Learn lists both."
+    },
+    {
+     "text": "Power BI can't receive stream processing results.",
+     "answer": false,
+     "why": "Power BI is listed as a sink for real-time visuals."
+    },
+    {
+     "text": "A database table can't act as a streaming source.",
+     "answer": false,
+     "why": "In simple cases it can be a folder or a database table."
+    }
+   ],
+   "explain": "Events, sinks and simple sources.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-023",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Which open-source data ingestion solution does Learn say is commonly used together with Apache Spark?",
+   "options": [
+    {
+     "text": "Apache Gremlin",
+     "why": "Gremlin is a graph query language."
+    },
+    {
+     "text": "Apache Avro",
+     "why": "Avro is a file format."
+    },
+    {
+     "text": "Apache Kafka",
+     "why": "Correct. Kafka is an open-source ingestion solution commonly used with Spark."
+    },
+    {
+     "text": "Apache Cassandra",
+     "why": "Cassandra is a column-family database."
+    }
+   ],
+   "answer": 2,
+   "hint": "It's another Apache project, made for streams of messages.",
+   "explain": "Kafka + Spark.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-024",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A streaming query counts sensor emissions per minute, continuously. What does Learn call a query that keeps running on event data?",
+   "options": [
+    {
+     "text": "A DDL statement",
+     "why": "DDL creates database objects."
+    },
+    {
+     "text": "A batch job",
+     "why": "Batch jobs process collected data periodically."
+    },
+    {
+     "text": "A perpetual query",
+     "why": "Correct. Event data is often processed by a perpetual query."
+    },
+    {
+     "text": "A stored procedure",
+     "why": "Stored procedures run on command."
+    }
+   ],
+   "answer": 2,
+   "explain": "Always-running query on a stream → perpetual query.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-025",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "An architect needs high-volume event ingestion where events within a partition are delivered in order, with at-least-once delivery. Which service fits?",
+   "options": [
+    {
+     "text": "Azure Event Hubs",
+     "why": "Correct. Event Hubs ingests high-volume events, ordered within a partition, with at-least-once delivery."
+    },
+    {
+     "text": "Azure Table Storage",
+     "why": "Table Storage is key-value."
+    },
+    {
+     "text": "Azure SQL Database",
+     "why": "SQL Database is relational."
+    },
+    {
+     "text": "Azure Files",
+     "why": "Azure Files is file shares."
+    }
+   ],
+   "answer": 0,
+   "hint": "Huge volumes of events, kept in order within a partition.",
+   "explain": "High-volume, ordered per partition, at-least-once → Event Hubs.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-026",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each stream processing sink to its purpose.",
+   "choices": [
+    "Azure Event Hubs",
+    "ADLS Gen2 / OneLake / Blob",
+    "Azure SQL Database / Fabric",
+    "Microsoft Power BI"
+   ],
+   "items": [
+    {
+     "text": "Queue processed data for further downstream processing",
+     "answer": 0,
+     "why": "Event Hubs can queue output."
+    },
+    {
+     "text": "Persist results as files",
+     "answer": 1,
+     "why": "Storage services persist files."
+    },
+    {
+     "text": "Persist results in tables for querying",
+     "answer": 2,
+     "why": "Databases and Fabric store tables."
+    },
+    {
+     "text": "Real-time reports and dashboards",
+     "answer": 3,
+     "why": "Power BI visualizes."
+    }
+   ],
+   "hint": "Another queue, files for later, tables to query, or a live chart?",
+   "explain": "Sinks: queues, files, tables, visuals.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-027",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each Fabric Real-Time Intelligence component to its job.",
+   "choices": [
+    "Eventstreams",
+    "Eventhouse",
+    "Real-Time Dashboards",
+    "Activator"
+   ],
+   "items": [
+    {
+     "text": "Ingest, route and transform streaming data",
+     "answer": 0,
+     "why": "That's Eventstreams."
+    },
+    {
+     "text": "Database optimized for time-series and event data, queried with KQL",
+     "answer": 1,
+     "why": "That's Eventhouse."
+    },
+    {
+     "text": "Live data visualization",
+     "answer": 2,
+     "why": "That's Real-Time Dashboards."
+    },
+    {
+     "text": "Trigger automated actions when data meets conditions",
+     "answer": 3,
+     "why": "That's Activator."
+    }
+   ],
+   "hint": "Capture events, store them, show them, or act on them?",
+   "explain": "Ingest, store/query, visualize, act.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-028",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Which TWO services does Learn list as common sources for stream processing on Azure? (Select two.)",
+   "options": [
+    {
+     "text": "Azure Event Hubs",
+     "why": "Correct. Event Hubs ingests high volumes of events."
+    },
+    {
+     "text": "Microsoft Foundry",
+     "why": "Foundry is an AI platform."
+    },
+    {
+     "text": "Azure Data Lake Storage Gen2",
+     "why": "Correct. ADLS Gen2 can also be a streaming source."
+    },
+    {
+     "text": "Azure Virtual Desktop",
+     "why": "AVD delivers desktops."
+    }
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "hint": "One receives live events. The other is storage that a stream can read new files from.",
+   "explain": "Sources: Event Hubs, IoT Hub, ADLS Gen2, Kafka.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-029",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Spark Structured Streaming runs on Apache Spark-based services such as Azure Databricks and Fabric.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Kusto Query Language (KQL) is designed for fast log and telemetry analysis.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Azure Stream Analytics runs as a feature inside Microsoft Fabric.",
+     "answer": false,
+     "why": "It's usable for standalone or hybrid streaming outside Fabric."
+    }
+   ],
+   "explain": "Spark streaming on Databricks/Fabric; KQL for telemetry; Stream Analytics outside Fabric.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-030",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "order",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Order the general stream processing architecture from start to finish.",
+   "steps": [
+    "An event generates data",
+    "The data is captured in a streaming source",
+    "A perpetual query processes the event data",
+    "Results are written to an output (sink)"
+   ],
+   "hint": "Something happens, it's captured, it's processed, and the result is delivered.",
+   "explain": "Event → source → perpetual query → sink.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-031",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A pipeline needs processed events to be picked up by another downstream query. Which sink does Learn suggest for this?",
+   "options": [
+    {
+     "text": "Power BI, to show a live chart",
+     "why": "Power BI visualizes; it doesn't queue data for queries."
+    },
+    {
+     "text": "Azure Event Hubs, as a queue",
+     "why": "Correct. Event Hubs can queue processed data for further downstream processing."
+    },
+    {
+     "text": "Azure Virtual Desktop sessions",
+     "why": "AVD delivers desktops."
+    },
+    {
+     "text": "A printed report for the next team",
+     "why": "Printed reports aren't sinks."
+    }
+   ],
+   "answer": 1,
+   "hint": "Results must wait for another process to read them. Which sink works like a line?",
+   "explain": "Chain streaming steps → queue output to Event Hubs.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-032",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each requirement to the real-time service.",
+   "choices": [
+    "Fabric Real-Time Intelligence",
+    "Spark Structured Streaming",
+    "Azure Stream Analytics"
+   ],
+   "items": [
+    {
+     "text": "Integrated Fabric tools with Eventhouse, KQL and Activator",
+     "answer": 0,
+     "why": "That's Fabric RTI."
+    },
+    {
+     "text": "Complex streaming code on Databricks the team already uses",
+     "answer": 1,
+     "why": "Spark Structured Streaming on Spark services."
+    },
+    {
+     "text": "A PaaS streaming job for a hybrid scenario outside Fabric",
+     "answer": 2,
+     "why": "Stream Analytics."
+    }
+   ],
+   "hint": "All-in-one SaaS, Spark code, or a managed PaaS engine with SQL-style queries?",
+   "explain": "Fabric RTI, Spark, or Stream Analytics.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-033",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "In advanced streaming, a queue can ensure events are processed in order and only once.",
+     "answer": true,
+     "why": "Learn describes queue-based sources with this logic."
+    },
+    {
+     "text": "Event Hubs guarantees exactly-once delivery for every event.",
+     "answer": false,
+     "why": "Event Hubs guarantees at-least-once delivery."
+    },
+    {
+     "text": "AI assistance in Fabric Real-Time Intelligence can generate KQL from natural-language questions.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Azure IoT Hub is designed for relational OLTP transactions.",
+     "answer": false,
+     "why": "IoT Hub is an ingestion service optimized for IoT device data."
+    }
+   ],
+   "hint": "Event Hubs may deliver an event more than once. Devices send telemetry, not database transactions.",
+   "explain": "Queues order events; Event Hubs is at-least-once; Copilot writes KQL; IoT Hub for devices.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-034",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A team must persist stream processing results as files for later analysis. Which TWO sinks does Learn list for this? (Select two.)",
+   "options": [
+    {
+     "text": "Microsoft OneLake",
+     "why": "Correct. OneLake can persist results as files."
+    },
+    {
+     "text": "Azure Virtual Machines",
+     "why": "VMs aren't listed as sinks."
+    },
+    {
+     "text": "Azure IoT Hub",
+     "why": "IoT Hub is an ingestion source."
+    },
+    {
+     "text": "Azure Blob Storage",
+     "why": "Correct. Blob Storage can persist results as files."
+    }
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "hint": "They need files to analyze later, so choose storage services.",
+   "explain": "File sinks: ADLS Gen2, OneLake, Blob Storage.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-035",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Which language does Learn say is used to query a Fabric Eventhouse?",
+   "options": [
+    {
+     "text": "KQL (Kusto Query Language)",
+     "why": "Correct. Eventhouse is queried using KQL."
+    },
+    {
+     "text": "PL/SQL",
+     "why": "PL/SQL is Oracle's dialect."
+    },
+    {
+     "text": "MQL (MongoDB Query Language)",
+     "why": "MQL is for MongoDB."
+    },
+    {
+     "text": "CQL (Cassandra Query Language)",
+     "why": "CQL is for Cassandra."
+    }
+   ],
+   "answer": 0,
+   "explain": "Eventhouse → KQL.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-036",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Teams across a company want one place in Fabric to discover and share streaming data sources. Which feature fits?",
+   "options": [
+    {
+     "text": "Activator",
+     "why": "Activator triggers actions."
+    },
+    {
+     "text": "The real-time hub",
+     "why": "Correct. The real-time hub is a centralized catalog for discovering and sharing streaming data."
+    },
+    {
+     "text": "Dataflows Gen2",
+     "why": "Dataflows transform data in batches."
+    },
+    {
+     "text": "OneLake shortcuts",
+     "why": "Shortcuts reference storage."
+    }
+   ],
+   "answer": 1,
+   "explain": "Catalog of streams → real-time hub.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-037",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Operations wants an automatic alert whenever a machine's live temperature passes a threshold. Which Fabric RTI feature turns insights into actions?",
+   "options": [
+    {
+     "text": "Unity Catalog",
+     "why": "Unity Catalog is Databricks governance."
+    },
+    {
+     "text": "Activator alerts",
+     "why": "Correct. Activator alerts react in real time when conditions are met."
+    },
+    {
+     "text": "The real-time hub",
+     "why": "The hub catalogs streams."
+    },
+    {
+     "text": "Fabric Warehouse",
+     "why": "Warehouse is for structured analytics."
+    }
+   ],
+   "answer": 1,
+   "hint": "A condition is met and something should happen automatically.",
+   "explain": "Real-time alerts and actions → Activator.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-038",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Fabric Real-Time Intelligence covers the pipeline from data arrival to visualization and action.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Real-Time Dashboards can be explored with natural language and Copilot.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Real-Time Intelligence requires a separate workspace outside Fabric.",
+     "answer": false,
+     "why": "It works within the same Fabric workspace."
+    }
+   ],
+   "hint": "It's part of Fabric. Check the row that places it elsewhere.",
+   "explain": "End-to-end, natural language, inside Fabric.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-039",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A plant manager wants a live screen showing machine data that anyone can understand, with the option to ask questions in plain English. Which RTI feature fits?",
+   "options": [
+    {
+     "text": "The real-time hub catalog",
+     "why": "The hub catalogs streams; it isn't the live screen."
+    },
+    {
+     "text": "Lakeflow pipelines",
+     "why": "Lakeflow is a Databricks pipeline framework."
+    },
+    {
+     "text": "Azure Data Factory",
+     "why": "ADF builds pipelines."
+    },
+    {
+     "text": "Real-Time Dashboards",
+     "why": "Correct. Real-Time Dashboards are accessible through visual tools, natural language and Copilot."
+    }
+   ],
+   "answer": 3,
+   "explain": "Live, understandable visuals → Real-Time Dashboards.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-040",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Which TWO things can RTI tools help visualize when exploring a data stream, according to Learn? (Select two.)",
+   "options": [
+    {
+     "text": "Forecast quantities",
+     "why": "Correct. They also visualize forecasting quantities."
+    },
+    {
+     "text": "VM disk page sizes",
+     "why": "Disk page sizes aren't relevant."
+    },
+    {
+     "text": "Database normalization forms",
+     "why": "Normalization isn't an RTI visualization."
+    },
+    {
+     "text": "Anomalies",
+     "why": "Correct. RTI tools visualize data patterns and anomalies."
+    }
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "hint": "One is something unusual; the other is a prediction.",
+   "explain": "RTI explores patterns, anomalies and forecasts.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-041",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "order",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Order the Fabric Real-Time Intelligence workflow Learn describes.",
+   "steps": [
+    "Choose a data stream from your organization or sources",
+    "Explore the data and visualize patterns and anomalies",
+    "Share insights on Real-Time Dashboards",
+    "Set up Activator alerts to react in real time"
+   ],
+   "hint": "You need to find or connect the stream before you can process, store and act on it.",
+   "explain": "Choose → explore → dashboard → act.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-042",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each Real-Time Intelligence feature to its purpose.",
+   "choices": [
+    "Real-time hub",
+    "Real-Time Dashboards",
+    "Activator"
+   ],
+   "items": [
+    {
+     "text": "Single place to discover and share streaming data",
+     "answer": 0,
+     "why": "The hub is a centralized catalog."
+    },
+    {
+     "text": "Visual, natural-language exploration of live data",
+     "answer": 1,
+     "why": "Dashboards with Copilot."
+    },
+    {
+     "text": "React automatically when a condition is met",
+     "answer": 2,
+     "why": "Activator alerts."
+    }
+   ],
+   "hint": "Find streams, see them, or react to them?",
+   "explain": "Discover, visualize, act.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-043",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "Two teams each build their own copies of the same stream because they don't know the other exists. Which RTI feature addresses this?",
+   "options": [
+    {
+     "text": "The real-time hub, a shared catalog",
+     "why": "Correct. The hub catalogs data sources so streaming data can be discovered and shared across teams."
+    },
+    {
+     "text": "A nightly batch export of each stream",
+     "why": "Batch exports duplicate data."
+    },
+    {
+     "text": "A second Fabric tenant for one team",
+     "why": "Another tenant makes sharing harder."
+    },
+    {
+     "text": "More Activator alerts for each team",
+     "why": "Alerts don't make streams discoverable."
+    }
+   ],
+   "answer": 0,
+   "hint": "The teams can't see what already exists. What would help them discover it?",
+   "explain": "Discover and share → real-time hub.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-044",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "The real-time hub supports sharing streaming data across different teams and domains.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Activator is used to catalog data sources.",
+     "answer": false,
+     "why": "Activator sets up alerts and actions; the hub catalogs."
+    },
+    {
+     "text": "RTI tools can help with forecasting.",
+     "answer": true,
+     "why": "Learn mentions forecasting quantities."
+    }
+   ],
+   "explain": "Hub shares; Activator acts; forecasts are possible.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-045",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A team already uses Spark for batch processing and wants to add real-time stream processing with the same skills. What does Learn suggest?",
+   "options": [
+    {
+     "text": "Spark Structured Streaming",
+     "why": "Correct. Structured Streaming is a good choice when you already use Spark and want to extend to streams."
+    },
+    {
+     "text": "Azure Files shares (SMB)",
+     "why": "Azure Files is file shares."
+    },
+    {
+     "text": "Azure Table Storage",
+     "why": "Table Storage is a key-value store."
+    },
+    {
+     "text": "Power BI Desktop reports",
+     "why": "Power BI Desktop builds reports."
+    }
+   ],
+   "answer": 0,
+   "hint": "They want to keep their Spark skills and add streaming.",
+   "explain": "Already on Spark + streaming → Structured Streaming.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-046",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Which two Azure services does Learn list for running Apache Spark?",
+   "options": [
+    {
+     "text": "Azure Files and Azure Tables",
+     "why": "Files and Tables are storage services."
+    },
+    {
+     "text": "Microsoft Fabric and Azure Databricks",
+     "why": "Correct. Learn lists Microsoft Fabric and Azure Databricks."
+    },
+    {
+     "text": "Power BI and Excel",
+     "why": "Power BI and Excel are analysis tools."
+    },
+    {
+     "text": "Azure DNS and Azure Monitor",
+     "why": "DNS and Monitor aren't Spark services."
+    }
+   ],
+   "answer": 1,
+   "hint": "Look for two analytics platforms, not storage, network or office tools.",
+   "explain": "Spark on Azure → Fabric and Databricks.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-047",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Spark splits work across many machines in a cluster to run in parallel.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Spark can handle both batch and stream processing.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Spark code can be written in SQL but not in Python.",
+     "answer": false,
+     "why": "Spark supports Python, Scala, Java, R and SQL."
+    }
+   ],
+   "hint": "Spark supports several languages, and it's known for spreading work over a cluster.",
+   "explain": "Cluster-parallel, batch and stream, many languages.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-048",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "In Spark Structured Streaming, incoming events are read into a structure that keeps filling as new data arrives. What is it?",
+   "options": [
+    {
+     "text": "A page blob",
+     "why": "Page blobs store VM disks."
+    },
+    {
+     "text": "A dataframe",
+     "why": "Correct. Spark reads incoming data into a dataframe that continuously fills with new rows."
+    },
+    {
+     "text": "A star schema",
+     "why": "Star schemas are warehouse designs."
+    },
+    {
+     "text": "A stored procedure",
+     "why": "Stored procedures are database code."
+    }
+   ],
+   "answer": 1,
+   "hint": "It's Spark's table-like structure for data.",
+   "explain": "Streaming data → continuously growing dataframe.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-049",
+   "unit": "U05",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A streaming job writes to a Delta table, and a nightly batch report reads the same table. Which Delta Lake benefit makes this work?",
+   "options": [
+    {
+     "text": "Unified batch and streaming",
+     "why": "Correct. The same Delta table can be a streaming sink and a batch source."
+    },
+    {
+     "text": "Row-level encryption for each row",
+     "why": "Learn lists reliability, schema enforcement and unified batch/streaming."
+    },
+    {
+     "text": "Automatic conversion to XML",
+     "why": "Delta doesn't convert to XML."
+    },
+    {
+     "text": "Graph traversal of the rows",
+     "why": "Graph traversal isn't a Delta feature."
+    }
+   ],
+   "answer": 0,
+   "explain": "One table for live and historical → unified batch and streaming.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-050",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Which TWO Delta Lake benefits does Learn list? (Select two.)",
+   "options": [
+    {
+     "text": "Failed writes don't corrupt data",
+     "why": "Correct. Reliability: tracked changes mean partial or failed writes don't corrupt data."
+    },
+    {
+     "text": "Data must match a defined schema to be accepted",
+     "why": "Correct. Schema enforcement prevents incompatible records."
+    },
+    {
+     "text": "Delta replaces the need for any storage",
+     "why": "Delta is a storage format on the lake."
+    },
+    {
+     "text": "Delta stores data as a graph",
+     "why": "Delta stores tables on Parquet files."
+    }
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "hint": "One benefit is about jobs that stop halfway, the other is about structure.",
+   "explain": "Delta: reliability, schema enforcement, unified batch + streaming.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-051",
+   "unit": "U05",
+   "pool": "mock",
+   "type": "order",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Order the steps of processing a stream with Spark Structured Streaming.",
+   "steps": [
+    "Connect to a streaming source such as Event Hubs",
+    "Read incoming data into a dataframe",
+    "Write a query, such as events per minute",
+    "Write the results to a sink"
+   ],
+   "explain": "Source → dataframe → query → sink.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-052",
+   "unit": "U05",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A plain data lake lets bad records with the wrong columns slip in and breaks reports. Which Delta Lake feature prevents this?",
+   "options": [
+    {
+     "text": "Hierarchical namespace",
+     "why": "The hierarchical namespace organizes folders; it doesn't validate records."
+    },
+    {
+     "text": "Lifecycle management",
+     "why": "Lifecycle management tiers blobs."
+    },
+    {
+     "text": "Archive tier",
+     "why": "Archive is a storage tier."
+    },
+    {
+     "text": "Schema enforcement",
+     "why": "Correct. Schema enforcement requires data to match a defined structure before it's accepted."
+    }
+   ],
+   "answer": 3,
+   "explain": "Reject incompatible records → schema enforcement.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-053",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "By default, a plain data lake guarantees that data is complete and correctly structured.",
+     "answer": false,
+     "why": "By default it's just files; Delta Lake adds those guarantees."
+    },
+    {
+     "text": "Spark runtimes in Fabric and Databricks include built-in Delta Lake support.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Delta Lake with Spark Structured Streaming gives one consistent store for real-time and historical analysis.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Structured Streaming waits for all data to arrive before any query runs.",
+     "answer": false,
+     "why": "It treats the stream like a table that keeps growing as data arrives."
+    }
+   ],
+   "hint": "Plain files give no guarantees. Streaming queries don't wait for an end.",
+   "explain": "Delta adds guarantees; built in to Fabric and Databricks; one store; growing table.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-054",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each statement to Spark Structured Streaming or Delta Lake.",
+   "choices": [
+    "Spark Structured Streaming",
+    "Delta Lake"
+   ],
+   "items": [
+    {
+     "text": "A library built into Spark for working with streaming data",
+     "answer": 0,
+     "why": "Structured Streaming is the Spark library."
+    },
+    {
+     "text": "An open-source storage format that makes the lake behave more like a database",
+     "answer": 1,
+     "why": "Delta Lake adds database-like guarantees."
+    },
+    {
+     "text": "Reads events into a continuously growing dataframe",
+     "answer": 0,
+     "why": "Structured Streaming uses dataframes."
+    },
+    {
+     "text": "Tracks changes so failed writes don't corrupt data",
+     "answer": 1,
+     "why": "Delta's reliability benefit."
+    }
+   ],
+   "hint": "One processes events as they arrive. The other is how tables are stored.",
+   "explain": "Structured Streaming processes; Delta Lake stores reliably.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp4m2-055",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "An architect wants one design for real-time ingestion and historical analysis in Databricks. Which TWO choices match Learn? (Select two.)",
+   "options": [
+    {
+     "text": "A separate CSV store for history",
+     "why": "Separate stores are what Delta helps avoid."
+    },
+    {
+     "text": "Azure Files shares for live events",
+     "why": "Azure Files isn't a streaming sink in this design."
+    },
+    {
+     "text": "Delta tables as sink and batch source",
+     "why": "Correct. Delta tables serve both streaming and batch."
+    },
+    {
+     "text": "Structured Streaming for the stream",
+     "why": "Correct. Structured Streaming processes the live data."
+    }
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "hint": "One choice processes live events. The other stores data so both live and historical queries can use it.",
+   "explain": "Structured Streaming + Delta = one consistent store.",
+   "origin": "lab500"
+  }
+ ]
+}

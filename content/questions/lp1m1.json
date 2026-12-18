@@ -1,0 +1,2694 @@
+{
+ "module": "lp1m1",
+ "title": "Explore core data concepts",
+ "questions": [
+  {
+   "id": "lp1m1-001",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A company stores customer records in a table where every row has the same columns: CustomerID, Name, Email and Phone. What kind of data is this?",
+   "options": [
+    {
+     "text": "Structured data",
+     "why": "Correct. Structured data adheres to a fixed schema; tabular rows and columns are the most common form."
+    },
+    {
+     "text": "Unstructured data",
+     "why": "Unstructured data has no specific structure, like images or audio."
+    },
+    {
+     "text": "Semi-structured data",
+     "why": "Semi-structured data allows fields to vary between records. Here every row has the same columns."
+    },
+    {
+     "text": "Vector data",
+     "why": "Vector data is a numerical representation of content used by AI."
+    }
+   ],
+   "answer": 0,
+   "hint": "Every row has exactly the same columns. Is the schema fixed or flexible?",
+   "explain": "Fixed schema + rows and columns = structured data.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-002",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A support team keeps recordings of phone calls and photos of damaged products. What kind of data is this?",
+   "options": [
+    {
+     "text": "Semi-structured data",
+     "why": "Semi-structured data has some structure, like JSON fields."
+    },
+    {
+     "text": "Structured data",
+     "why": "Structured data follows a fixed tabular schema."
+    },
+    {
+     "text": "Unstructured data",
+     "why": "Correct. Audio, images, video and documents are examples of unstructured data."
+    },
+    {
+     "text": "Relational data",
+     "why": "Relational data is structured data in related tables."
+    }
+   ],
+   "answer": 2,
+   "hint": "Recordings and photos have no fields or columns you could query.",
+   "explain": "Documents, images, audio, video and binary files are unstructured.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-003",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Most customers in an app have one email address, some have several, and some have none. The data is stored as JSON documents. What kind of data is this?",
+   "options": [
+    {
+     "text": "Semi-structured data",
+     "why": "Correct. Learn uses this exact example: some structure, but variation between entity instances."
+    },
+    {
+     "text": "Unstructured data",
+     "why": "The data has structure (fields), so it isn't unstructured."
+    },
+    {
+     "text": "Fixed-width text data",
+     "why": "Fixed-width is a text file layout, not a data category."
+    },
+    {
+     "text": "Structured relational data",
+     "why": "Structured data needs the same fields for every record."
+    }
+   ],
+   "answer": 0,
+   "hint": "There is some structure, but the fields vary from one customer to the next.",
+   "explain": "Some structure, with variation between records → semi-structured.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-004",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Structured data adheres to a fixed schema.",
+     "answer": true,
+     "why": "That's Learn's definition."
+    },
+    {
+     "text": "Semi-structured data can't be represented in JSON.",
+     "answer": false,
+     "why": "Learn says JSON is just one of many ways."
+    },
+    {
+     "text": "An attribute is a characteristic of an entity, such as a customer's address.",
+     "answer": true,
+     "why": "Entities have one or more attributes."
+    }
+   ],
+   "hint": "JSON is the classic example of data with a flexible structure. An attribute describes an entity.",
+   "explain": "Fixed schema, flexible JSON, entities and attributes.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-005",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A developer stores customers and products in database tables that reference one another by key values. Which model does Learn say this is?",
+   "options": [
+    {
+     "text": "A relational model with keys",
+     "why": "Correct. Structured data is often stored in tables that reference one another with keys in a relational model."
+    },
+    {
+     "text": "A shared network file store",
+     "why": "A file store holds files rather than related tables."
+    },
+    {
+     "text": "A vector index for search",
+     "why": "Vector indexes support similarity search for AI."
+    },
+    {
+     "text": "A graph model of linked nodes",
+     "why": "Graph databases store nodes and relationships, not tables with keys."
+    }
+   ],
+   "answer": 0,
+   "hint": "Tables that refer to each other by matching values: which classic model works like that?",
+   "explain": "Tables linked by key values → relational model.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-006",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "An AI search app needs to find product descriptions that mean the same thing as a user's question, even with different words. Which kind of data does Learn say supports this?",
+   "options": [
+    {
+     "text": "XML documents with tags",
+     "why": "XML is a markup format for structured data."
+    },
+    {
+     "text": "Vector data (embeddings)",
+     "why": "Correct. Vector data is a numerical representation of content that AI apps use to find semantically similar content."
+    },
+    {
+     "text": "Delimited text files (CSV)",
+     "why": "CSV files store structured rows; they don't capture meaning."
+    },
+    {
+     "text": "Fixed-width text records",
+     "why": "Fixed-width is a text layout."
+    }
+   ],
+   "answer": 1,
+   "explain": "Semantic similarity in AI apps → vector data (embeddings).",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-007",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each example to its type of data.",
+   "choices": [
+    "Structured",
+    "Semi-structured",
+    "Unstructured"
+   ],
+   "items": [
+    {
+     "text": "A sales table where every row has OrderID, Date and Amount",
+     "answer": 0,
+     "why": "Same fields for every row: structured."
+    },
+    {
+     "text": "Customer JSON documents where some have a 'unit' field and others don't",
+     "answer": 1,
+     "why": "Fields vary between records: semi-structured."
+    },
+    {
+     "text": "MP4 training videos",
+     "answer": 2,
+     "why": "Video has no specific structure: unstructured."
+    },
+    {
+     "text": "Scanned PDF contracts",
+     "answer": 2,
+     "why": "Documents are unstructured data."
+    }
+   ],
+   "explain": "Fixed schema → structured; varying fields → semi-structured; media and documents → unstructured.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-008",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A data team describes a 'Customer' entity. Which item is an attribute of that entity?",
+   "options": [
+    {
+     "text": "The database server's host name",
+     "why": "The server name describes infrastructure, not the customer."
+    },
+    {
+     "text": "The customer's phone number",
+     "why": "Correct. Attributes are characteristics of an entity, such as name, address and phone number."
+    },
+    {
+     "text": "The nightly backup schedule",
+     "why": "A backup schedule is an operational setting."
+    },
+    {
+     "text": "The data center's Azure region",
+     "why": "A region describes where data is hosted."
+    }
+   ],
+   "answer": 1,
+   "hint": "An entity is the thing being described. Which option is a fact about the customer, not about the system?",
+   "explain": "Entity = thing (customer); attribute = characteristic (phone number).",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-009",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A manager asks which TWO items Learn lists as examples of unstructured data. (Select two.)",
+   "options": [
+    {
+     "text": "Images",
+     "why": "Correct. Images are listed as unstructured data."
+    },
+    {
+     "text": "A table of product prices",
+     "why": "A table with fixed columns is structured."
+    },
+    {
+     "text": "Audio files",
+     "why": "Correct. Audio is listed as unstructured data."
+    },
+    {
+     "text": "JSON order documents",
+     "why": "JSON documents are semi-structured."
+    }
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explain": "Unstructured: documents, images, audio, video and binary files.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-010",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A company records sales transactions, product details and scanned invoices so it can analyze them later. According to Learn, what are the two broad categories of data store it could use?",
+   "options": [
+    {
+     "text": "Tables and stored views",
+     "why": "Tables and views are database objects."
+    },
+    {
+     "text": "File stores and databases",
+     "why": "Correct. Learn: the two broad categories of data store are file stores and databases."
+    },
+    {
+     "text": "Vector and graph indexes",
+     "why": "Vector and graph indexes help searches; they aren't the two categories of data store."
+    },
+    {
+     "text": "Hot and cool access tiers",
+     "why": "Hot and cool are blob access tiers."
+    }
+   ],
+   "answer": 1,
+   "hint": "Think of two broad ways to keep data: as documents on disk, or in a managed system for records.",
+   "explain": "Data stores: file stores and databases.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-011",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Semi-structured data allows variation in fields between entity instances.",
+     "answer": true,
+     "why": "That's the defining feature of semi-structured data."
+    },
+    {
+     "text": "Binary files are an example of structured data.",
+     "answer": false,
+     "why": "Binary files are listed as unstructured data."
+    },
+    {
+     "text": "AI applications use vector data to find semantically similar content.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Structured data is most commonly represented as nested JSON documents.",
+     "answer": false,
+     "why": "Learn: structured data is most commonly tabular, rows and columns."
+    }
+   ],
+   "explain": "Variation → semi-structured; binary → unstructured; vectors → semantic similarity.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-012",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "An architect says, “Our product catalog is structured because it's in JSON.” Some products have sizes, others have voltage ratings, and some have neither. What's the best correction?",
+   "options": [
+    {
+     "text": "JSON is unstructured by definition",
+     "why": "JSON has structure, so it isn't unstructured."
+    },
+    {
+     "text": "It's vector data, as it's machine-readable",
+     "why": "Vector data is a numerical representation of content."
+    },
+    {
+     "text": "It's structured, as every record is JSON",
+     "why": "A shared format doesn't mean a fixed schema."
+    },
+    {
+     "text": "Fields vary per product, so it's semi-structured",
+     "why": "Correct. Varying fields between instances is semi-structured data; JSON is a common format for it."
+    }
+   ],
+   "answer": 3,
+   "hint": "Compare the records with each other. Does the file type alone decide the category?",
+   "explain": "The format doesn't decide the category; whether fields are fixed or vary does.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-013",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each storage need to the data concept it relies on.",
+   "choices": [
+    "Entity",
+    "Attribute",
+    "Embedding",
+    "Key value"
+   ],
+   "items": [
+    {
+     "text": "A 'Product' thing the business tracks",
+     "answer": 0,
+     "why": "Entities are things important to the organization."
+    },
+    {
+     "text": "A product's colour or price",
+     "answer": 1,
+     "why": "Attributes are characteristics of an entity."
+    },
+    {
+     "text": "Numbers that represent the meaning of a product description",
+     "answer": 2,
+     "why": "Embeddings are numerical representations of content."
+    },
+    {
+     "text": "A CustomerID used by an Order table to point at a customer",
+     "answer": 3,
+     "why": "Tables reference one another by key values."
+    }
+   ],
+   "hint": "The thing itself, a fact about it, a numeric representation for AI, or a value that links tables?",
+   "explain": "Entities have attributes; tables link by keys; embeddings capture meaning as numbers.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-014",
+   "unit": "U02",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A retailer wants to keep photos, a customer table and JSON clickstream events. Which statement fits Learn's descriptions?",
+   "options": [
+    {
+     "text": "All three are structured, as they're digital",
+     "why": "Being digital doesn't make data structured."
+    },
+    {
+     "text": "All three are unstructured, as formats differ",
+     "why": "The table has a fixed schema, so it's structured."
+    },
+    {
+     "text": "Unstructured, structured, semi-structured",
+     "why": "Correct. Each matches Learn's definitions."
+    },
+    {
+     "text": "Photos are semi-structured, as files have names",
+     "why": "A file name doesn't give the image content a structure."
+    }
+   ],
+   "answer": 2,
+   "hint": "Take the three items in order and ask how much structure each one has.",
+   "explain": "Classify by structure, not by being digital or by file names.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-015",
+   "unit": "U02",
+   "pool": "mock",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A team is deciding how to classify data. Which TWO statements match Learn? (Select two.)",
+   "options": [
+    {
+     "text": "Semi-structured data allows some variation",
+     "why": "Correct. Semi-structured data has some structure but allows variation."
+    },
+    {
+     "text": "Vector data is a type of relational table",
+     "why": "Vector data is a numerical representation, not a relational table."
+    },
+    {
+     "text": "Unstructured data is stored as JSON documents",
+     "why": "Unstructured data has no specific structure; JSON is semi-structured."
+    },
+    {
+     "text": "Structured data has the same fields per record",
+     "why": "Correct. A fixed schema means all data has the same fields."
+    }
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "explain": "Fixed fields → structured; some variation → semi-structured.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-016",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A team needs to share customer data with many different applications in a simple, human-readable format. Which format does Learn describe as a good choice?",
+   "options": [
+    {
+     "text": "Delimited text such as CSV",
+     "why": "Correct. Delimited text is good for structured data accessed by a wide range of applications in a human-readable format."
+    },
+    {
+     "text": "A raw binary BLOB",
+     "why": "Raw binary must be interpreted by an application."
+    },
+    {
+     "text": "Avro binary row blocks",
+     "why": "Avro stores data as binary blocks, not human-readable text."
+    },
+    {
+     "text": "Parquet columnar files",
+     "why": "Parquet is a columnar binary format optimized for analytics."
+    }
+   ],
+   "answer": 0,
+   "explain": "Human-readable + widely supported → CSV and other delimited text.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-017",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A data lake stores huge sales tables, and analysts usually read just a few columns. Which columnar format does Learn describe for this?",
+   "options": [
+    {
+     "text": "XML",
+     "why": "XML is a verbose text format."
+    },
+    {
+     "text": "Parquet",
+     "why": "Correct. Parquet is a columnar format widely used in data lakes and lakehouses."
+    },
+    {
+     "text": "Delimited CSV",
+     "why": "CSV is row-oriented text."
+    },
+    {
+     "text": "Avro",
+     "why": "Avro is row-based."
+    }
+   ],
+   "answer": 1,
+   "hint": "Analysts read a few columns from huge tables. Which format keeps each column's values together?",
+   "explain": "Columnar, analytics in lakes → Parquet.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-018",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "An app stores product photos and training videos as files. What do data professionals often call these files?",
+   "options": [
+    {
+     "text": "Delimited (CSV) text files",
+     "why": "Delimited files are text with separators."
+    },
+    {
+     "text": "BLOBs (Binary Large Objects)",
+     "why": "Correct. Raw binary data such as images, video and audio is often called a BLOB."
+    },
+    {
+     "text": "NoSQL column families",
+     "why": "Column families are a type of NoSQL database."
+    },
+    {
+     "text": "Semantic (OLAP) models",
+     "why": "Semantic models are analytical models."
+    }
+   ],
+   "answer": 1,
+   "hint": "To the storage system, these files are just large streams of ones and zeros.",
+   "explain": "Images, video, audio → BLOBs.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-019",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "XML has largely been superseded by the less verbose JSON format.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Avro is a columnar file format.",
+     "answer": false,
+     "why": "Avro is row-based. Parquet is columnar."
+    },
+    {
+     "text": "In JSON, collections are enclosed in angle brackets.",
+     "answer": false,
+     "why": "Collections use square brackets [..]; angle brackets are XML tags."
+    }
+   ],
+   "hint": "JSON uses curly braces and square brackets. One of the Apache formats is row-based; check which.",
+   "explain": "XML → JSON; Avro row-based; JSON uses [ ] for collections.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-020",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A developer needs a format for customer data where each customer can have one or more contact methods nested inside. Which format does Learn describe as flexible for this?",
+   "options": [
+    {
+     "text": "TSV",
+     "why": "TSV is flat delimited text."
+    },
+    {
+     "text": "JSON",
+     "why": "Correct. JSON uses a hierarchical document schema; attributes can be objects or collections."
+    },
+    {
+     "text": "A BLOB",
+     "why": "A BLOB is raw binary, not a structured document."
+    },
+    {
+     "text": "Fixed-width text",
+     "why": "Fixed-width text gives each field a set number of characters, with no nesting."
+    }
+   ],
+   "answer": 1,
+   "hint": "Nested, repeating details don't fit into flat rows. Which format is hierarchical and easy to read?",
+   "explain": "Nested objects and collections → JSON.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-021",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A lakehouse team wants ACID transactions and data versioning on files in its data lake. Which format adds this on top of Parquet?",
+   "options": [
+    {
+     "text": "Avro",
+     "why": "Avro is a row-based format without a transaction log."
+    },
+    {
+     "text": "Delta Lake",
+     "why": "Correct. Delta Lake builds on Parquet by adding a transaction log for ACID, versioning and reliable updates."
+    },
+    {
+     "text": "CSV with headers",
+     "why": "CSV has no transaction support."
+    },
+    {
+     "text": "XML files",
+     "why": "XML is a markup format."
+    }
+   ],
+   "answer": 1,
+   "hint": "The team already has Parquet files. Which format adds a transaction log on top of them?",
+   "explain": "Parquet + transaction log = Delta Lake.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-022",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A streaming system wants to minimize storage and network bandwidth. Each file should carry a header describing its structure, with the data stored as binary blocks. Which format fits?",
+   "options": [
+    {
+     "text": "XML",
+     "why": "XML is verbose text, the opposite of minimal bandwidth."
+    },
+    {
+     "text": "CSV",
+     "why": "CSV is plain text; it doesn't store binary record blocks with a schema header."
+    },
+    {
+     "text": "Parquet",
+     "why": "Parquet is columnar with row groups; it doesn't use a JSON header."
+    },
+    {
+     "text": "Avro",
+     "why": "Correct. Avro has a JSON header describing the data, stores binary blocks of records, and is good for compression and minimizing bandwidth."
+    }
+   ],
+   "answer": 3,
+   "hint": "Binary blocks plus a header that describes the structure: this is the row-based Apache format.",
+   "explain": "Row-based, JSON header, binary blocks, low bandwidth → Avro.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-023",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each file format to its description.",
+   "choices": [
+    "Parquet",
+    "Avro",
+    "Delta Lake",
+    "CSV"
+   ],
+   "items": [
+    {
+     "text": "Columnar format with row groups and chunk metadata",
+     "answer": 0,
+     "why": "Parquet is columnar with row groups."
+    },
+    {
+     "text": "Row-based format with a JSON header and binary data",
+     "answer": 1,
+     "why": "Avro stores a JSON header and binary blocks."
+    },
+    {
+     "text": "Parquet plus a transaction log",
+     "answer": 2,
+     "why": "Delta Lake adds a transaction log for ACID and versioning."
+    },
+    {
+     "text": "Fields separated by commas, rows by new lines",
+     "answer": 3,
+     "why": "CSV is comma-separated values."
+    }
+   ],
+   "explain": "Parquet columnar; Avro row-based; Delta adds a log; CSV is delimited text.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-024",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "An architect is choosing a file format. Which TWO factors does Learn say affect the choice? (Select two.)",
+   "options": [
+    {
+     "text": "The number of people in the IT team",
+     "why": "Team size isn't a listed factor."
+    },
+    {
+     "text": "The type of data being stored",
+     "why": "Correct. Structured, semi-structured or unstructured data affects the format."
+    },
+    {
+     "text": "Human-readable vs optimized files",
+     "why": "Correct. Human readability vs efficient storage and processing is a listed factor."
+    },
+    {
+     "text": "The color scheme of the reporting tool",
+     "why": "Report colors don't affect file format."
+    }
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "hint": "Think about what you're storing, and whether people or programs will read the file.",
+   "explain": "Factors: data type, apps that read/write it, human-readable vs optimized.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-025",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A legacy partner system sends customer data with tags in angle brackets, like `<Customer name=\"Joe\">`. Which format is this?",
+   "options": [
+    {
+     "text": "XML",
+     "why": "Correct. XML uses tags enclosed in angle brackets to define elements and attributes."
+    },
+    {
+     "text": "Avro",
+     "why": "Avro stores binary data with a JSON header."
+    },
+    {
+     "text": "Parquet",
+     "why": "Parquet is a binary columnar format."
+    },
+    {
+     "text": "JSON",
+     "why": "JSON uses braces and square brackets."
+    }
+   ],
+   "answer": 0,
+   "explain": "Angle-bracket tags → XML.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-026",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "Why can an application read just a few columns from a large Parquet file quickly?",
+   "options": [
+    {
+     "text": "It keeps all of the data in one JSON header",
+     "why": "A JSON header describing the data is an Avro feature."
+    },
+    {
+     "text": "It converts the data to XML when queried",
+     "why": "Parquet doesn't convert to XML."
+    },
+    {
+     "text": "Metadata points apps to the right chunks",
+     "why": "Correct. Parquet stores column data together in row groups, and metadata helps apps find the right chunk and columns."
+    },
+    {
+     "text": "It stores every row as a separate text line",
+     "why": "Row-per-line text is CSV, not Parquet."
+    }
+   ],
+   "answer": 2,
+   "hint": "Parquet files carry information about where each column's values are stored.",
+   "explain": "Parquet: columnar row groups + metadata = efficient column reads.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-027",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Fixed-width data allocates a fixed number of characters to each field.",
+     "answer": true,
+     "why": "Learn lists fixed-width as a delimited-text style format."
+    },
+    {
+     "text": "Delta Lake is a proprietary format that replaces Parquet files with a database.",
+     "answer": false,
+     "why": "Delta Lake is open source and builds on Parquet files with a transaction log."
+    },
+    {
+     "text": "Human-readable formats are typically optimized for storage space and processing.",
+     "answer": false,
+     "why": "Learn says they're typically not optimized; optimized formats were developed for that."
+    },
+    {
+     "text": "Parquet supports efficient compression and encoding schemes.",
+     "answer": true,
+     "why": "Learn says so."
+    }
+   ],
+   "hint": "Readable by people and efficient for machines are usually opposite goals. Delta Lake builds on Parquet.",
+   "explain": "Fixed-width text; Delta is open source on Parquet; readable ≠ optimized; Parquet compresses well.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-028",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each scenario to the best format from Learn.",
+   "choices": [
+    "CSV",
+    "JSON",
+    "Parquet",
+    "Avro",
+    "Delta Lake"
+   ],
+   "items": [
+    {
+     "text": "Export a simple list of customers for a spreadsheet user",
+     "answer": 0,
+     "why": "Human-readable delimited text."
+    },
+    {
+     "text": "Store API responses with nested, varying attributes",
+     "answer": 1,
+     "why": "JSON handles hierarchical, semi-structured data."
+    },
+    {
+     "text": "Analytics tables in a data lake read by column",
+     "answer": 2,
+     "why": "Parquet is columnar for lakes and lakehouses."
+    },
+    {
+     "text": "Compact row records with a schema header for messaging",
+     "answer": 3,
+     "why": "Avro: row-based, JSON header, low bandwidth."
+    },
+    {
+     "text": "Lake tables that need versioning and reliable updates",
+     "answer": 4,
+     "why": "Delta Lake adds ACID transactions and versioning."
+    }
+   ],
+   "explain": "Pick by readability, structure, access pattern and the need for transactions.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-029",
+   "unit": "U03",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A data team's lake tables keep getting corrupted when two jobs update the same Parquet files at once. Which change from this unit addresses this?",
+   "options": [
+    {
+     "text": "Rename every file with a .blob extension",
+     "why": "A file extension doesn't add transactions."
+    },
+    {
+     "text": "Store the tables in Delta Lake format with its log",
+     "why": "Correct. Delta Lake adds a transaction log to Parquet, enabling ACID transactions and reliable updates."
+    },
+    {
+     "text": "Switch the tables to fixed-width text files",
+     "why": "Fixed-width text has no transaction support."
+    },
+    {
+     "text": "Convert all of the Parquet files to XML",
+     "why": "XML has no transaction support."
+    }
+   ],
+   "answer": 1,
+   "explain": "Reliable concurrent updates on a lake → Delta Lake's transaction log.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-030",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A lakehouse architect compares Parquet and Avro. Which TWO statements are correct? (Select two.)",
+   "options": [
+    {
+     "text": "Both are Apache projects",
+     "why": "Correct. Learn describes both as Apache projects."
+    },
+    {
+     "text": "Parquet is columnar and Avro is row-based",
+     "why": "Correct. Parquet is columnar; Avro is row-based."
+    },
+    {
+     "text": "Avro stores data as human-readable CSV",
+     "why": "Avro stores data as binary blocks."
+    },
+    {
+     "text": "Parquet stores its schema in a JSON header",
+     "why": "A JSON header is Avro's approach; Parquet uses metadata in the file."
+    }
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "hint": "One format is arranged for reading columns, the other for writing records. Which foundation maintains them?",
+   "explain": "Both Apache; Parquet columnar; Avro row-based with a JSON header.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-031",
+   "unit": "U03",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A data engineer receives files where tabs separate the fields. What does Learn call this format?",
+   "options": [
+    {
+     "text": "Fixed-width data",
+     "why": "Fixed-width allocates a fixed number of characters per field."
+    },
+    {
+     "text": "Tab-separated values (TSV)",
+     "why": "Correct. TSV uses tabs to separate fields."
+    },
+    {
+     "text": "Avro",
+     "why": "Avro is binary with a JSON header."
+    },
+    {
+     "text": "Comma-separated (CSV)",
+     "why": "CSV uses commas."
+    }
+   ],
+   "answer": 1,
+   "hint": "The name of the format comes from the character that separates the fields.",
+   "explain": "Tabs → TSV; commas → CSV; fixed character counts → fixed-width.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-032",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "An app stores each user session as a unique session ID plus a value that can be in any format. Which type of non-relational database is this?",
+   "options": [
+    {
+     "text": "Relational",
+     "why": "Relational databases use tables with a fixed schema."
+    },
+    {
+     "text": "Column family",
+     "why": "Column family databases group columns into families."
+    },
+    {
+     "text": "Key-value",
+     "why": "Correct. Each record is a unique key and an associated value in any format."
+    },
+    {
+     "text": "Graph",
+     "why": "Graph databases store nodes and links."
+    }
+   ],
+   "answer": 2,
+   "hint": "A unique ID and a value in any format: the database doesn't look inside the value.",
+   "explain": "Unique key + any value → key-value database.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-033",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A social app stores people as nodes with links that show who follows whom. Which database type fits?",
+   "options": [
+    {
+     "text": "Column family database",
+     "why": "Column families group related columns."
+    },
+    {
+     "text": "Key-value database",
+     "why": "Key-value stores a key and a value, with no relationships."
+    },
+    {
+     "text": "Graph database",
+     "why": "Correct. Graph databases store entities as nodes with links defining relationships."
+    },
+    {
+     "text": "Delimited file",
+     "why": "A delimited file isn't a database type."
+    }
+   ],
+   "answer": 2,
+   "hint": "The links between people are as important as the people.",
+   "explain": "Nodes + relationships → graph.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-034",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Relational databases are commonly used to store and query structured data.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Non-relational databases can't support any variant of SQL.",
+     "answer": false,
+     "why": "Some NoSQL databases support a variant of SQL."
+    },
+    {
+     "text": "SQL is a proprietary language that's different in every database system.",
+     "answer": false,
+     "why": "SQL is based on an ANSI standard, so it's similar across systems."
+    }
+   ],
+   "hint": "SQL is an international standard, and some NoSQL systems support a version of it.",
+   "explain": "Relational for structured data; NoSQL; SQL is ANSI-based.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-035",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A catalog stores each product as a JSON document that the database can parse and query. Which database type is this?",
+   "options": [
+    {
+     "text": "Graph database",
+     "why": "Graph databases store nodes and links."
+    },
+    {
+     "text": "Document database",
+     "why": "Correct. Document databases are key-value databases where the value is a JSON document."
+    },
+    {
+     "text": "Relational database",
+     "why": "Relational databases use tables, not JSON documents."
+    },
+    {
+     "text": "Column family database",
+     "why": "Column family databases group columns."
+    }
+   ],
+   "answer": 1,
+   "hint": "The database understands the JSON and can query inside it.",
+   "explain": "Key + queryable JSON document → document database.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-036",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "In a relational database, how does a sales order record show which customer placed it?",
+   "options": [
+    {
+     "text": "It stores a picture of the customer in the order",
+     "why": "Pictures aren't how relational tables relate records."
+    },
+    {
+     "text": "It references the customer's primary key value",
+     "why": "Correct. Each entity has a primary key, and keys reference the entity in other tables."
+    },
+    {
+     "text": "It links customer nodes with relationship edges",
+     "why": "Nodes and edges describe graph databases."
+    },
+    {
+     "text": "It copies the customer's full details into the order",
+     "why": "Copying details into every order is the duplication normalization avoids."
+    }
+   ],
+   "answer": 1,
+   "hint": "The order doesn't repeat the customer's details. What small piece of information is enough to find them?",
+   "explain": "Orders reference customers by key.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-037",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A DBA explains normalization to a junior. Which statement matches Learn?",
+   "options": [
+    {
+     "text": "Each customer's details are stored once, by key",
+     "why": "Correct. Normalization, in part, eliminates duplicate data values using keys."
+    },
+    {
+     "text": "All primary and foreign keys are removed",
+     "why": "Keys are what make normalization possible."
+    },
+    {
+     "text": "Customer details are repeated in every order row",
+     "why": "That's the duplication normalization removes."
+    },
+    {
+     "text": "Every table is converted into JSON documents",
+     "why": "Normalization doesn't convert data to JSON."
+    }
+   ],
+   "answer": 0,
+   "explain": "Normalization: store once, reference by key.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-038",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each non-relational database type to its description.",
+   "choices": [
+    "Key-value",
+    "Document",
+    "Column family",
+    "Graph"
+   ],
+   "items": [
+    {
+     "text": "Records are a unique key and a value in any format",
+     "answer": 0,
+     "why": "That's key-value."
+    },
+    {
+     "text": "The value is a JSON document the system can query",
+     "answer": 1,
+     "why": "That's a document database."
+    },
+    {
+     "text": "Columns are divided into groups of related columns",
+     "answer": 2,
+     "why": "That's a column family database."
+    },
+    {
+     "text": "Entities are nodes with links between them",
+     "answer": 3,
+     "why": "That's a graph database."
+    }
+   ],
+   "explain": "Four common NoSQL types: key-value, document, column family, graph.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-039",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "A document database is a specific form of key-value database.",
+     "answer": true,
+     "why": "Learn describes it that way."
+    },
+    {
+     "text": "Some NoSQL databases support a variant of the SQL language.",
+     "answer": true,
+     "why": "That's why 'NoSQL' isn't literally 'no SQL'."
+    },
+    {
+     "text": "Column family databases store data as nodes and links.",
+     "answer": false,
+     "why": "That's a graph database. Column families group related columns."
+    }
+   ],
+   "hint": "Nodes and links describe one type of database; groups of columns describe another.",
+   "explain": "Document ⊂ key-value; NoSQL may support SQL variants; column families group columns.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-040",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A company stores customer rows where columns are grouped into an 'identity' set (name, date of birth) and an 'address' set (street, city). Which database type is this?",
+   "options": [
+    {
+     "text": "Key-value database",
+     "why": "Key-value databases don't group columns."
+    },
+    {
+     "text": "Document (JSON) database",
+     "why": "Document databases store JSON documents."
+    },
+    {
+     "text": "Graph database of nodes",
+     "why": "Graph databases store nodes and links."
+    },
+    {
+     "text": "Column family database",
+     "why": "Correct. Column family databases divide columns into logically related groups."
+    }
+   ],
+   "answer": 3,
+   "explain": "Logically related column groups → column family.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-041",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each requirement to the best database type.",
+   "choices": [
+    "Relational",
+    "Key-value",
+    "Document",
+    "Graph"
+   ],
+   "items": [
+    {
+     "text": "Orders and customers in tables linked by keys, queried with SQL",
+     "answer": 0,
+     "why": "Structured data in related tables → relational."
+    },
+    {
+     "text": "Fast lookup of a shopping cart by its cart ID",
+     "answer": 1,
+     "why": "Lookup by unique key → key-value."
+    },
+    {
+     "text": "Products with different attributes stored as JSON",
+     "answer": 2,
+     "why": "Queryable JSON → document."
+    },
+    {
+     "text": "Find all friends of friends in a network",
+     "answer": 3,
+     "why": "Relationships → graph."
+    }
+   ],
+   "hint": "Fixed tables, simple lookups, JSON you can query, or relationships? Match each need.",
+   "explain": "Choose by data shape and how you query it.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-042",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A team compares relational and non-relational databases. Which TWO statements are correct? (Select two.)",
+   "options": [
+    {
+     "text": "Relational tables use primary keys for each row",
+     "why": "Correct. Each instance is assigned a primary key."
+    },
+    {
+     "text": "Graph databases are a kind of relational database",
+     "why": "Graph databases are a type of non-relational database."
+    },
+    {
+     "text": "NoSQL databases don't apply a relational schema",
+     "why": "Correct. That's Learn's definition of non-relational databases."
+    },
+    {
+     "text": "Key-value values are required to be JSON documents",
+     "why": "Key-value values can be in any format; JSON values make it a document database."
+    }
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "hint": "One statement is about how rows are identified. The other is about what non-relational systems leave out.",
+   "explain": "Keys in relational; no relational schema in NoSQL.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-043",
+   "unit": "U04",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A developer says, “A file system on a laptop is the same as a database.” What does Learn say?",
+   "options": [
+    {
+     "text": "Loosely, but a database is a system for records",
+     "why": "Correct. Learn: simplistically a file system is a kind of database, but professionally we mean a dedicated system for data records."
+    },
+    {
+     "text": "Yes, there's no difference between them at all",
+     "why": "Learn draws a distinction for professional use."
+    },
+    {
+     "text": "No, because databases are used to store files",
+     "why": "Databases manage records, not just files."
+    },
+    {
+     "text": "No, because file systems can't store any data",
+     "why": "File systems do store data, as files."
+    }
+   ],
+   "answer": 0,
+   "hint": "In the widest sense the developer has a point. What does the word usually mean to data professionals?",
+   "explain": "Professional meaning: a dedicated system for managing data records.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-044",
+   "unit": "U04",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A developer queries tables of customers and orders using a language based on an ANSI standard. Which language is this?",
+   "options": [
+    {
+     "text": "Avro",
+     "why": "Avro is a file format."
+    },
+    {
+     "text": "JSON",
+     "why": "JSON is a data format."
+    },
+    {
+     "text": "SQL",
+     "why": "Correct. Relational tables are managed and queried using SQL, based on an ANSI standard."
+    },
+    {
+     "text": "XML",
+     "why": "XML is a markup format."
+    }
+   ],
+   "answer": 2,
+   "explain": "Relational databases → SQL.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-045",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A bank's system debits one account and credits another. If the credit fails, the debit is undone too. Which ACID property is this?",
+   "options": [
+    {
+     "text": "Durability",
+     "why": "Durability is about committed transactions surviving restarts."
+    },
+    {
+     "text": "Consistency",
+     "why": "Consistency is about valid states, but all-or-nothing is atomicity."
+    },
+    {
+     "text": "Atomicity",
+     "why": "Correct. Atomicity: the transaction succeeds completely or fails completely."
+    },
+    {
+     "text": "Isolation",
+     "why": "Isolation is about concurrent transactions not interfering."
+    }
+   ],
+   "answer": 2,
+   "hint": "Both steps succeed, or neither does. Which property treats the transaction as a single unit?",
+   "explain": "All or nothing → atomicity.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-046",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "After a transfer is committed, the database server loses power. When it restarts, the new balances are still there. Which ACID property is this?",
+   "options": [
+    {
+     "text": "Atomicity",
+     "why": "Atomicity is all-or-nothing."
+    },
+    {
+     "text": "Isolation",
+     "why": "Isolation keeps concurrent transactions apart."
+    },
+    {
+     "text": "Concurrency",
+     "why": "Concurrency isn't one of the ACID properties."
+    },
+    {
+     "text": "Durability",
+     "why": "Correct. Durability: once committed, a transaction remains committed."
+    }
+   ],
+   "answer": 3,
+   "hint": "The change was saved and survived a power cut.",
+   "explain": "Committed survives a restart → durability.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-047",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A retail till system records millions of small sales a day, with fast reads and writes. What is this kind of work called?",
+   "options": [
+    {
+     "text": "Online Transactional Processing (OLTP)",
+     "why": "Correct. High-volume, small transactions with fast access is OLTP."
+    },
+    {
+     "text": "Online Analytical Processing (OLAP)",
+     "why": "OLAP is for analytical, read-mostly queries."
+    },
+    {
+     "text": "Data visualization in dashboards",
+     "why": "Visualization is presenting data."
+    },
+    {
+     "text": "Batch reporting on historical data",
+     "why": "Batch reporting is analytical."
+    }
+   ],
+   "answer": 0,
+   "hint": "Many small, fast reads and writes that record business events as they happen.",
+   "explain": "Many small, fast transactions → OLTP.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-048",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "A transaction is a small, discrete unit of work.",
+     "answer": true,
+     "why": "Learn describes it this way."
+    },
+    {
+     "text": "OLTP databases are optimized for reads, not writes.",
+     "answer": false,
+     "why": "They're optimized for both reads and writes (CRUD)."
+    },
+    {
+     "text": "OLTP systems are mainly used for read-only historical reporting.",
+     "answer": false,
+     "why": "OLTP supports live line of business applications; historical reporting is analytical."
+    }
+   ],
+   "hint": "These systems record live business activity, so they must handle changes as well as lookups.",
+   "explain": "Small units of work, read and write, LOB apps.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-049",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "An order app creates, retrieves, updates and deletes order records all day. What does Learn call these operations?",
+   "options": [
+    {
+     "text": "DAX operations",
+     "why": "DAX is a Power BI expression language."
+    },
+    {
+     "text": "ETL operations",
+     "why": "ETL is extract, transform, load for analytics."
+    },
+    {
+     "text": "OLAP operations",
+     "why": "OLAP is analytical aggregation."
+    },
+    {
+     "text": "CRUD operations",
+     "why": "Correct. Create, retrieve, update and delete are CRUD operations."
+    }
+   ],
+   "answer": 3,
+   "hint": "Take the first letter of each operation: create, retrieve, update, delete.",
+   "explain": "OLTP supports CRUD.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-050",
+   "unit": "U05",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "While money is moving from Account A to Account B, another query checks both balances. It must never see A's new balance with B's old balance. Which ACID property ensures this?",
+   "options": [
+    {
+     "text": "Durability",
+     "why": "Durability is about surviving restarts."
+    },
+    {
+     "text": "Normalization",
+     "why": "Normalization is a design technique, not an ACID property."
+    },
+    {
+     "text": "Isolation",
+     "why": "Correct. Isolation: concurrent transactions can't interfere, so the balance check sees a consistent state."
+    },
+    {
+     "text": "Atomicity",
+     "why": "Atomicity is all-or-nothing for one transaction."
+    }
+   ],
+   "answer": 2,
+   "explain": "Concurrent transactions don't see each other's partial work → isolation.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-051",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A transfer of $40 from A ($100) to B ($50) completes. Which result reflects consistency?",
+   "options": [
+    {
+     "text": "Both accounts show a balance of $150",
+     "why": "The total money would have changed, which is invalid."
+    },
+    {
+     "text": "A shows $60 and B shows $90",
+     "why": "Correct. The database moves from one valid state to another, reflecting the full transfer."
+    },
+    {
+     "text": "A shows $60 and B still shows $50",
+     "why": "Money left A but never reached B, an invalid state."
+    },
+    {
+     "text": "A still shows $100 and B shows $90",
+     "why": "Money reached B without leaving A, an invalid state."
+    }
+   ],
+   "answer": 1,
+   "hint": "The total before the transfer is $150. Which result keeps that total and moves the $40?",
+   "explain": "Consistency: the completed state reflects the transfer correctly.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-052",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each situation to the ACID property it shows.",
+   "choices": [
+    "Atomicity",
+    "Consistency",
+    "Isolation",
+    "Durability"
+   ],
+   "items": [
+    {
+     "text": "If the credit step fails, the debit is rolled back",
+     "answer": 0,
+     "why": "All or nothing."
+    },
+    {
+     "text": "The database only moves between valid states",
+     "answer": 1,
+     "why": "Valid state to valid state."
+    },
+    {
+     "text": "Two cashiers' transactions don't interfere",
+     "answer": 2,
+     "why": "Concurrent transactions are isolated."
+    },
+    {
+     "text": "A committed sale survives a server restart",
+     "answer": 3,
+     "why": "Committed stays committed."
+    }
+   ],
+   "hint": "All or nothing, valid states, no interference, or survives a restart?",
+   "explain": "A-C-I-D: all-or-nothing, valid states, no interference, survives restarts.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-053",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A payments company describes its OLTP system. Which TWO statements match Learn? (Select two.)",
+   "options": [
+    {
+     "text": "It's a read-mostly store of historical data",
+     "why": "Read-only historical stores describe analytical systems."
+    },
+    {
+     "text": "Data must be accessible quickly",
+     "why": "Correct. Data being processed has to be accessible quickly."
+    },
+    {
+     "text": "It can handle many millions of transactions a day",
+     "why": "Correct. Transactional systems are often high-volume."
+    },
+    {
+     "text": "It's optimized for pre-aggregated reports",
+     "why": "Pre-aggregated reports describe OLAP/semantic models."
+    }
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "hint": "Think of card payments: how many happen each day, and how long can a shopper wait?",
+   "explain": "OLTP: high volume, fast access, reads and writes.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-054",
+   "unit": "U05",
+   "pool": "mock",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Atomicity means a transaction succeeds completely or fails completely.",
+     "answer": true,
+     "why": "That's atomicity."
+    },
+    {
+     "text": "Durability means concurrent transactions can't interfere with one another.",
+     "answer": false,
+     "why": "That's isolation. Durability means committed transactions stay committed."
+    },
+    {
+     "text": "OLTP work is often high-volume with many small transactions.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "Consistency allows a transaction to leave data in an invalid state if it's committed quickly.",
+     "answer": false,
+     "why": "Consistency means data moves only from one valid state to another."
+    }
+   ],
+   "explain": "Keep each ACID letter straight.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-055",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A ticketing site sells the last seat to two buyers at the same moment, and both purchases appear to succeed. Which ACID property was not enforced?",
+   "options": [
+    {
+     "text": "Isolation",
+     "why": "Correct. Isolation stops concurrent transactions interfering, so two buyers can't both take the same seat."
+    },
+    {
+     "text": "Durability",
+     "why": "Durability is about committed data surviving restarts."
+    },
+    {
+     "text": "Atomicity",
+     "why": "Atomicity is about each transaction being all-or-nothing."
+    },
+    {
+     "text": "Normalization",
+     "why": "Normalization is about table design, not concurrency."
+    }
+   ],
+   "answer": 0,
+   "hint": "Two transactions ran at the same time and didn't notice each other.",
+   "explain": "Concurrent transactions interfering → isolation problem.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-056",
+   "unit": "U05",
+   "pool": "practice",
+   "type": "order",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Put the states of Learn's $40 bank transfer in order, from start to after a power cut.",
+   "steps": [
+    "Starting balances: A $100, B $50",
+    "Transaction in progress; other queries still see consistent balances",
+    "Transaction committed: A $60, B $90",
+    "Server restarts; balances are still A $60, B $90"
+   ],
+   "hint": "Begin before the transfer, then in progress, then saved. What should a restart not change?",
+   "explain": "Isolation keeps the in-progress state hidden, consistency moves data between valid states, and durability keeps the committed result after a restart.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-057",
+   "unit": "U05",
+   "pool": "mock",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "An architect is deciding whether a workload is OLTP. Which TWO signs point to OLTP? (Select two.)",
+   "options": [
+    {
+     "text": "Records are created, updated and deleted continuously",
+     "why": "Correct. CRUD operations are the core of OLTP."
+    },
+    {
+     "text": "A live line of business application uses the data",
+     "why": "Correct. OLTP supports live LOB applications."
+    },
+    {
+     "text": "Queries mostly scan years of history for trends",
+     "why": "Scanning history for trends is analytical work."
+    },
+    {
+     "text": "Data is aggregated into an OLAP model",
+     "why": "Pre-aggregated semantic models are for analytics."
+    }
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explain": "CRUD + live LOB app → OLTP.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-058",
+   "unit": "U05",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A developer says, “If the debit succeeds but the credit fails, we'll just leave the debit in place and fix it tomorrow.” Which ACID property does this break?",
+   "options": [
+    {
+     "text": "Atomicity",
+     "why": "Correct. Atomicity requires both actions to complete, or neither."
+    },
+    {
+     "text": "Durability",
+     "why": "Durability is about committed data surviving."
+    },
+    {
+     "text": "Isolation",
+     "why": "Isolation is about concurrent transactions."
+    },
+    {
+     "text": "Indexing",
+     "why": "Indexing isn't an ACID property."
+    }
+   ],
+   "answer": 0,
+   "explain": "Half a transaction left in place breaks atomicity.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-059",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A company stores years of sales history in a read-mostly system so analysts can find trends. What kind of processing is this?",
+   "options": [
+    {
+     "text": "Point-of-sale processing",
+     "why": "Point-of-sale is a transactional workload."
+    },
+    {
+     "text": "Transactional processing (OLTP)",
+     "why": "OLTP handles live, small transactions."
+    },
+    {
+     "text": "Analytical processing",
+     "why": "Correct. Analytical processing uses read-only or read-mostly systems with vast historical data."
+    },
+    {
+     "text": "CRUD processing",
+     "why": "CRUD describes OLTP operations."
+    }
+   ],
+   "answer": 2,
+   "hint": "History, mostly reads, looking for trends. Is this recording business events or studying them?",
+   "explain": "Historical, read-mostly, trends → analytical.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-060",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A team loads raw data into a lakehouse first and transforms it afterward. What is this pattern called?",
+   "options": [
+    {
+     "text": "OLTP",
+     "why": "OLTP is transactional processing."
+    },
+    {
+     "text": "CRUD",
+     "why": "CRUD is create, retrieve, update, delete."
+    },
+    {
+     "text": "ETL",
+     "why": "ETL transforms before loading."
+    },
+    {
+     "text": "ELT",
+     "why": "Correct. Extract and load first, transform afterward is ELT, common in modern lakehouses."
+    }
+   ],
+   "answer": 3,
+   "hint": "Write down the order of the steps: extract, then load, then transform.",
+   "explain": "Load then transform → ELT.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-061",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "Business users want dashboards where sales totals by region, city and address load instantly. Which store does Learn's analytical processing unit describe as aggregated for fast summaries?",
+   "options": [
+    {
+     "text": "A delimited CSV export",
+     "why": "A CSV file isn't pre-aggregated."
+    },
+    {
+     "text": "A data lake of raw files",
+     "why": "A data lake holds raw files, not pre-aggregated totals."
+    },
+    {
+     "text": "An OLAP model (semantic model)",
+     "why": "Correct. Learn describes the OLAP (semantic) model as aggregated across dimensions, so summaries return quickly and you can drill up or down."
+    },
+    {
+     "text": "An OLTP order database",
+     "why": "OLTP databases handle live transactions."
+    }
+   ],
+   "answer": 2,
+   "hint": "Totals by region, city and address load fast when they were worked out in advance.",
+   "explain": "Pre-aggregated, drill up/down → semantic (OLAP) model.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-062",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "A data warehouse stores data in a relational schema optimized for read operations.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "A semantic model was historically called a cube.",
+     "answer": true,
+     "why": "Learn: OLAP model, semantic model, historically a cube."
+    },
+    {
+     "text": "Data lakes are designed for small volumes of data.",
+     "answer": false,
+     "why": "Data lakes are common where large volumes of file-based data must be analyzed."
+    }
+   ],
+   "hint": "Data lakes are known for holding large volumes of files. \"Cube\" is an older word.",
+   "explain": "Warehouse reads; semantic model = cube; lakes for large volumes.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-063",
+   "unit": "U06",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A data scientist wants to explore raw data files directly to build a model. Where does Learn say data scientists typically work?",
+   "options": [
+    {
+     "text": "In the semantic model alone",
+     "why": "Business users typically consume semantic models."
+    },
+    {
+     "text": "In the OLTP database",
+     "why": "OLTP databases support live apps."
+    },
+    {
+     "text": "In the data lake",
+     "why": "Correct. Data scientists might work directly with data files in a data lake."
+    },
+    {
+     "text": "In printed reports",
+     "why": "Printed reports are for consumers of insights."
+    }
+   ],
+   "answer": 2,
+   "explain": "Data scientists → files in the lake.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-064",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "An architect wants flexible, scalable file storage with the relational querying of a warehouse. Which store does Learn describe?",
+   "options": [
+    {
+     "text": "A data lakehouse",
+     "why": "Correct. Lakehouses combine a data lake's storage with a warehouse's relational querying semantics."
+    },
+    {
+     "text": "A key-value database",
+     "why": "Key-value databases are NoSQL operational stores."
+    },
+    {
+     "text": "An OLTP database",
+     "why": "OLTP databases handle transactions."
+    },
+    {
+     "text": "A BLOB",
+     "why": "A BLOB is a binary file."
+    }
+   ],
+   "answer": 0,
+   "hint": "It combines two stores, and its name combines them too.",
+   "explain": "Lake storage + warehouse querying → lakehouse.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-065",
+   "unit": "U06",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each person to where Learn says they typically work.",
+   "choices": [
+    "Data lake files",
+    "Data warehouse tables",
+    "Pre-aggregated reports and dashboards"
+   ],
+   "items": [
+    {
+     "text": "Data scientist exploring and modeling data",
+     "answer": 0,
+     "why": "Data scientists work directly with files in the lake."
+    },
+    {
+     "text": "Data analyst producing complex reports",
+     "answer": 1,
+     "why": "Analysts query warehouse tables."
+    },
+    {
+     "text": "Business user checking monthly results",
+     "answer": 2,
+     "why": "Business users consume pre-aggregated data."
+    }
+   ],
+   "explain": "Different users work at different stages of the architecture.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-066",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "In a semantic model, total sales revenue is calculated for each combination of date, customer and product. What are the date, customer and product called?",
+   "options": [
+    {
+     "text": "Measures",
+     "why": "Measures are the aggregated numbers, such as revenue."
+    },
+    {
+     "text": "Fact rows",
+     "why": "Fact tables provide the measures."
+    },
+    {
+     "text": "Primary keys",
+     "why": "Primary keys identify rows; they aren't the analysis axes."
+    },
+    {
+     "text": "Dimensions",
+     "why": "Correct. Measures are aggregated across intersections of dimensions such as date, customer and product."
+    }
+   ],
+   "answer": 3,
+   "hint": "Revenue is the number. What do you call the things you slice it by?",
+   "explain": "Measures (numbers) are aggregated by dimensions (date, customer, product).",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-067",
+   "unit": "U06",
+   "pool": "mock",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A team chooses where to keep historical data for analytics. Which TWO statements about analytical stores match Learn? (Select two.)",
+   "options": [
+    {
+     "text": "Data warehouses use a relational schema optimized for reads",
+     "why": "Correct. Warehouses store data relationally, optimized for read operations such as reporting."
+    },
+    {
+     "text": "Data warehouses are optimized for many small writes",
+     "why": "Many small writes describe OLTP systems."
+    },
+    {
+     "text": "Data lakes hold pre-aggregated totals",
+     "why": "Pre-aggregated totals describe semantic models; lakes hold files."
+    },
+    {
+     "text": "Data lakes suit large volumes of file-based data",
+     "why": "Correct. Data lakes are common where large volumes of file-based data must be collected and analyzed."
+    }
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "explain": "Lakes for large file-based data; warehouses relational and read-optimized.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-068",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Lakehouse table schemas are fully normalized, with no duplication allowed.",
+     "answer": false,
+     "why": "Learn: lakehouse schemas may require some denormalization (some duplication) to make queries faster."
+    },
+    {
+     "text": "Analytics can be based on a snapshot of data at a point in time.",
+     "answer": true,
+     "why": "Or on a series of snapshots."
+    },
+    {
+     "text": "ETL means data is loaded first and transformed afterward.",
+     "answer": false,
+     "why": "That's ELT. ETL transforms before loading."
+    },
+    {
+     "text": "Because an OLAP model is pre-aggregated, summary queries run quickly.",
+     "answer": true,
+     "why": "Learn's analytical processing unit says so; modern semantic models (LP4) compute DAX aggregations at query time."
+    }
+   ],
+   "hint": "In ETL the letters give the order. Analytical tables often accept some duplication in exchange for faster reads.",
+   "explain": "Denormalize for speed; snapshots; ETL vs ELT; pre-aggregation is fast.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-069",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "order",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Put Learn's common enterprise analytics architecture in order.",
+   "steps": [
+    "Extract operational data into a data lake (ETL or ELT)",
+    "Load data into tables in a lakehouse or warehouse",
+    "Aggregate data into a semantic (OLAP) model",
+    "Query to produce reports, visualizations and dashboards"
+   ],
+   "hint": "Data starts in operational systems, gets loaded and modelled, and ends in front of a business user.",
+   "explain": "Ingest → tables → semantic model → reports.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-070",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A sales manager wants to see total sales by region, then drill down to city, then to an individual address. In Learn's analytical processing unit, which feature of an OLAP model makes this fast?",
+   "options": [
+    {
+     "text": "It's pre-aggregated by hierarchy level",
+     "why": "Correct. Aggregations across dimension levels enable fast drill up and down."
+    },
+    {
+     "text": "Each query rescans the OLTP database",
+     "why": "Rescanning the live database would be slow and affect the app."
+    },
+    {
+     "text": "Its data is kept as raw files",
+     "why": "Raw files need processing before they're summarized."
+    },
+    {
+     "text": "Its data is stored as XML documents",
+     "why": "XML isn't how semantic models speed up queries."
+    }
+   ],
+   "answer": 0,
+   "hint": "Drilling down is fast when the totals are ready before you ask.",
+   "explain": "Pre-aggregation by hierarchy → fast drill-down.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-071",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each analytics term to its meaning.",
+   "choices": [
+    "ETL",
+    "ELT",
+    "Measure",
+    "Dimension"
+   ],
+   "items": [
+    {
+     "text": "Transform data before loading it into the analytical store",
+     "answer": 0,
+     "why": "Extract, transform, load."
+    },
+    {
+     "text": "Load data first, then transform it in the lakehouse",
+     "answer": 1,
+     "why": "Extract, load, transform."
+    },
+    {
+     "text": "An aggregated numeric value, such as total revenue",
+     "answer": 2,
+     "why": "Measures come from fact tables."
+    },
+    {
+     "text": "An axis of analysis, such as product or date",
+     "answer": 3,
+     "why": "Dimensions come from dimension tables."
+    }
+   ],
+   "hint": "Two terms are about the order of steps. The other two are a number and a way to group it.",
+   "explain": "ETL vs ELT; measures by dimensions.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-072",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A company runs heavy year-over-year reports directly on its live order-taking database, and checkout slows down every morning. What does Learn's architecture suggest?",
+   "options": [
+    {
+     "text": "Move the data into an analytical store, such as a lakehouse",
+     "why": "Correct. Analytics uses separate read-mostly stores fed from operational data."
+    },
+    {
+     "text": "Store all of the orders as unstructured files",
+     "why": "Unstructured files would make orders harder to process."
+    },
+    {
+     "text": "Add more columns to the order tables for reporting",
+     "why": "More columns don't separate the workloads."
+    },
+    {
+     "text": "Turn off ACID transactions while reports run",
+     "why": "ACID protects transaction integrity; turning it off is harmful."
+    }
+   ],
+   "answer": 0,
+   "hint": "Reports and checkouts compete for the same database. Where should heavy reading happen?",
+   "explain": "Separate OLTP from analytics.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-073",
+   "unit": "U06",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "Which statement best describes a data warehouse according to Learn?",
+   "options": [
+    {
+     "text": "Relational, optimized for reads",
+     "why": "Correct. Warehouses store data relationally, optimized for queries that support reporting."
+    },
+    {
+     "text": "A graph of nodes and their links",
+     "why": "Graphs are a NoSQL database type."
+    },
+    {
+     "text": "A folder of unprocessed image files",
+     "why": "Raw files belong in a data lake."
+    },
+    {
+     "text": "Optimized for many small writes",
+     "why": "Many small writes describe OLTP."
+    }
+   ],
+   "answer": 0,
+   "explain": "Warehouse = relational, read-optimized.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-074",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A company wants one SaaS analytics platform with storage, data engineering, warehousing and reporting in a single workspace. Which Microsoft service fits?",
+   "options": [
+    {
+     "text": "Microsoft Fabric",
+     "why": "Correct. Fabric is a unified SaaS analytics platform bringing these together."
+    },
+    {
+     "text": "Azure Table storage",
+     "why": "Table storage is a NoSQL key-value store."
+    },
+    {
+     "text": "Microsoft Purview",
+     "why": "Purview is for governance and compliance."
+    },
+    {
+     "text": "Azure Files",
+     "why": "Azure Files provides file shares."
+    }
+   ],
+   "answer": 0,
+   "hint": "SaaS, with storage, engineering, warehousing and reporting together. Governance and storage services cover only a part.",
+   "explain": "All-in-one SaaS analytics → Microsoft Fabric.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-075",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A data lake team keeps raw data exactly as it arrived from source systems, so it can reprocess it later. Which medallion layer is this?",
+   "options": [
+    {
+     "text": "Gold",
+     "why": "Gold holds aggregated, business-ready data."
+    },
+    {
+     "text": "Bronze",
+     "why": "Correct. Bronze holds raw data ingested as-is."
+    },
+    {
+     "text": "Platinum",
+     "why": "Platinum isn't a medallion layer."
+    },
+    {
+     "text": "Silver",
+     "why": "Silver holds cleansed, conformed data."
+    }
+   ],
+   "answer": 1,
+   "hint": "Raw data, exactly as it arrived, is the first layer.",
+   "explain": "Raw, as-is → Bronze.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-076",
+   "unit": "U06",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "easy",
+   "q": "A compliance team wants to discover, classify and protect data across all its sources. Which service does Learn describe?",
+   "options": [
+    {
+     "text": "Microsoft Power BI",
+     "why": "Power BI is for visualization."
+    },
+    {
+     "text": "Azure Databricks",
+     "why": "Databricks is for data engineering and data science."
+    },
+    {
+     "text": "Microsoft Fabric",
+     "why": "Fabric is an analytics platform."
+    },
+    {
+     "text": "Microsoft Purview",
+     "why": "Correct. Purview provides unified data security, governance and compliance."
+    }
+   ],
+   "answer": 3,
+   "explain": "Governance and classification → Purview.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-077",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "easy",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "Azure Databricks uses Delta Lake as its default storage format.",
+     "answer": true,
+     "why": "Learn says so."
+    },
+    {
+     "text": "The Gold layer holds raw data with no transformations.",
+     "answer": false,
+     "why": "That's Bronze. Gold is aggregated, business-ready data."
+    },
+    {
+     "text": "Microsoft Fabric has no AI assistant.",
+     "answer": false,
+     "why": "Learn says Fabric includes Copilot."
+    }
+   ],
+   "hint": "The last medallion layer is the most refined. Databricks and Delta Lake are closely linked.",
+   "explain": "Databricks → Delta Lake; Bronze raw; Fabric Copilot.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-078",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A team removes duplicates and standardizes data types after ingesting raw data. Which medallion layer is the result?",
+   "options": [
+    {
+     "text": "Gold",
+     "why": "Gold is aggregated and business-ready."
+    },
+    {
+     "text": "Silver",
+     "why": "Correct. Silver holds cleansed and conformed data."
+    },
+    {
+     "text": "Semantic",
+     "why": "'Semantic' isn't a medallion layer."
+    },
+    {
+     "text": "Bronze",
+     "why": "Bronze is raw, untransformed data."
+    }
+   ],
+   "answer": 1,
+   "hint": "Cleaned and standardized, but not yet shaped for business reports.",
+   "explain": "Cleansed and conformed → Silver.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-079",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "medium",
+   "q": "A data science team needs a cloud platform for large-scale data engineering and data science that uses Delta Lake by default. Which service fits?",
+   "options": [
+    {
+     "text": "Azure Files",
+     "why": "Azure Files is file shares."
+    },
+    {
+     "text": "Azure Table storage",
+     "why": "Table storage is a key-value store."
+    },
+    {
+     "text": "Azure Databricks",
+     "why": "Correct. Azure Databricks is built for large-scale data engineering and data science with Delta Lake."
+    },
+    {
+     "text": "Microsoft Purview",
+     "why": "Purview is governance."
+    }
+   ],
+   "answer": 2,
+   "hint": "Data engineering plus data science on Apache Spark, with Delta Lake by default.",
+   "explain": "Large-scale engineering + data science + Delta Lake → Azure Databricks.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-080",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "order",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Order the medallion layers as data flows through a lakehouse.",
+   "steps": [
+    "Bronze",
+    "Silver",
+    "Gold"
+   ],
+   "hint": "The layers are named after medals, from least to most valuable.",
+   "explain": "Raw → cleansed → business-ready.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-081",
+   "unit": "U06",
+   "pool": "mock",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "medium",
+   "q": "Match each description to the medallion layer.",
+   "choices": [
+    "Bronze",
+    "Silver",
+    "Gold"
+   ],
+   "items": [
+    {
+     "text": "Monthly revenue by region, ready for a report",
+     "answer": 2,
+     "why": "Aggregated, business-ready → Gold."
+    },
+    {
+     "text": "Clickstream events exactly as received from the website",
+     "answer": 0,
+     "why": "Raw as-is → Bronze."
+    },
+    {
+     "text": "Customer records with duplicates removed and dates standardized",
+     "answer": 1,
+     "why": "Cleansed and conformed → Silver."
+    }
+   ],
+   "explain": "Bronze raw; Silver clean; Gold business-ready.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-082",
+   "unit": "U06",
+   "pool": "mock",
+   "type": "single",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "Business rules for a report change, and the team must rebuild clean tables from the original records. Why does the medallion pattern help?",
+   "options": [
+    {
+     "text": "Silver deletes the source data after use",
+     "why": "Silver doesn't delete source data."
+    },
+    {
+     "text": "They can reprocess from Bronze",
+     "why": "Correct. Learn: you can always reprocess data from the original Bronze records."
+    },
+    {
+     "text": "Gold keeps every raw record unchanged",
+     "why": "Gold is aggregated, not raw."
+    },
+    {
+     "text": "Purview rewrites the tables automatically",
+     "why": "Purview governs data; it doesn't rebuild tables."
+    }
+   ],
+   "answer": 1,
+   "explain": "Bronze preserves originals for reprocessing.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-083",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "match",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "Match each need to the service Learn describes.",
+   "choices": [
+    "Microsoft Fabric",
+    "Azure Databricks",
+    "Microsoft Purview"
+   ],
+   "items": [
+    {
+     "text": "SaaS platform with storage, engineering, warehousing and reporting in one workspace",
+     "answer": 0,
+     "why": "That's Fabric."
+    },
+    {
+     "text": "Large-scale data engineering and data science on Delta Lake",
+     "answer": 1,
+     "why": "That's Databricks."
+    },
+    {
+     "text": "Discover, classify, protect and manage data across sources",
+     "answer": 2,
+     "why": "That's Purview."
+    },
+    {
+     "text": "AI assistance called Genie Code",
+     "answer": 1,
+     "why": "Learn says Databricks includes Genie Code."
+    }
+   ],
+   "hint": "One is an all-in-one SaaS, one is a Spark platform and one governs data.",
+   "explain": "Fabric = SaaS all-in-one; Databricks = engineering/science; Purview = governance.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-084",
+   "unit": "U06",
+   "pool": "practice",
+   "type": "yesno",
+   "scenario": false,
+   "difficulty": "hard",
+   "q": "For each statement, select Yes if the statement is true. Otherwise, select No.",
+   "rows": [
+    {
+     "text": "The medallion architecture creates clear quality boundaries at each layer.",
+     "answer": true,
+     "why": "Learn gives this as a reason teams use it."
+    },
+    {
+     "text": "Microsoft Purview is mainly a reporting tool for dashboards.",
+     "answer": false,
+     "why": "Purview is for data security, governance and compliance."
+    },
+    {
+     "text": "Silver data has had duplicates removed and data types standardized.",
+     "answer": true,
+     "why": "That's the Silver layer."
+    },
+    {
+     "text": "Microsoft Fabric is an infrastructure as a service (IaaS) offering.",
+     "answer": false,
+     "why": "Learn describes Fabric as software as a service (SaaS)."
+    }
+   ],
+   "hint": "Check each product's category: SaaS or IaaS, governance or reporting?",
+   "explain": "Quality boundaries; Purview governs; Silver is clean; Fabric is SaaS.",
+   "origin": "lab500"
+  },
+  {
+   "id": "lp1m1-085",
+   "unit": "U06",
+   "pool": "mock",
+   "type": "multi",
+   "scenario": true,
+   "difficulty": "hard",
+   "q": "A team chooses between Fabric and Databricks. Which TWO statements match Learn? (Select two.)",
+   "options": [
+    {
+     "text": "Fabric requires you to manage its servers",
+     "why": "Fabric is SaaS, so you don't manage servers."
+    },
+    {
+     "text": "Delta Lake adds a transaction log to Parquet",
+     "why": "Correct. Delta Lake is Parquet plus a transaction log."
+    },
+    {
+     "text": "Databricks stores its data as CSV files",
+     "why": "Databricks uses Delta Lake as its default format."
+    },
+    {
+     "text": "Both platforms include AI assistants",
+     "why": "Correct. Fabric includes Copilot, and Databricks includes features such as Genie Code."
+    }
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "explain": "Both have AI assistants; Delta Lake = Parquet + log.",
+   "origin": "lab500"
+  }
+ ]
+}
